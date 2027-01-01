@@ -134,7 +134,16 @@ export class Look {
     this.ride = v ? { x: v.x, y: v.y + 0.85, z: v.z } : null;
     this.size = v ? Math.max(v.spec.half[2] + 0.25, 1.35) : 2;
   }
-  render(): void { if (this.langsung) { this.camera.updateMatrixWorld(); this.renderer.render(this.scene, this.camera); return; } const q = this.lensa; this.camera.updateMatrixWorld(); if (this.level >= 0) { lens(this.camera, q.focus, q.open, q.light, this.level > 0 || q.open > 0.01 ? q.contact : 0); follow(this.camera, this.amount, this.ride, this.size); } this.pipeline!.render(); }
+  /** Shader sedang disusun: layar tidak digambar dulu, supaya HP tidak membeku di gambar pertama. */
+  menyusun = false;
+  susun(): void { if (!this.langsung || this.menyusun) return; this.perlu = true; }
+  private perlu = false;
+  render(): void {
+    if (this.menyusun) return;
+    if (this.perlu) { this.perlu = false; this.menyusun = true; this.camera.updateMatrixWorld(); performance.mark('susun'); const usai = () => { this.menyusun = false; performance.mark('tersusun'); }; void Promise.race([this.renderer.compileAsync(this.scene, this.camera), new Promise((ok) => { setTimeout(ok, 9000); })]).then(usai, usai); return; }
+    this.gambar();
+  }
+  private gambar(): void { if (this.langsung) { this.camera.updateMatrixWorld(); this.renderer.render(this.scene, this.camera); return; } const q = this.lensa; this.camera.updateMatrixWorld(); if (this.level >= 0) { lens(this.camera, q.focus, q.open, q.light, this.level > 0 || q.open > 0.01 ? q.contact : 0); follow(this.camera, this.amount, this.ride, this.size); } this.pipeline!.render(); }
 
   private dispose(): void {
     for (const t of this.trash) t.dispose();

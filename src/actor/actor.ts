@@ -48,13 +48,15 @@ function swap(name: string, t: Texture[] | null): void {
   nodes.detail.value = t?.[1] ?? m.textures[1];
 }
 const sets = new Map<Sex, Motions>();
+/** Gerakan ngobrol, jalan, dan duduk yang lain: menyusul setelah permainan jalan. */
+export async function gerakLain(): Promise<void> { await Promise.all([...sets].map(async ([s, m]) => m.tambah((await loadGltf(`gerak3_${s}.glb`)).animations))); }
 const models = new Map<string, Promise<Model>>();
 
 /** Gerakan dibagi semua orang sejenis; tinggi pinggulnya disesuaikan panjang kaki masing-masing. */
 export function loadModel(name: string, sex: Sex, scale: number): Promise<Model> {
   let m = models.get(name);
   if (!m) {
-    m = Promise.all([loadGltf(`warga/${name}.glb`), ...['gerak', 'gerak2', 'gerak3', 'gerak4'].map((g) => loadGltf(`${g}_${sex}.glb`))]).then(([{ scene }, ...moves]) => {
+    m = Promise.all([loadGltf(`warga/${name}.glb`), ...['gerak', 'gerak2', 'gerak4'].map((g) => loadGltf(`${g}_${sex}.glb`))]).then(([{ scene }, ...moves]) => {
       let material: MeshStandardNodeMaterial | null = null;
       const textures: Texture[] = [], bermimik: SkinnedMesh[] = [];
       scene.traverse((o) => {

@@ -91,6 +91,7 @@ const rect = (w: number, d: number, y: number, x = 0, z = 0): V[] => [[x - w / 2
 /** Alun-alun: empat sudut taman dari OSM (barat laut, timur laut, tenggara, barat daya). */
 const PLAZA: [number, number][] = [[23.5, -32.2], [113.8, -25.1], [107, 60.1], [16.8, 53]];
 const inPlaza = (u: number, v: number): [number, number] => { const [a, b, c, d] = PLAZA, p = (i: 0 | 1) => (a[i] * (1 - u) + b[i] * u) * (1 - v) + (d[i] * (1 - u) + c[i] * u) * v; return [p(0), p(1)]; };
+const PALEM: [number, number, number][] = [[40, 103, 0.4], [67, 101, 2], [36.5, 116, 3], [70, 117, 1], [43, 84, 4], [68, 84, 5.2], [-3, -20, 1], [-14, 36, 2.4]];
 const BUILT = ['way/183527616', 'way/184516185', 'way/1017255262'];
 
 /**
@@ -165,8 +166,8 @@ export class Landmarks {
     }
   }
 
-  async create(at: Ornament[]): Promise<void> {
-    this.mosque(); this.babancong(); this.pendopo(); this.plaza(); this.station(); this.mall();
+  /** Palem, patung, dan ayunan: wujudnya menyusul setelah permainan jalan, badan padatnya sudah ada sejak awal. */
+  async hias(): Promise<void> {
     const [palm, ram, play, fountain] = await Promise.all(['palem', 'domba', 'mainan', 'pancuran'].map((n) => loadVehicle(n)));
     const mat = (m: MeshStandardMaterial, tint = 0xffffff) => {
       const o = new MeshStandardNodeMaterial({ side: m.side }), d = texture(m.normalMap!);
@@ -182,18 +183,23 @@ export class Landmarks {
       this.group.add(mesh);
       return mesh;
     };
-    const green = mat(palm.source, 0xb9c79a);
-    for (const [x, z, r] of [[40, 103, 0.4], [67, 101, 2], [36.5, 116, 3], [70, 117, 1], [43, 84, 4], [68, 84, 5.2], [-3, -20, 1], [-14, 36, 2.4]]) { put(palm, green, x, z, r, false, this.h(x, z), 0, 0.85 + (r % 1) * 0.3); this.physics.pole(x, z, 0.3, 4); this.solids.add(x, z, 0, 0.3, 0.3); }
-    const [px, pz] = inPlaza(0.83, 0.74);
+    const green = mat(palm.source, 0xb9c79a), [px, pz] = inPlaza(0.83, 0.74), bronze = mat(ram.source, 0xd8b988), [a, b] = this.hiasan;
+    for (const [x, z, r] of PALEM) put(palm, green, x, z, r, false, this.h(x, z), 0, 0.85 + (r % 1) * 0.3);
     put(play, mat(play.source), px, pz, 2.2, true);
+    for (const s of [1, -1]) put(ram, bronze, a.x + Math.cos(a.yaw) * s * 0.78, a.z - Math.sin(a.yaw) * s * 0.78, a.yaw - s * Math.PI / 2, true, this.h(a.x, a.z) + 1.0, -0.12);
+    put(fountain, mat(fountain.source), b.x, b.z, 0, true);
+  }
+  private hiasan: Ornament[] = [];
+  create(at: Ornament[]): void {
+    this.hiasan = at;
+    this.mosque(); this.babancong(); this.pendopo(); this.plaza(); this.station(); this.mall();
+    for (const [x, z] of PALEM) { this.physics.pole(x, z, 0.3, 4); this.solids.add(x, z, 0, 0.3, 0.3); }
+    const [px, pz] = inPlaza(0.83, 0.74);
     this.wall(px, pz, 2.2, 1.5, 1.3, 2.4);
     // --- Ornamen Jl. Ahmad Yani: patung ketangkasan domba, air mancur, dan tulisan selamat datang.
-    const bronze = mat(ram.source, 0xd8b988), stone = mat(fountain.source);
     const [a, b, c] = at;
     this.build(a.x, a.z, a.yaw, (k) => { k.box(0, 0, 0, 3.6, 0.25, 1.7, 'dak', STONE); k.box(0, 0.25, 0, 3.1, 0.75, 1.25, 'dak', hex(0x6d6660)); k.text('DOMBA GARUT', 0, 0.48, 0.66, 0.24, 0.05, GOLD); });
-    for (const s of [1, -1]) put(ram, bronze, a.x + Math.cos(a.yaw) * s * 0.78, a.z - Math.sin(a.yaw) * s * 0.78, a.yaw - s * Math.PI / 2, true, this.h(a.x, a.z) + 1.0, -0.12);
     this.wall(a.x, a.z, a.yaw, 1.8, 0.85, 1.6);
-    put(fountain, stone, b.x, b.z, 0, true);
     this.build(b.x, b.z, b.yaw, (k) => { k.lathe(0, 0, [[1.75, 0], [1.75, 0.45], [1.5, 0.45], [1.5, 0.2]], 20, 'keramik', STONE); k.text('GARUT', 0, 0.46, 1.62, 0.5, 0.12, hex(0xd8401f), 0.26); });
     this.wall(b.x, b.z, b.yaw, 1.75, 1.75, 1.2);
     this.build(c.x, c.z, c.yaw, (k, l) => { k.box(0, 0, 0, 5.6, 0.35, 0.7, 'dak', STONE); for (const s of [-2.5, 2.5]) k.box(s, 0.35, 0, 0.18, 2.2, 0.18, 'polos', GOLD); k.box(0, 0.75, -0.02, 5, 1.75, 0.1, 'polos', hex(0x23405e)); l.text('WELCOME TO GARUT', 0, 1.85, 0.08, 0.36, 0.05, hex(0xffe6a8)); l.text('SWISS VAN JAVA', 0, 1.1, 0.08, 0.42, 0.05, hex(0xfff6e0)); });

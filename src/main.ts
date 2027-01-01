@@ -2,7 +2,8 @@ import { Color, Mesh, NoToneMapping, PCFShadowMap, PerspectiveCamera, RenderTarg
 import './style.css';
 import './sentuh.css';
 import './depan.css';
-import { Actor, focus, loadModel } from './actor/actor.ts';
+import { Actor, focus, gerakLain, loadModel } from './actor/actor.ts';
+import { jalanBuntu } from './city/buntu.ts';
 import { by, Crowd, FIRST, LALU, RIDERS } from './city/crowd.ts';
 import { propMaterial } from './core/materials.ts';
 import { Decor } from './city/decor.ts';
@@ -80,7 +81,7 @@ import { Rider } from './vehicle/rider.ts';
 import { Atmosphere } from './world/atmosphere.ts';
 import { DOORS, estimateView } from './world/buildings.ts';
 import { ChunkManager } from './world/chunks.ts';
-import { loadWorld } from './world/data.ts';
+import { loadMap, loadWorld } from './world/data.ts';
 import { langsung, Look, type Style } from './world/look.ts';
 import { createGround } from './world/ground.ts';
 import { Shelter } from './world/shelter.ts';
@@ -92,6 +93,7 @@ import { Air, type Source, type Wheel } from './world/air.ts';
 import { enliven, label } from './world/suasana.ts';
 import { createBanners } from './world/banners.ts';
 import { Guide } from './world/guide.ts';
+import { pertajamKota } from './world/citytex.ts';
 import { Landmarks, ornaments, tidy, type Bulb } from './world/landmarks.ts';
 import { makeSpots, roadside } from './world/spots.ts';
 import { MALL, mallAt } from './world/mall.ts';
@@ -125,8 +127,10 @@ let done = 0;
 let tahap = 0;
 const TOTAL = 5;
 /** Semua yang dipakai sebelum tombol mulai tampil, menurut urutan dibutuhkannya. Diunduh terus tanpa menunggu tahap sebelumnya selesai. */
-const AWAL = ['map/map.json', 'map/terrain.json', 'map/jalur.bin', 'map/near.bin', 'map/mid.bin', 'map/far.bin', 'map/surface.webp', 'map/cover.webp', 'textures/kota-warna.bin', 'textures/kota-detail.bin',
-  'models/warga/asep.glb', ...['gerak', 'gerak2', 'gerak3', 'gerak4'].flatMap((g) => [`models/${g}_m.glb`, `models/${g}_f.glb`]), ...FIRST.map((m) => `models/warga/${m}.glb`), 'models/benda/mainan.glb', 'models/benda/pancuran.glb', 'models/benda/domba.glb'];
+const AWAL = ['map/map.json', 'map/jalur.bin', 'map/terrain.json', 'map/near.bin', 'map/mid.bin', 'map/far.bin', 'map/surface.webp', 'map/cover.webp', 'textures/kota-warna-kecil.bin', 'textures/kota-detail-kecil.bin',
+  'models/warga/asep.glb', ...['gerak', 'gerak2', 'gerak4'].flatMap((g) => [`models/${g}_m.glb`, `models/${g}_f.glb`]), ...FIRST.map((m) => `models/warga/${m}.glb`)];
+/** Dipakai segera setelah itu: diunduh selagi prosesornya menyelesaikan kota. */
+const LANJUT = ['models/gerak3_m.glb', 'models/gerak3_f.glb', ...['motor_bebek', 'motor_sport', 'motor_patroli'].map((n) => `models/benda/${n}.glb`), ...LALU.map((n) => `models/warga/${n}.glb`)];
 /** Layar muat tanpa kata-kata: hanya gambar, logo, dan garis kemajuan. Pembaca layar tetap mendapat angkanya. */
 const stage = (): void => { const isi = Math.min((pakai.unduh + pakai.simpan) / (berat(AWAL) || Infinity), 1), n = Math.min(Math.round(isi * 66 + (Math.min(done, TOTAL) / TOTAL) * 12 + Math.min(tahap / 12, 1) * 21), 99), bar = document.getElementById('loading-isi'); if (!bar) return; byId('loading-persen').textContent = `${Math.max(n, 1)}%`; bar.style.width = `${Math.max(n, 4)}%`; bar.parentElement!.setAttribute('aria-valuenow', String(n)); };
 stage();
@@ -136,7 +140,7 @@ function progress<T>(job: Promise<T>): Promise<T> { return job.then((v) => { don
 
 async function start(): Promise<void> {
   try { sessionStorage.removeItem('garut-3d-ulang'); } catch { /* penyimpanan diblokir */ }
-  void siapFisika().catch(() => undefined); panaskan([...AWAL, ...['bebek', 'sport', 'patroli'].map((n) => `models/benda/motor_${n}.glb`), ...LALU.map((n) => `models/warga/${n}.glb`)]);
+  void siapFisika().catch(() => undefined); panaskan([...AWAL, ...LANJUT]);
   const garis = window.setInterval(stage, 250);
   const params = new URLSearchParams(location.search);
   const sentuh = matchMedia('(pointer: coarse)').matches, awalan = loadSettings();
@@ -162,14 +166,17 @@ async function start(): Promise<void> {
     // Kalau proses GPU mati saat inisialisasi, sebagian browser hanya menolak promise tanpa melaporkan device.lost.
     addEventListener('unhandledrejection', (e) => { if (/instance dropped|device.*lost/i.test(String(e.reason?.message ?? e.reason))) fallBack(); });
   }
-  const [world, models, motor, mpv, hatch, angkot, pikap, cart0, pony] = await Promise.all([
-    progress(Promise.all([loadWorld(), loadSky(), loadPhotoSky(), loadGrit()]).then(([w]) => w)), progress(loadDecorModels()),
-    loadVehicle('motor'), loadVehicle('mobil_keluarga'), loadVehicle('mobil_lcgc'), loadVehicle('angkot'), loadVehicle('pikap_bak'), loadProp('delman'), loadHorse(), renderer.init().then(() => { kenali(renderer); pelepas(renderer); }),
-  ]);
-  const matic = await loadVehicle('motor_matic');
-  const { map, terrain } = world;
-  tidy(map);
-  enliven(map);
+  // Semua unduhan dimulai sekarang; kotanya dibangun tahap demi tahap begitu bahan tahap itu sampai, tidak menunggu semuanya lengkap.
+  const nanti = <T>(p: Promise<T>): Promise<T> => { p.catch(() => undefined); return p; };
+  const kartu = nanti(renderer.init().then(() => { kenali(renderer); pelepas(renderer); })), petanya = nanti(loadMap());
+  const dunia = nanti(progress(Promise.all([loadWorld(petanya), loadSky(), loadPhotoSky(), loadGrit()]).then(([w]) => w))), hiasan = nanti(progress(loadDecorModels()));
+  const kendaraan = nanti(Promise.all([loadVehicle('motor_matic'), loadVehicle('mobil_keluarga'), loadVehicle('mobil_lcgc'), loadVehicle('angkot'), loadVehicle('pikap_bak'), loadProp('delman'), loadHorse()]));
+  const map = await petanya;
+  tidy(map); await napas();
+  enliven(map); await napas();
+  const index = roadIndex(map);
+  await kartu;
+  const world = await dunia, { terrain } = world;
   renderer.toneMapping = NoToneMapping; // tone mapping dan warna akhir diurus Look
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFShadowMap;
@@ -184,7 +191,7 @@ async function start(): Promise<void> {
   const scene = new Scene();
   const camera = new PerspectiveCamera(58, 1, 0.12, 45000);
   const atmosphere = new Atmosphere(scene);
-  const look = new Look(renderer, scene, camera); look.langsung = direct;
+  const look = new Look(renderer, scene, camera); look.langsung = direct; look.susun();
   atmosphere.hour = save.jam;
   atmosphere.setLamps(preset().lamps);
   scene.add(createGround(world));
@@ -195,7 +202,7 @@ async function start(): Promise<void> {
   const decorated = ornaments(map, (x, z) => roadside(map, near, x, z));
   label(map);
   const physics = await progress(Physics.create(terrain, map));
-  const decor = new Decor(map, terrain, physics, scene, models, true);
+  const models = await hiasan, decor = new Decor(map, terrain, physics, scene, models, true);
   await napas();
   const shelter = new Shelter(map, terrain), solids = new Solids(map, terrain);
   shelter.onCover = (c) => physics.veil(c.x, c.y + 0.1, c.z, c.cos, c.sin, c.hx, c.hz);
@@ -203,7 +210,7 @@ async function start(): Promise<void> {
   shelter.stream(0, 0, 420, 999);
   await napas();
   const landmarks = new Landmarks(scene, terrain, physics, solids, world.city);
-  await landmarks.create(decorated);
+  landmarks.create(decorated);
   const cover = { top: (x: number, z: number) => shelter.top(x, z), ground: height };
   await napas();
   const luar = new Luar(scene, world);
@@ -225,7 +232,7 @@ async function start(): Promise<void> {
   const singgah = new Singgah(scene, map, world.city, physics, solids, luar, height, vacant);
   const jalanan = new Jalanan(scene, map, terrain, world.city, physics, solids, luar, graph, vacant);
   await napas();
-  const index = roadIndex(map), nav = new NavHub(map, solids, index, (x, z) => chunks.near(x, z));
+  const nav = new NavHub(map, solids, index, (x, z) => chunks.near(x, z));
   const axis = (x: number, z: number) => { let best = 90, out: { x: number; z: number; yaw: number; w: number } | null = null; for (const { road: q, i } of index.near(x, z, 90)) { if (q.foot || q.bridge || q.width < 5) continue; const d = away(q, i, x, z); if (d < best) { best = d; const ax = q.pts[i - 2], az = q.pts[i - 1], dx = q.pts[i] - ax, dz = q.pts[i + 1] - az, t = Math.min(Math.max(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1), 0), 1); out = { x: ax + dx * t, z: az + dz * t, yaw: Math.atan2(dx, dz), w: q.width }; } } return out; };
   singgah.town(map, axis, vacant); singgah.facades(map);
   const sentra = findSentra(map, { height, clear: vacant, road: (x, z) => nav.isRoad(x, z) || luar.nearRoad(x, z, 0.4), side, dodol: spots.dodol });
@@ -233,6 +240,7 @@ async function start(): Promise<void> {
   await napas();
   const posts = makePosts(map, spots, receivers, (x, z) => (luar.inside(x, z) && Math.max(Math.abs(x), Math.abs(z)) > 520 ? !vacant(x, z, 0.5) : nav.blocked(x, z) || nav.isRoad(x, z)), singgah.stalls, sentra);
   const crowd = new Crowd(nav, terrain, scene, near, posts, solids, shelter);
+  crowd.buntu = jalanBuntu(graph.nodes);
   const [model] = await Promise.all([progress(loadModel('asep', 'm', 0.935)), progress(crowd.load())]);
   for (let i = 0; i < 14; i++) crowd.warm(); // langkah dan pose diam lebih dulu; sisanya dicicil saat bermain
   const actor = new Actor(model);
@@ -242,10 +250,14 @@ async function start(): Promise<void> {
   player.beyond = (x, z) => luar.inside(x, z);
   player.separate = (x, z, r) => (isRoom(x) ? { x: 0, z: 0 } : crowd.separate(x, z, r));
   await napas();
-  const traffic = new Traffic(graph, { motor, mpv, hatch, angkot, pikap, delman: { parts: cart0, source: motor.source } }, physics, { height: (x, z) => solids.ramp(x, z) }, scene, (kind) => (kind === 'delman' ? new DelmanCrew(pony, crowd.actor(10), scene, (at) => sound.clop(at.x, at.y, at.z)) : new Rider(crowd.actor(traffic.star ?? RIDERS[Math.floor(Math.random() * RIDERS.length)]), scene)));
+  const [matic, mpv, hatch, angkot, pikap, cart0, pony] = await kendaraan;
+  const traffic = new Traffic(graph, { motor: matic, mpv, hatch, angkot, pikap, delman: { parts: cart0, source: matic.source } }, physics, { height: (x, z) => solids.ramp(x, z) }, scene, (kind) => (kind === 'delman' ? new DelmanCrew(pony, crowd.actor(10), scene, (at) => sound.clop(at.x, at.y, at.z)) : new Rider(crowd.actor(traffic.star ?? RIDERS[Math.floor(Math.random() * RIDERS.length)]), scene)));
   traffic.bikes = { matic, keluarga: mpv, lcgc: hatch, bak: pikap };
   // Bentuk mobil lain menyusul setelah permainan jalan, supaya unduhan awal kecil.
-  const susul = async (): Promise<void> => { await Promise.all((['bebek', 'sport', 'patroli'] as const).map(async (n) => { traffic.bikes[n] = await loadVehicle(`motor_${n}`).catch(() => undefined); })); await crowd.susul(); };
+  const susul = async (): Promise<void> => {
+    const coba = (p: Promise<unknown>): Promise<unknown> => p.catch((e: unknown) => console.warn('Susulan tidak termuat', e));
+    await Promise.all([coba(gerakLain()), ...([['bebek', 'motor_bebek'], ['sport', 'motor_sport'], ['patroli', 'motor_patroli']] as const).map(async ([k, f]) => { traffic.bikes[k] = await loadVehicle(f).catch(() => undefined); })]); await crowd.susul();
+    await coba(landmarks.hias()); await coba(pertajamKota(world.city)); traffic.bikes.skuter = await loadVehicle('motor').catch(() => undefined); };
   const more = async (): Promise<void> => { if (hemat) return; for (const [k, f] of [['suv', 'mobil_suv'], ['besar', 'mobil_besar'], ['kotak', 'mobil_kotak'], ['terpal', 'pikap_terpal'], ['boks', 'mobil_boks']] as const) traffic.bikes[k] = await loadVehicle(f).catch(() => undefined); };
   const own = traffic.create('motor', new Color(0x9a1d18), null, 'matic'), bus = traffic.create('angkot', undefined, ROUTES[2]), line10 = traffic.create('angkot', undefined, ROUTES.find((q) => q.no === '10')), rental = traffic.create('hatch', new Color(0xb9bcc0), null, 'lcgc');
   const fleet = [own, bus, rental, line10];
@@ -593,7 +605,9 @@ async function start(): Promise<void> {
     for (const m of MODES) { const n = save.aksi?.rekor?.[m.id], lv = game.aksi.level(m.id), el = document.querySelector<HTMLElement>(`#mode [data-mode=${m.id}] em`)!; el.innerHTML = [0, 1, 2, 3, 4].map((i) => `<i class="${i < lv ? 'lewat' : i === lv ? 'kini' : ''}"></i>`).join(''); const b = document.createElement('b'); b.textContent = game.aksi.aim2(m.id) + (n && lv >= 5 ? `. Rekor ${m.unit(n)}` : ''); el.append(b); }
   }
   bindTitle();
-  let sisa = 2;
+  let sisa = 2, tersingkap: (() => void) | null = null;
+  // Pemain sudah memilih: halaman depannya tidak perlu digambar sama sekali, langsung ke tempat mainnya.
+  if (depan?.berangkat) { sisa = 0; tersingkap = () => void susul(); depan.sedia(); }
   await renderer.setAnimationLoop((now: number) => {
     if (!limiter.ready(now, game.sinema.film ? 24 : settings.fps)) return;
     // Rata-ratakan sedikit supaya jeda antarbingkai yang tidak rata tidak terlihat sebagai getaran.
@@ -610,9 +624,11 @@ async function start(): Promise<void> {
     frames++;
     try { frame(dt); } catch (e) { if (sisa > 0) { sisa = 0; void renderer.setAnimationLoop(null); fail(GAGAL(e)); } throw e; }
     // Layar muat baru disingkap setelah beberapa gambar jadi: gambar pertama paling lama karena semua shader disusun di situ.
-    if (singkap > 0 && --singkap === 0) { depan?.tutup(); clearInterval(garis); }
+    if (look.menyusun) return; // gambarnya belum ada
+    if (params.has('debug')) performance.mark('gambar');
+    if (singkap > 0 && --singkap === 0) { depan?.tutup(); clearInterval(garis); const f = tersingkap; tersingkap = null; if (f) setTimeout(f, 300); }
     if (depan && sisa > 0) { tahap++; stage(); }
-    if (depan && sisa > 0 && --sisa === 0) { const wajah = susul(); void (depan.menunggu ? Promise.race([wajah, new Promise((ok) => { setTimeout(ok, 2500); })]) : Promise.resolve()).then(() => { depan!.sedia(); if (!depan!.menunggu) clearInterval(garis); }); sound.music.prefetch('tema'); if (!input.touch && !document.activeElement?.closest('#judul, #loading')) byId(old ? 'j-lanjut' : 'j-baru').focus({ preventScroll: true }); }
+    if (depan && sisa > 0 && --sisa === 0) { depan.sedia(); if (!depan.menunggu) clearInterval(garis); void susul(); sound.music.prefetch('tema'); if (!input.touch && !document.activeElement?.closest('#judul, #loading')) byId(old ? 'j-lanjut' : 'j-baru').focus({ preventScroll: true }); }
     if (!title.shown) denyut(now);
     if (now - since > 500) {
       hud.drawDebug(renderer, (frames * 1000) / (now - since), worst, chunks, player.position, `warga ${crowd.people.length}, kendaraan ${traffic.drivers.length}`);
@@ -643,7 +659,7 @@ async function start(): Promise<void> {
     const leave = (baru: boolean, mode: Mode | null = null) => {
       sound.speech.stop();
       byId('gelap').classList.add('tampak');
-      setTimeout(() => void begin(baru, mode).then(() => { byId('gelap').classList.remove('tampak'); tahap++; singkap = 2; }).catch((e: unknown) => { console.error(e); fail(GAGAL(e)); }), depan?.menunggu ? 0 : 480);
+      setTimeout(() => void begin(baru, mode).then(() => { byId('gelap').classList.remove('tampak'); tahap++; singkap = 1; if (depan?.menunggu) look.susun(); }).catch((e: unknown) => { console.error(e); fail(GAGAL(e)); }), depan?.menunggu ? 0 : 480);
     };
     byId('j-lanjut').addEventListener('click', () => leave(false));
     for (const b of document.querySelectorAll<HTMLButtonElement>('#mode [data-mode]')) b.addEventListener('click', () => leave(false, b.dataset.mode as Mode));

@@ -36,8 +36,8 @@ const STARS = new Set(['iwan', 'dedi', 'satpam', 'yayan', 'polisi', 'ojol', 'jek
 const TOKOH = new Set(['udin', 'euis', 'emak', 'haji', 'maman', 'jajang', 'pardi', 'kuli']);
 const FOLK = PEOPLE.flatMap((p, i) => (STARS.has(p.model) || TOKOH.has(p.model) ? [] : [i]));
 /** Cukup untuk halaman depan; disusul LALU begitu tombol mulai tampil. */
-export const FIRST = ['dadang', 'neng', 'ujang', 'euis'];
-export const LALU = ['maman', 'rina', 'rizki', 'cecep', 'imas', 'pns'];
+export const FIRST = ['dadang', 'neng', 'ujang'];
+export const LALU = ['euis', 'maman', 'rina', 'rizki', 'cecep', 'imas', 'pns'];
 export const ADULTS = PEOPLE.flatMap((p, i) => (p.child || ['polisi', 'ojol', 'jek'].includes(p.model) ? [] : [i]));
 export const RIDERS = [...['ojol', 'jek', 'jajang', 'rizki', 'ojol', 'rina', 'wulan', 'jek', 'pns', 'neng'].map(by)];
 
@@ -50,6 +50,10 @@ export interface Person {
   /** Tetap ada selama pemain di sekitar, mis. penjual. */
   role: string | null; home: { x: number; z: number; yaw: number; pose: ClipName | null; lift: number } | null; greeted: number; busy: number;
   /** Membawa payung saat hujan. */
+  /** Tempat ia terakhir berangkat: jalan pulang kalau di depan mentok. */
+  dari?: Point;
+  /** Berapa kali berturut-turut jalurnya dihitung ulang tanpa maju. */
+  macet?: number;
   brolly: boolean; refuge: Spot | null; away: boolean; stuck: number; lift: number;
   path: Point[]; leg: number; glide: Glide; want: Point; spin: number; dodge: number; sway: number; calm: number; look: number; scare: number;
   /** Digerakkan sistem lain (berkelahi, cerita): mengisi `want`, mengembalikan arah hadap. */
@@ -106,7 +110,7 @@ export class Crowd {
     this.distant = new Distant();
   }
 
-  /** Empat orang pertama cukup untuk mulai; sisanya menyusul lewat `susul` dan `rest`, supaya unduhan awal kecil. */
+  /** Tiga orang pertama cukup untuk mulai; sisanya menyusul lewat `susul` dan `rest`, supaya unduhan awal kecil. */
   async load(): Promise<void> { await Promise.all(FIRST.map((m) => this.fetch(by(m)))); }
   private async fetch(i: number): Promise<void> { const p = PEOPLE[i]; this.models[i] = await loadModel(p.model, p.sex, p.scale); }
   private bebas = false;
@@ -170,7 +174,7 @@ export class Crowd {
   private spawnWalker(player: Vector3, close: boolean): void {
     for (let tries = 0; tries < 6; tries++) {
       const a = Math.random() * Math.PI * 2, r = (close ? 9 : 40) + Math.random() * 38, at = this.nav.open(player.x + Math.sin(a) * r, player.z + Math.cos(a) * r, true, 12);
-      if (!at || this.nav.isRoad(at.x, at.z) || this.people.some((q) => Math.hypot(q.x - at.x, q.z - at.z) < 1.5)) continue;
+      if (!at || this.nav.isRoad(at.x, at.z) || (tries < 4 && this.buntu(at.x, at.z)) || this.people.some((q) => Math.hypot(q.x - at.x, q.z - at.z) < 1.5)) continue;
       const seen = new Set(this.people.map((q) => q.info.model)), ready = FOLK.filter((i) => this.known(i)), fresh = ready.filter((i) => !seen.has(PEOPLE[i].model)), from = fresh.length ? fresh : ready;
       const p = this.add(from[Math.floor(Math.random() * from.length)], at.x, at.z, { pace: 0.9 + Math.random() * 0.2 });
       this.wander(p, true);
@@ -186,13 +190,18 @@ export class Crowd {
   }
 
   /** Tujuan baru di trotoar, kira-kira searah jalannya sekarang. */
+  /** Gang atau jalan buntu: bukan tujuan jalan-jalan. */
+  buntu: (x: number, z: number) => boolean = () => false;
+  /** Cari tujuan berikutnya. Kalau di depan mentok, lihat ke segala arah, dan paling akhir kembali lewat jalan datangnya; tidak pernah berdiri menghadap tembok. */
   private wander(p: Person, any = false): void {
-    for (let i = 0; i < 5; i++) {
-      const a = any ? Math.random() * Math.PI * 2 : p.actor.yaw + (Math.random() - 0.5) * (1 + i), r = 24 + Math.random() * 26, across = Math.random() < 0.45, g = this.nav.open(p.x + Math.sin(a) * r, p.z + Math.cos(a) * r, !across, 10);
-      if (g && across && this.nav.isRoad(g.x, g.z)) continue;
-      if (g && Math.hypot(g.x - p.x, g.z - p.z) > 10 && this.route(p, g.x, g.z)) return;
+    const mentok = this.buntu(p.x, p.z), { dari } = p;
+    for (let i = 0; i < 7; i++) {
+      const putar = any || mentok || i > 2, a = putar ? Math.random() * Math.PI * 2 : p.actor.yaw + (Math.random() - 0.5) * (1 + i), r = 24 + Math.random() * 26, across = Math.random() < 0.45, g = this.nav.open(p.x + Math.sin(a) * r, p.z + Math.cos(a) * r, !across, 10);
+      if (!g || (across && this.nav.isRoad(g.x, g.z)) || (this.buntu(g.x, g.z) && !(mentok && i > 4)) || Math.hypot(g.x - p.x, g.z - p.z) <= 10) continue;
+      const asal = { x: p.x, z: p.z }; if (this.route(p, g.x, g.z)) { p.dari = asal; return; }
     }
-    p.pause = 1 + Math.random() * 3;
+    if (dari && Math.hypot(dari.x - p.x, dari.z - p.z) > 4) { const asal = { x: p.x, z: p.z }; if (this.route(p, dari.x, dari.z)) { p.dari = asal; return; } }
+    p.path = []; p.pause = 0.4 + Math.random() * 0.6;
   }
 
   private route(p: Person, x: number, z: number): boolean {
@@ -246,7 +255,7 @@ export class Crowd {
       ax += p.dodge * (1 - miss / 0.72) * (1 - t / 2.6) * 1.1;
       if (k < 0.75) slow = Math.min(slow, 0.45);
     };
-    for (const o of this.people) if (o !== p && Math.abs(o.x - p.x) < 3.2 && Math.abs(o.z - p.z) < 3.2) meet(o.x, o.z, o.glide.x, o.glide.z);
+    for (const o of this.people) if (o !== p && o.mate !== p && Math.abs(o.x - p.x) < 3.2 && Math.abs(o.z - p.z) < 3.2) meet(o.x, o.z, o.glide.x, o.glide.z);
     meet(player.x, player.z, this.playerV.x, this.playerV.z);
     if (!threat) { p.calm += dt; if (p.calm > 0.6) p.dodge = 0; } else p.calm = 0;
     p.sway += (Math.min(Math.max(ax, -1.1), 1.1) - p.sway) * (1 - Math.exp(-5 * dt));
@@ -334,7 +343,7 @@ export class Crowd {
           p.pause -= dt;
           if (p.pause <= 0 && !this.follow(p, storm && open && !p.brolly ? dash : stroll, player, dt) && budget > 0) {
             budget--;
-            if (!storm && p.path.length && Math.random() < 0.3) { p.pause = 3 + Math.random() * 6; p.path = []; } else this.wander(p);
+            if (!storm && p.path.length && Math.random() < 0.3 && !this.buntu(p.x, p.z) && !this.nav.isRoad(p.x, p.z)) { p.pause = 3 + Math.random() * 6; p.path = []; } else this.wander(p);
           }
         } else if (p.home && !a.posing) turn = p.home.yaw;
         // Menghindar dari kendaraan yang mendekat
@@ -361,7 +370,7 @@ export class Crowd {
       if (!pushed && (speed > 0.02 || p.scare > 0)) {
         const nx = p.x + p.glide.x * dt, nz = p.z + p.glide.z * dt;
         let [x, z] = this.settle(nx, nz);
-        for (const o of this.people) if (o !== p) { // jarak badan minimal
+        for (const o of this.people) if (o !== p && o.mate !== p) { // jarak badan minimal; teman jalannya yang menyesuaikan
           const ox = x - o.x, oz = z - o.z, k = Math.hypot(ox, oz), r = BODY * 1.75;
           if (k < r && k > 1e-3) { const m = (r - k) * Math.min(dt * 10, 1); x += (ox / k) * m; z += (oz / k) * m; }
         }
@@ -369,12 +378,12 @@ export class Crowd {
         speed = Math.min(speed, real + 0.15);
         p.x = x; p.z = z;
         // Tidak maju-maju: cari jalur lain.
-        p.stuck = real < 0.2 && Math.hypot(p.want.x, p.want.z) > 0.5 ? p.stuck + dt : Math.max(p.stuck - dt, 0);
-        if (p.stuck > 1.2 && budget > 0) { budget--; const g = p.path.at(-1); p.dodge = -p.dodge; if (g) this.route(p, g.x, g.z); p.stuck = 0; }
+        if (real > 0.3) p.macet = 0; p.stuck = real < 0.2 && pace > 0.3 ? p.stuck + dt : Math.max(p.stuck - dt, 0);
+        if (p.stuck > 1.2 && budget > 0) { budget--; const g = p.path.at(-1); p.dodge = -p.dodge; p.macet = (p.macet ?? 0) + 1; if (p.macet > 2 && p.mode === 'walk' && !p.puppet && !p.refuge) { p.macet = 0; this.wander(p, true); } else if (g) this.route(p, g.x, g.z); p.stuck = 0; }
       } else if (!pushed && this.solids.movers.size) [p.x, p.z] = this.settle(p.x, p.z);
       a.speed += (Math.min(speed, 6) - a.speed) * Math.min(dt * 20, 1);
       if (a.speed < 0.02) a.speed = 0;
-      if (speed > 0.35 && !(p.puppet && speed < 1.4)) turn = head ?? Math.atan2(p.glide.x, p.glide.z);
+      if (speed > 0.35 && !(p.puppet && speed < 1.4)) turn = head ?? Math.atan2(p.glide.x, p.glide.z); else if (head !== null) turn = head; // tujuan di belakang: berputar di tempat dulu, jangan menunggu laju
       if (turn !== null && !a.posing) {
         const w = wrap(turn - a.yaw);
         p.spin += (Math.min(Math.max(w * 7, -4.4), 4.4) - p.spin) * (1 - Math.exp(-12 * dt));

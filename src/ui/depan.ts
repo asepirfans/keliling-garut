@@ -40,6 +40,8 @@ export class Depan {
   /** Singkap layar muatnya. */
   tutup(): void { if (this.usai) return; this.usai = true; this.loading.classList.add('pergi'); setTimeout(() => { this.loading.remove(); document.body.classList.remove('memuat', 'berangkat'); }, 800); }
   get menunggu(): boolean { return !!this.pilihan; }
+  /** Yang dipilih adalah mulai bermain. */
+  get berangkat(): boolean { return this.main; }
   /** Kotanya sudah tergambar: jalankan pilihan tadi. Layarnya baru disingkap `tutup` kalau pemain sedang berangkat. */
   sedia(): void {
     this.siap = true;

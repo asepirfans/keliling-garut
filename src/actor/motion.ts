@@ -33,15 +33,20 @@ export class Motions {
     this.get('idle');
   }
 
+  /** Gerakan tambahan yang menyusul diunduh. */
+  tambah(clips: AnimationClip[]): void { for (const c of clips) if (!this.clips.has(c.name)) this.clips.set(c.name, c); }
+  punya(name: string): boolean { return this.clips.has(name); }
   /** Cuplik satu klip yang belum siap; false kalau semua sudah. */
   warm(names: string[]): boolean {
-    const n = names.find((k) => !this.baked.has(k));
+    const n = names.find((k) => !this.baked.has(k) && this.clips.has(k));
     if (n) this.get(n);
     return !!n;
   }
 
   get(name: string): Baked {
     let b = this.baked.get(name);
+    // Belum sampai: pakai saudaranya dulu (walk3 -> walk), lalu diam.
+    if (!b && !this.clips.has(name)) { const s = name.replace(/\d$/, ''); return this.get(s !== name && this.clips.has(s) ? s : 'idle'); }
     if (!b) { b = this.bake(name); this.baked.set(name, b); this.clips.get(name)!.tracks.length = 0; } // cuplikannya sudah jadi, klip aslinya tidak dibaca lagi
     return b;
   }

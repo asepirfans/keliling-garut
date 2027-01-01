@@ -28,8 +28,8 @@ function slopeTexture(terrain: Terrain): DataTexture {
     for (let i = 0; i < n; i++) {
       const c = j * s + i;
       const nx = -(d[c + (i < n ? 1 : 0)] - d[c - (i ? 1 : 0)]) * k, nz = -(d[c + s] - d[c - (j ? s : 0)]) * k;
-      const inv = 1 / Math.hypot(nx, 1, nz);
-      data.set([(nx * inv * 0.5 + 0.5) * 255, (inv * 0.5 + 0.5) * 255, (nz * inv * 0.5 + 0.5) * 255, 255], (j * n + i) * 4);
+      const inv = 1 / Math.sqrt(nx * nx + 1 + nz * nz), o = (j * n + i) * 4;
+      data[o] = (nx * inv * 0.5 + 0.5) * 255; data[o + 1] = (inv * 0.5 + 0.5) * 255; data[o + 2] = (nz * inv * 0.5 + 0.5) * 255; data[o + 3] = 255;
     }
   }
   const t = new DataTexture(data, n, n, RGBAFormat);

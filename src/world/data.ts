@@ -70,13 +70,17 @@ export function join(map: MapData, out: Outside): void {
   map.luar = luar;
 }
 
-export async function loadWorld(): Promise<World> {
-  const [map, meta, out] = await Promise.all([
+/** Peta jalan dan bangunan saja: bisa diolah selagi sisanya masih diunduh. */
+export async function loadMap(): Promise<MapData> {
+  const [map, out] = await Promise.all([
     get('map.json').then((r) => r.json() as Promise<MapData>),
-    get('terrain.json').then((r) => r.json() as Promise<TerrainMeta>),
     get('jalur.bin').then((r) => r.arrayBuffer()).then((b) => unpack(b, chunkKey)).catch((e: unknown) => { console.warn('Jalur luar kota tidak termuat', e); return null; }),
   ]);
   if (out) join(map, out);
+  return map;
+}
+export async function loadWorld(peta: Promise<MapData>): Promise<World> {
+  const [map, meta] = await Promise.all([peta, get('terrain.json').then((r) => r.json() as Promise<TerrainMeta>)]);
   const grid = async (g: TerrainMeta['near']) => new Heightfield(new Int16Array(await (await get(g.file)).arrayBuffer()), g.size, g.half, g.unit);
   const [near, far, mid, surface, cover, city] = await Promise.all([grid(meta.near), grid(meta.far), meta.mid ? grid(meta.mid) : null, maskTexture(map.masks.surface, true), maskTexture(map.masks.cover), loadCityTextures()]);
   const terrain = new Terrain(near, far, mid);

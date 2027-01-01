@@ -88,21 +88,21 @@ export class Nav {
 
   /** Tutup kantong yang tidak terhubung ke jalan utama, supaya tidak pernah dijadikan tujuan. */
   private seal(): void {
-    const n = this.n, mark = new Uint32Array(n * n), stack: number[] = [];
-    let best = 0, most = 0, id = 0;
-    for (let s = 0; s < mark.length; s++) {
-      if (mark[s] || this.cost[s] !== 8) continue; // mulai dari badan jalan
-      id++;
-      let size = 0;
-      stack.push(s); mark[s] = id;
-      while (stack.length) {
-        const k = stack.pop()!, i = k % n;
-        size++;
-        for (const q of [i > 0 ? k - 1 : -1, i < n - 1 ? k + 1 : -1, k - n, k + n]) if (q >= 0 && q < mark.length && !mark[q] && this.cost[q] !== WALL) { mark[q] = id; stack.push(q); }
+    const n = this.n, size = n * n, { cost } = this, mark = new Uint8Array(size), antre = new Int32Array(size); let best = -1, most = 0;
+    const genangi = (s: number, id: number): number => {
+      let isi = 0, baca = 0; antre[isi++] = s; mark[s] = id;
+      while (baca < isi) {
+        const k = antre[baca++], i = k % n;
+        if (i > 0 && mark[k - 1] !== id && cost[k - 1] !== WALL) { mark[k - 1] = id; antre[isi++] = k - 1; }
+        if (i < n - 1 && mark[k + 1] !== id && cost[k + 1] !== WALL) { mark[k + 1] = id; antre[isi++] = k + 1; }
+        if (k >= n && mark[k - n] !== id && cost[k - n] !== WALL) { mark[k - n] = id; antre[isi++] = k - n; }
+        if (k < size - n && mark[k + n] !== id && cost[k + n] !== WALL) { mark[k + n] = id; antre[isi++] = k + n; }
       }
-      if (size > most) { most = size; best = id; }
-    }
-    for (let k = 0; k < mark.length; k++) if (mark[k] !== best) this.cost[k] = WALL;
+      return isi;
+    };
+    for (let s = 0; s < size; s++) if (!mark[s] && cost[s] === 8) { const isi = genangi(s, 1); if (isi > most) { most = isi; best = s; } } // mulai dari badan jalan
+    if (best >= 0) genangi(best, 2);
+    for (let k = 0; k < size; k++) if (mark[k] !== 2) cost[k] = WALL;
   }
 
   private index(x: number, z: number): number {

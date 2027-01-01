@@ -63,7 +63,7 @@ function fibres(): DataTexture {
   const cloth = (x: number, y: number) => { x = (x + N) % N; y = (y + N) % N; const i = Math.floor(x / w), j = Math.floor(y / w), u = Math.sin(((x + 0.5) / w - i) * Math.PI), v = Math.sin(((y + 0.5) / w - j) * Math.PI); return (i + j) % 2 ? u * a[i] * (0.55 + 0.45 * v) : v * b[j] * (0.55 + 0.45 * u); };
   const near = (d: number) => { d = Math.abs(d); return Math.min(d, N - d); }, data = new Uint8Array(N * N * 4), byte = (v: number) => Math.min(Math.max(Math.round(v * 255), 0), 255);
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-    let p = 1e9, q = 1e9; for (const [px, py] of dots) { const d = Math.hypot(near(x - px), near(y - py)); if (d < p) { q = p; p = d; } else if (d < q) q = d; }
+    let p = 1e9, q = 1e9; for (let i = 0; i < dots.length; i++) { const u = near(x - dots[i][0]), v = near(y - dots[i][1]), d = u * u + v * v; if (d < p) { q = p; p = d; } else if (d < q) q = d; } p = Math.sqrt(p); q = Math.sqrt(q);
     data.set([byte(0.5 + (cloth(x - 1, y) - cloth(x + 1, y)) * 0.5), byte(0.5 + (cloth(x, y - 1) - cloth(x, y + 1)) * 0.5), byte(cloth(x, y)), byte(Math.min((q - p) / 5, 1) * 0.7 + 0.3 * Math.min(p / 3, 1))], (y * N + x) * 4);
   }
   grain = new DataTexture(data, N, N);

@@ -4,7 +4,7 @@ import { loadSettings } from '../ui/settings.ts';
  * Semua unduhan permainan lewat sini: dibuka dari padatannya, disimpan di HP (IndexedDB), dan dihitung kuotanya.
  * Berkas yang sidiknya belum berubah tidak pernah diunduh dua kali.
  */
-const TANDA = 0x31534d4b;
+const TANDA = 0x31534d4b, TANDA2 = 0x32534d4b;
 type Daftar = Record<string, [sidik: string, ukuran: number]>;
 const daftar: Daftar = (() => { try { return JSON.parse(document.getElementById('berkas')?.textContent || '{}') as Daftar; } catch { return {}; } })();
 export const hemat = (() => { try { return loadSettings().kuota === 'hemat'; } catch { return false; } })();
@@ -68,6 +68,20 @@ function pulihBidang(z: Uint8Array, w: number): Uint8Array {
   for (let i = 0; i < n; i++) { const q = z[i] | (z[n + i] << 8), x = i % w, y = i >= w; v[i] = ((q >> 1) ^ -(q & 1)) + (x ? v[i - 1] : 0) + (y ? v[i - w] : 0) - (x && y ? v[i - w - 1] : 0); }
   return new Uint8Array(v.buffer);
 }
+/** Kebalikan `padatkanJalur` di tools/kemas.ts. */
+async function deret(b: ArrayBuffer): Promise<ArrayBuffer> {
+  const n = new DataView(b).getUint32(4, true), list = new Uint32Array(b, 8, n * 4), isi = new Uint8Array(await gunzip(new Uint8Array(b, 8 + n * 16))), out = new Uint8Array(isi.length);
+  for (let k = 0; k < n; k++) {
+    const mulai = list[k * 4], l = list[k * 4 + 1], bita = list[k * 4 + 2], kolom = list[k * 4 + 3]; if (!bita) { out.set(isi.subarray(mulai, mulai + l), mulai); continue; }
+    const baris = l / bita / kolom, v = bita === 4 ? new Int32Array(l / 4) : new Int16Array(l / 2);
+    for (let c = 0, p = mulai; c < kolom; c++, p += baris * bita) for (let r = 0, q = 0; r < baris; r++) {
+      let z = isi[p + r] | (isi[p + baris + r] << 8); if (bita === 4) z |= (isi[p + baris * 2 + r] << 16) | (isi[p + baris * 3 + r] << 24);
+      q += (z >>> 1) ^ -(z & 1); v[r * kolom + c] = q; q = v[r * kolom + c];
+    }
+    out.set(new Uint8Array(v.buffer), mulai);
+  }
+  return out.buffer;
+}
 async function gunzip(b: Uint8Array): Promise<ArrayBuffer> {
   if (typeof DecompressionStream === 'undefined') { const { gunzipSync } = await import('three/addons/libs/fflate.module.js') as { gunzipSync: (b: Uint8Array) => Uint8Array }, u = gunzipSync(b); return u.buffer.slice(u.byteOffset, u.byteOffset + u.byteLength) as ArrayBuffer; }
   return new Response(new Blob([b as BlobPart]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
@@ -76,6 +90,7 @@ export async function buka(b: ArrayBuffer): Promise<ArrayBuffer> {
   if (b.byteLength < 12) return b;
   const v = new DataView(b), gz = v.getUint16(0, true) === 0x8b1f;
   if (gz) return gunzip(new Uint8Array(b));
+  if (v.getUint32(0, true) === TANDA2) return deret(b);
   if (v.getUint32(0, true) !== TANDA) return b;
   return pulihkan(new Uint8Array(await gunzip(new Uint8Array(b, 8))), v.getInt32(4, true)).buffer as ArrayBuffer;
 }

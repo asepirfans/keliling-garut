@@ -8,7 +8,7 @@ const OUT = new URL('../public/map/', import.meta.url).pathname;
 const NEAR = { half: 1000, step: 5, unit: 0.01 };
 /** Kisi 10 m untuk seluruh kota, supaya lembah sungai dan tanjakan di luar pusat kota ikut terasa. */
 const MID = { half: 3600, step: 10, unit: 0.02 };
-const FAR = { half: 30720, size: 1025, unit: 0.1 };
+const FAR = { half: 30720, size: 1025, unit: 0.4 };
 // DEM asalnya beresolusi sekitar 30 m dan ikut merekam atap serta pohon, jadi kota dihaluskan.
 const SMOOTH_SIGMA = 40;
 const BLEND = { from: 620, to: 950 };

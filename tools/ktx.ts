@@ -33,6 +33,16 @@ async function model(path: string): Promise<string> {
 }
 /** Beberapa KTX2 dalam satu berkas: jumlah, panjang tiap bagian, lalu isinya. */
 export const gabung = (l: Uint8Array[]): Uint8Array => { const h = new Uint32Array([l.length, ...l.map((q) => q.length)]), out = new Uint8Array(h.byteLength + l.reduce((s, q) => s + ((q.length + 7) & ~7), 0) + 8); out.set(new Uint8Array(h.buffer)); let at = (h.byteLength + 7) & ~7; for (const q of l) { out.set(q, at); at += (q.length + 7) & ~7; } return out.subarray(0, at); };
+/** Versi setengah ukuran, tampil lebih dulu selagi yang tajam masih diunduh. */
+async function kecil(name: string, data: Uint8Array, size: number, n: number, warna: boolean): Promise<void> {
+  const l: Uint8Array[] = [], s = size * size * 4, h = size / 2;
+  for (let i = 0; i < n; i++) {
+    const src = data.subarray(i * s, (i + 1) * s), out = new Uint8Array(h * h * 4); // dirata-rata tanpa mengalikan alfa: alfanya bukan tembus pandang
+    for (let y = 0; y < h; y++) for (let x = 0; x < h; x++) for (let c = 0; c < 4; c++) { const p = (y * 2 * size + x * 2) * 4 + c; out[(y * h + x) * 4 + c] = (src[p] + src[p + 4] + src[p + size * 4] + src[p + size * 4 + 4] + 2) >> 2; }
+    l.push(await ktx(new Uint8Array(await sharp(out, { raw: { width: h, height: h, channels: 4 } }).png().toBuffer()), warna, 150));
+  }
+  const out = gabung(l); writeFileSync(join(root, `textures/kota-${name}-kecil.bin`), out); console.log(`kota-${name}-kecil: ${h}, ${(out.length / 1e6).toFixed(2)} MB`);
+}
 /** Susunan permukaan kota; olahannya sama dengan yang dulu dikerjakan di browser. */
 async function kota(): Promise<void> {
   const px = async (f: string) => { const { data, info } = await sharp(join('tools/tekstur', f)).ensureAlpha().raw().toBuffer({ resolveWithObject: true }); return { data, size: info.width, n: info.height / info.width }; };
@@ -44,6 +54,7 @@ async function kota(): Promise<void> {
   for (const [name, data, size, warna] of [['warna', color, a.size, true], ['detail', detail, d.size, false]] as const) {
     const l: Uint8Array[] = []; for (let i = 0; i < n; i++) { const s = size * size * 4; l.push(await ktx(new Uint8Array(await sharp(data.subarray(i * s, (i + 1) * s), { raw: { width: size, height: size, channels: 4 } }).png().toBuffer()), warna, warna ? 190 : 220)); }
     const out = gabung(l); writeFileSync(join(root, `textures/kota-${name}.bin`), out); console.log(`kota-${name}: ${n} lapis ${size}, ${(out.length / 1e6).toFixed(2)} MB`);
+    await kecil(name, data, size, n, warna);
   }
 }
 const walk = (d: string): string[] => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });

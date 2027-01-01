@@ -15,7 +15,10 @@ export function infill(map: MapData, reserved: (x: number, z: number) => boolean
   const near = (x: number, z: number) => { const o: Building[] = []; for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) o.push(...(grid.get(`${Math.floor(x / 40) + i},${Math.floor(z / 40) + j}`) ?? [])); return o; };
   for (const c of sekitar(map, map.playRadius)) sekilas(c).forEach(add);
   const roads = map.roads.filter((r) => !r.out).flatMap((r) => { const o: number[][] = []; for (let i = 2; i < r.pts.length; i += 2) o.push([...r.pts.slice(i - 2, i + 2), r.foot ? r.width / 2 + 0.6 : r.width / 2 + 1.7]); return o; });
-  const onRoad = (x: number, z: number) => roads.some(([ax, az, bx, bz, w]) => { const dx = bx - ax, dz = bz - az, t = Math.min(Math.max(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1), 0), 1); return (x - ax - t * dx) ** 2 + (z - az - t * dz) ** 2 < w * w; });
+  // Ruas jalan per petak 40 m: tiap titik hanya diperiksa terhadap jalan di dekatnya.
+  const petak = new Map<number, number[][]>(), nomor = (i: number, j: number) => (i + 4096) * 8192 + j + 4096;
+  for (const q of roads) { const [ax, az, bx, bz, w] = q; for (let i = Math.floor((Math.min(ax, bx) - w) / 40); i <= Math.floor((Math.max(ax, bx) + w) / 40); i++) for (let j = Math.floor((Math.min(az, bz) - w) / 40); j <= Math.floor((Math.max(az, bz) + w) / 40); j++) { const l = petak.get(nomor(i, j)); if (l) l.push(q); else petak.set(nomor(i, j), [q]); } }
+  const onRoad = (x: number, z: number) => (petak.get(nomor(Math.floor(x / 40), Math.floor(z / 40))) ?? []).some(([ax, az, bx, bz, w]) => { const dx = bx - ax, dz = bz - az, t = Math.min(Math.max(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1), 0), 1); return (x - ax - t * dx) ** 2 + (z - az - t * dz) ** 2 < w * w; });
   let seed = 4241, n = 0;
   const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
   const fresh: Building[] = [];
@@ -31,8 +34,9 @@ export function infill(map: MapData, reserved: (x: number, z: number) => boolean
           const p = (u: number, v: number): [number, number] => [ax + dx * (t + u * w) + nx * (o + v * d), az + dz * (t + u * w) + nz * (o + v * d)];
           let ok = t + w < l;
           for (let u = 0; ok && u <= 1.001; u += 0.25) for (let v = 0; ok && v <= 1.001; v += 0.2) {
-            const [x, z] = p(u, v), [qx, qz] = pushOut(x, z, 0.25, near(x, z));
-            ok = Math.hypot(x, z) < map.playRadius - 6 && Math.hypot(qx - x, qz - z) < 1e-6 && !onRoad(x, z) && !reserved(x, z);
+            const [x, z] = p(u, v);
+            ok = Math.hypot(x, z) < map.playRadius - 6 && !reserved(x, z) && !onRoad(x, z); if (!ok) break;
+            const [qx, qz] = pushOut(x, z, 0.25, near(x, z)); ok = Math.hypot(qx - x, qz - z) < 1e-6;
           }
           if (!ok) { t += 1.2; continue; }
           // Sisi pertama = muka toko. Arah putaran ring dipilih supaya normalnya ke jalan.

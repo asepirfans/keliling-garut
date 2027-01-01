@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
-import { bidang, padatkan, selisih } from '../tools/kemas.ts';
+import { bidang, padatkan, padatkanJalur, selisih } from '../tools/kemas.ts';
 import { buka, pulihkan } from '../src/core/berkas.ts';
 
 test('berkas yang dipadatkan kembali persis seperti aslinya', async () => {
@@ -21,5 +21,10 @@ test('data ketinggian yang ditebak per bidang kembali persis, termasuk lompatan 
 
 test('semua berkas yang diunduh lebih dulu memang ada', () => {
   const main = readFileSync(new URL('../src/main.ts', import.meta.url), 'utf8'), list = [...main.slice(main.indexOf('const AWAL'), main.indexOf('];', main.indexOf('const AWAL'))).matchAll(/'((?:map|textures|models)\/[^'$]+)'/g)].map((m) => m[1]);
-  expect(list.length).toBeGreaterThan(12); for (const f of list) expect(existsSync(new URL(`../public/${f}`, import.meta.url)), f).toBe(true);
+  expect(list.length).toBeGreaterThan(9); for (const f of list) expect(existsSync(new URL(`../public/${f}`, import.meta.url)), f).toBe(true);
+});
+
+test('peta luar kota kembali persis seperti aslinya dan jauh lebih kecil', async () => {
+  const raw = new Uint8Array(readFileSync(new URL('../public/map/jalur.bin', import.meta.url))), z = padatkanJalur(raw);
+  expect(Buffer.compare(new Uint8Array(await buka(z.slice().buffer as ArrayBuffer)), raw)).toBe(0); expect(z.length).toBeLessThan(raw.length * 0.47);
 });
