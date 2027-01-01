@@ -85,7 +85,7 @@ export class Jawara {
     const end = (won: boolean) => {
       this.duel = null; if (crowd.people.includes(p)) { p.puppet = null; p.actor.play(won ? 'listen' : 'laugh', false, 0.2); }
       if (!won) { hud.toast(`${k.nama} menang. Latihan lagi, lalu tantang ulang.`, 4); this.naik(id, 3); return; }
-      const say = () => hud.say(k.nama, k.kalah[0], k.kalah[1], [{ text: 'Sami-sami, Kang', run: () => { g.buku.mark('jagoan', id); this.naik(id, 35); g.earn(40000, `menaklukkan ${k.kubu}`); g.life.rep(12); hud.reward(`Jawara ${DAERAH.find((q) => q.id === id)!.name}`, [`${k.kubu} sekarang di pihakmu`, `${DAERAH.filter((q) => this.menang(q.id)).length} dari 5 jagoan`]); this.d.sound.music.sting('sukses'); g.persist(); } }]);
+      const say = () => hud.say(k.nama, k.kalah[0], k.kalah[1], [{ text: 'Sami-sami, Kang', run: () => { g.buku.mark('jagoan', id); this.naik(id, 35); g.earn(20000, `menaklukkan ${k.kubu}`); g.life.rep(12); hud.reward(`Jawara ${DAERAH.find((q) => q.id === id)!.name}`, [`${k.kubu} sekarang di pihakmu`, `${DAERAH.filter((q) => this.menang(q.id)).length} dari 5 jagoan`]); this.d.sound.music.sting('sukses'); g.persist(); } }]);
       setTimeout(say, 900);
     };
     if (k.adu === 'gelut') {

@@ -62,8 +62,8 @@ test('tantangan harian: tiga berbeda, tetap sehari, berganti esoknya, dan membay
   for (const id of ids) for (let i = 0; i < 9; i++) h.mark(id);
   await new Promise((r) => setTimeout(r, 1900));
   expect(h.list.every((q) => q.now === q.need)).toBe(true);
-  expect(paid.filter((n) => n < 50000).length).toBe(3);
-  expect(paid.filter((n) => n === 50000).length).toBeGreaterThan(0);
+  expect(paid.filter((n) => n < 20000).length).toBe(3);
+  expect(paid.filter((n) => n === 20000).length).toBeGreaterThan(0);
   save.hari = 4;
   expect(h.list.every((q) => q.now === 0)).toBe(true);
 });

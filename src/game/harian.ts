@@ -3,11 +3,11 @@ import { rupiah } from './state.ts';
 
 export type Tanda = 'ojol' | 'angkot' | 'ngobrol' | 'jajan' | 'masak' | 'domba' | 'swafoto' | 'bola' | 'tebak' | 'numpang' | 'gitar' | 'dodol' | 'jauh' | 'gaspol' | 'balap' | 'copet' | 'lolos';
 const TASKS: { id: Tanda; need: number; text: string; pay: number; after?: number }[] = [
-  { id: 'ojol', need: 2, text: 'Selesaikan 2 pesanan ojol', pay: 20000, after: 4 }, { id: 'angkot', need: 1, text: 'Narik angkot satu rit', pay: 25000, after: 4 }, { id: 'ngobrol', need: 5, text: 'Ngobrol dengan 5 warga', pay: 12000 },
-  { id: 'gaspol', need: 1, text: 'Bikin combo x5 di motor', pay: 15000 }, { id: 'balap', need: 1, text: 'Menang satu balapan', pay: 25000 }, { id: 'copet', need: 1, text: 'Tangkap copet yang kabur', pay: 20000 }, { id: 'lolos', need: 1, text: 'Lolos dari kejaran patroli', pay: 15000 },
-  { id: 'jajan', need: 2, text: 'Jajan 2 kali di gerobak', pay: 12000 }, { id: 'masak', need: 1, text: 'Masak di rumah sampai matang', pay: 12000 }, { id: 'domba', need: 1, text: 'Temukan 1 domba emas', pay: 20000 }, { id: 'swafoto', need: 2, text: 'Foto bareng 2 warga', pay: 12000 },
-  { id: 'bola', need: 3, text: 'Ikut main bola, tendang 3 kali', pay: 12000 }, { id: 'tebak', need: 2, text: 'Menang 2 tebak-tebakan', pay: 15000 }, { id: 'numpang', need: 1, text: 'Naik angkot sebagai penumpang', pay: 12000 }, { id: 'gitar', need: 1, text: 'Main gitar satu lagu', pay: 8000 },
-  { id: 'dodol', need: 1, text: 'Antar dodol Teh Euis', pay: 15000, after: 3 }, { id: 'jauh', need: 1, text: 'Sampai di Kadungora', pay: 25000, after: 4 },
+  { id: 'ojol', need: 2, text: 'Selesaikan 2 pesanan ojol', pay: 8000, after: 4 }, { id: 'angkot', need: 1, text: 'Narik angkot satu rit', pay: 10000, after: 4 }, { id: 'ngobrol', need: 5, text: 'Ngobrol dengan 5 warga', pay: 5000 },
+  { id: 'gaspol', need: 1, text: 'Bikin combo x5 di motor', pay: 6000 }, { id: 'balap', need: 1, text: 'Menang satu balapan', pay: 10000 }, { id: 'copet', need: 1, text: 'Tangkap copet yang kabur', pay: 8000 }, { id: 'lolos', need: 1, text: 'Lolos dari kejaran patroli', pay: 6000 },
+  { id: 'jajan', need: 2, text: 'Jajan 2 kali di gerobak', pay: 5000 }, { id: 'masak', need: 1, text: 'Masak di rumah sampai matang', pay: 5000 }, { id: 'domba', need: 1, text: 'Temukan 1 domba emas', pay: 8000 }, { id: 'swafoto', need: 2, text: 'Foto bareng 2 warga', pay: 5000 },
+  { id: 'bola', need: 3, text: 'Ikut main bola, tendang 3 kali', pay: 5000 }, { id: 'tebak', need: 2, text: 'Menang 2 tebak-tebakan', pay: 6000 }, { id: 'numpang', need: 1, text: 'Naik angkot sebagai penumpang', pay: 5000 }, { id: 'gitar', need: 1, text: 'Main gitar satu lagu', pay: 3000 },
+  { id: 'dodol', need: 1, text: 'Antar dodol Teh Euis', pay: 6000, after: 3 }, { id: 'jauh', need: 1, text: 'Sampai di Kadungora', pay: 10000, after: 4 },
 ];
 
 /** Tiga tantangan kecil yang berganti tiap hari di dalam permainan. */
@@ -37,7 +37,7 @@ export class Harian {
     setTimeout(() => {
       this.g.earn(t.pay, `tantangan: ${t.text.toLowerCase()}`);
       this.g.life.rep(4);
-      if (all) { this.g.earn(50000, 'semua tantangan hari ini'); hud.reward('Tantangan hari ini tuntas', [`+${rupiah(50000)}`, 'Besok ada tiga yang baru']); sound.music.sting('sukses'); }
+      if (all) { this.g.earn(20000, 'semua tantangan hari ini'); hud.reward('Tantangan hari ini tuntas', [`+${rupiah(20000)}`, 'Besok ada tiga yang baru']); sound.music.sting('sukses'); }
       this.g.persist();
     }, 1800);
   }

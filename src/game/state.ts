@@ -13,6 +13,8 @@ export interface Save { v: 1; uang: number; lapar: number; haus: number; energi:
   boneka: number;
   /** Seberapa akrab dengan tiap warga, domba emas yang sudah ditemukan, dan catatan kerja ojol. */
   harian?: { hari: number; tugas: Tanda[]; isi: Partial<Record<Tanda, number>> };
+  /** Uang iseng di jalan yang sudah didapat hari ini. */
+  jalanan?: { hari: number; n: number };
   aksi?: AksiSave; kampung?: KampungSave;
   /** Jam terjaga sejak tidur terakhir, sakit 0-1, dan berapa kali ketiduran di jalan. */
   melek?: number; sakit?: number; tepar?: number;

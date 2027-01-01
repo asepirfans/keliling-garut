@@ -1,3 +1,4 @@
+import { upahGaya } from './upah.ts';
 import { BoxGeometry, BufferAttribute, BufferGeometry, Color, DoubleSide, Mesh, MeshStandardNodeMaterial, Vector3, type Scene } from 'three/webgpu';
 import { attribute } from 'three/tsl';
 import { env } from '../core/env.ts';
@@ -36,11 +37,11 @@ export const freshAksi = (): AksiSave => ({ balap: {}, loncat: {}, combo: 0, lol
 export interface Course { id: string; name: string; stops: [number, number][]; prize: number; rivals: number; nerve: number; pace: number }
 /** Lintasan lewat jalan asli; garis start dan nama lawannya rekaan. */
 export const COURSES: Course[] = [
-  { id: 'pengkolan', name: 'Sprint Pengkolan', stops: [[180, -42], [560, -37], [1180, -28]], prize: 60000, rivals: 3, nerve: 0.8, pace: 17 },
-  { id: 'cimanuk', name: 'Cimanuk Lurus', stops: [[-190, -440], [-700, -1050], [-1390, -1760]], prize: 90000, rivals: 4, nerve: 0.86, pace: 19 },
-  { id: 'kota', name: 'Muter Kota', stops: [[585, 330], [560, -37], [130, -500], [-190, -440], [-160, -46], [180, -42]], prize: 130000, rivals: 4, nerve: 0.92, pace: 20 },
-  { id: 'terminal', name: 'Terminal ke Suci', stops: [[540, -1640], [220, -1000], [885, -32], [2180, -20]], prize: 160000, rivals: 4, nerve: 0.97, pace: 21.5 },
-  { id: 'tarogong', name: 'Raja Jalanan Tarogong', stops: [[-1430, -1770], [-1250, -2145], [-1190, -2890], [-300, -5050]], prize: 250000, rivals: 5, nerve: 1.02, pace: 23.5 },
+  { id: 'pengkolan', name: 'Sprint Pengkolan', stops: [[180, -42], [560, -37], [1180, -28]], prize: 20000, rivals: 3, nerve: 0.8, pace: 17 },
+  { id: 'cimanuk', name: 'Cimanuk Lurus', stops: [[-190, -440], [-700, -1050], [-1390, -1760]], prize: 30000, rivals: 4, nerve: 0.86, pace: 19 },
+  { id: 'kota', name: 'Muter Kota', stops: [[585, 330], [560, -37], [130, -500], [-190, -440], [-160, -46], [180, -42]], prize: 45000, rivals: 4, nerve: 0.92, pace: 20 },
+  { id: 'terminal', name: 'Terminal ke Suci', stops: [[540, -1640], [220, -1000], [885, -32], [2180, -20]], prize: 60000, rivals: 4, nerve: 0.97, pace: 21.5 },
+  { id: 'tarogong', name: 'Raja Jalanan Tarogong', stops: [[-1430, -1770], [-1250, -2145], [-1190, -2890], [-300, -5050]], prize: 90000, rivals: 5, nerve: 1.02, pace: 23.5 },
 ];
 const NAMES = ['Rian Knalpot', 'Teh Mela', 'Ucok Ceper', 'Dadan Ninin', 'Aa Bubut', 'Neng Gaspol', 'Boim Tilu Tak', 'Cepi Karbu'], FACES = ['rizki', 'wulan', 'jek', 'dadang', 'ojol', 'neng', 'pns', 'jajang'], TINT = [0xe0a21e, 0x2f8f3e, 0x7a2fb5, 0xd9d6cf, 0xd2502a, 0x1f7f9c];
 const CP = 70;
@@ -161,7 +162,7 @@ export class Aksi {
         this.turbo = Math.min(this.turbo + 0.25, 1); sound.thump(); player.rig.shake = 0.12;
         const r = this.ramps.map((q) => ({ q, d: Math.hypot(q.x - v.x, q.z - v.z) })).sort((a, b) => a.d - b.d)[0], old = r && r.d < far + 14 ? this.s.loncat[r.q.id] ?? 0 : -1;
         this.add(`Loncat ${Math.round(far)} m!`, Math.round(far * 14));
-        if (old >= 0 && far > old) { this.s.loncat[r.q.id] = Math.round(far * 10) / 10; if (!old) { const n = Object.keys(this.s.loncat).length; this.d.hud.toast(`Papan loncat ${n}/${this.ramps.length} ketemu!`, 3); this.g.earn(10000, 'papan loncat baru'); } }
+        if (old >= 0 && far > old) { this.s.loncat[r.q.id] = Math.round(far * 10) / 10; if (!old) { const n = Object.keys(this.s.loncat).length; this.d.hud.toast(`Papan loncat ${n}/${this.ramps.length} ketemu!`, 3); this.g.earn(3000, 'papan loncat baru', false); } }
       }
     }
     this.fast = v.speed > 17.5 ? this.fast + dt : 0;
@@ -182,9 +183,9 @@ export class Aksi {
   }
   private bank(): void {
     if (!this.score) return;
-    const n = Math.floor((this.score * 1.6) / 500) * 500, big = this.combo;
+    const big = this.combo, n = upahGaya(big);
     if (this.arcade?.id === 'gaspol') this.arcade.score += this.score;
-    if (n >= 500) this.g.earn(n, big > 1 ? `gaya bebas x${big}` : 'gaya bebas');
+    if (n && !this.arcade) this.g.jalanan(n, `gaya bebas x${big}`);
     if (big > this.s.combo) { this.s.combo = big; if (big > 3) this.pop(`Rekor combo x${big}!`); }
     this.combo = this.score = this.fade = 0;
   }
@@ -244,11 +245,11 @@ export class Aksi {
     if (this.hidden < 9 + this.stars * 3) return;
     if (this.arcade?.id === 'kabur') { this.hidden = 0; this.arcade.score += 15; this.turbo = 1; this.pop('Hilang jejak! +15'); for (const q of [...this.cops]) this.drop(q); return; }
     this.calmDown(); this.s.lolos++;
-    this.pop('Lolos!'); this.turbo = 1; this.g.earn(15000, 'lolos dari patroli'); this.g.harian.mark('lolos');
+    this.pop('Lolos!'); this.turbo = 1; this.g.jalanan(4000, 'lolos dari patroli'); this.g.harian.mark('lolos');
   }
   private calmDown(): void { this.stars = 0; this.heat = 0; this.hidden = 0; this.grab = 0; for (const q of [...this.cops]) this.drop(q); for (let i = 0; i < 3; i++) this.d.hud.markers.delete(`patroli${i}`); }
   private busted(): void {
-    const { hud, player, sound } = this.d, stars = this.stars, fine = Math.max(Math.min(Math.round((this.g.save.uang * 0.2) / 1000) * 1000, stars * 60000), 0);
+    const { hud, player, sound } = this.d, stars = this.stars, fine = Math.max(Math.min(Math.round((this.g.save.uang * 0.2) / 1000) * 1000, stars * 25000), 0);
     if (this.race) this.finish(0);
     this.calmDown();
     sound.done();
@@ -269,7 +270,7 @@ export class Aksi {
   aim2(id: Mode): string { const n = this.level(id); return n >= 5 ? 'Semua tingkat lewat, kejar rekor' : `Tingkat ${n + 1}: ${id === 'balap' ? this.upcoming.c.name : TINGKAT[id][n].text}`; }
   private pass(): void {
     const a = this.arcade!; (this.s.lv ??= {})[a.id] = Math.max(this.level(a.id), a.lv + 1);
-    const cash = 15000 * (a.lv + 1); this.g.earn(cash, `tingkat ${a.lv + 1} lewat`); this.g.life.rep(3);
+    const cash = 4000 * (a.lv + 1); this.g.earn(cash, `tingkat ${a.lv + 1} lewat`, false); this.g.life.rep(3);
     this.over(a.lv >= 4 ? 'Tamat! Legenda Garut' : `Tingkat ${a.lv + 1} lewat!`, '', true);
   }
 
@@ -339,7 +340,7 @@ export class Aksi {
     const a = this.arcade; if (!a) return;
     const m = MODES.find((q) => q.id === a.id)!, r = (this.s.rekor ??= {}), n = Math.round(a.score), old = r[a.id] ?? 0, best = n > old;
     if (a.id !== 'balap' && best) r[a.id] = n;
-    const pay = a.id === 'kabur' ? Math.round((n * 400) / 500) * 500 : 0; if (pay) this.g.earn(pay, 'kabur dari patroli');
+    const pay = a.id === 'kabur' ? Math.min(Math.round((n * 60) / 500) * 500, 6000) : 0; if (pay) this.g.jalanan(pay, 'kabur dari patroli');
     this.arcade = null; this.calmDown(); this.dropThief(); this.shown = true; this.locked = true;
     const v = this.d.player.vehicle; if (v) v.turbo = 0;
     byId('papan-judul').textContent = title;
@@ -420,7 +421,7 @@ export class Aksi {
     const won = place === 1, pay = place === 1 ? r.c.prize : place === 2 ? r.c.prize * 0.45 : place === 3 ? r.c.prize * 0.2 : 0, again = old?.place === 1;
     if (place) {
       this.pop(won ? 'JUARA!' : `Finis ke-${place}`, 'besar');
-      const cash = Math.round((pay * (again ? 0.5 : 1)) / 500) * 500;
+      const cash = Math.round((pay * (again ? 0.25 : 1)) / 500) * 500;
       if (cash) this.g.earn(cash, `balapan ${r.c.name}`);
       const record = !old?.best || r.clock < old.best;
       this.s.balap[r.c.id] = { best: record ? r.clock : old!.best, place: Math.min(old?.place ?? 99, place) };
@@ -511,7 +512,7 @@ export class Aksi {
         const yaw = r.v.yaw; b.puppet = (q) => { c += q; const k = Math.max(1 - c * 1.5, 0) * sp * 0.6; b.want.x = Math.sin(yaw) * k; b.want.z = Math.cos(yaw) * k; return null; }; }
       this.g.tabrak.fx.puff(new Vector3(r.v.x, r.v.y + 0.3, r.v.z), 6, [0.62, 0.55, 0.46]); this.g.reroute(); this.s.copet++;
       this.pop('Copetnya ketangkep!', 'besar'); this.turbo = 1; this.g.life.rep(this.arcade ? 2 : 15); this.g.harian.mark('copet'); if (this.arcade) { t.over = 2.8; this.arcade.score++; this.arcade.clock += 25; }
-      this.g.earn((this.arcade ? 20000 : 50000) + Math.round(Math.max(60 - t.time, 0)) * 500, 'hadiah nangkep copet'); sound.music.sting('sukses'); this.g.persist();
+      this.g.jalanan((this.arcade ? 2000 : 8000) + Math.round(Math.max(60 - t.time, 0) / 10) * 500, 'hadiah nangkep copet'); sound.music.sting('sukses'); this.g.persist();
     } else if (t.lost > 4 || t.time > 150) { hud.markers.delete('copet'); this.g.reroute(); hud.toast('Copetnya kabur. Nanti juga ada lagi.', 4); r.dispose(); this.thief = null; }
   }
 

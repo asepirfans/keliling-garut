@@ -60,7 +60,7 @@ export class Angkot {
     void this.d.sound.speech.say(m, key, j.t.bus.root, (s) => { r.a.talking = s; });
     this.d.hud.subtitle(PEOPLE[r.info].name, t, 1.6 + t.length * 0.06, textOf(m, key));
   }
-  private pay(j: Shift, r: Rider): void { const n = Math.min(4000 + Math.round((j.far - r.from) / 1000) * 500, 12000); j.earned += n; this.d.sound.cash(); }
+  private pay(j: Shift, r: Rider): void { const n = Math.min(2500 + Math.round((j.far - r.from) / 1000) * 500, 8000); j.earned += n; this.d.sound.cash(); }
 
   update(j: Shift, dt: number): void {
     const v = j.t.bus, { player, hud, sound, map } = this.d, p = player.position, driving = player.vehicle === v, stopped = Math.abs(v.speed) < 0.6;

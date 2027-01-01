@@ -54,13 +54,6 @@ export class Hud {
       this.labels.append(el);
       return { at: new Vector3(p.x, height(p.x, p.z), p.z), el };
     });
-    const link = document.createElement('a');
-    link.href = 'https://www.openstreetmap.org/copyright';
-    link.target = '_blank';
-    link.rel = 'noopener';
-    link.textContent = map.attribution;
-    const rinci = document.createElement('span'); rinci.textContent = `. Terrain: ${meta.source}. Aset 3D: chalidade (github.com/chalidade/character-3d). Perabot: Mint (CC0).`; const pendek = document.createElement('em'); pendek.textContent = ' · 3D: chalidade';
-    byId('credit').append(link, rinci, pendek);
     byId('misi').addEventListener('click', () => this.lipat(byId('misi').classList.contains('ringkas') ? 9 : 0));
     this.city = this.draw();
   }

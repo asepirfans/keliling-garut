@@ -311,17 +311,17 @@ export class Kriya {
   private replay(x: number, z: number): { text: string; run: () => void } | null {
     const m = this.g.save.cerita, near = (p: { x: number; z: number }, r: number) => Math.hypot(p.x - x, p.z - z) < r, pay = (n: number, why: string, rep: number) => { if (n) { this.g.earn(n, why); this.g.life.rep(rep); this.g.persist(); } };
     if (this.g.job || this.g.cerita.playing) return null;
-    if (m.f.k1 && near(this.off(this.at.kawah, 0, -0.95), 1.3)) return { text: `Bantu ngaduk dodol, upah sampai ${rupiah(30000)}`, run: () => this.dodol((s) => pay(s * 10000, 'upah ngaduk dodol', s * 2)) };
-    if (m.f.k4 && near(this.barber, 2)) return { text: `Bantu Kang Jajang nyukur, upah sampai ${rupiah(30000)}`, run: () => this.cukur(this.clients.filter((q) => q.model !== 'iwan'), (h) => pay(h * 15000, 'upah nyukur', h * 3)) };
-    if (m.f.k3 && near(this.ringside, 2.2)) return { text: `Tarung domba, hadiah sampai ${rupiah(100000)}`, run: () => this.pilih(pay) };
-    if (this.g.save.jalu && this.herd === 'kandang' && near(this.jalu, 2.6)) return { text: this.g.save.obat?.salep ? 'Obati Si Jalu pakai salep' : `Obati Si Jalu ${rupiah(25000)}`, run: () => this.obati() };
+    if (m.f.k1 && near(this.off(this.at.kawah, 0, -0.95), 1.3)) return { text: `Bantu ngaduk dodol, upah sampai ${rupiah(15000)}`, run: () => this.dodol((s) => pay(s * 5000, 'upah ngaduk dodol', s * 2)) };
+    if (m.f.k4 && near(this.barber, 2)) return { text: `Bantu Kang Jajang nyukur, upah sampai ${rupiah(14000)}`, run: () => this.cukur(this.clients.filter((q) => q.model !== 'iwan'), (h) => pay(h * 7000, 'upah nyukur', h * 3)) };
+    if (m.f.k3 && near(this.ringside, 2.2)) return { text: `Tarung domba, hadiah sampai ${rupiah(10000 + (LAWAN.length - 1) * 7000)}`, run: () => this.pilih(pay) };
+    if (this.g.save.jalu && this.herd === 'kandang' && near(this.jalu, 2.6)) return { text: this.g.save.obat?.salep ? 'Obati Si Jalu pakai salep' : `Obati Si Jalu ${rupiah(12000)}`, run: () => this.obati() };
     return null;
   }
 
   // --- Pamidangan
   private pilih(pay: (n: number, why: string, rep: number) => void): void {
     const f = this.g.save.cerita.f, buka = Math.min((f['laga.lv'] ?? 1) + 1, LAWAN.length), luka = this.g.save.jalu;
-    this.d.hud.say('Mang Odang', 'Rék ngalawan saha Si Jalu?', `Mau lawan siapa?${luka && (luka.luka > 0.3 || luka.tanduk.some((t) => t <= 0)) ? ' Si Jalu masih luka. Lebih baik diobati dulu di kandang.' : ''}`, [...LAWAN.slice(0, buka).map((q, i) => ({ text: `${q.name}, ${rupiah(20000 + i * 20000)}`, run: () => this.tanding((won) => { if (won) f['laga.lv'] = Math.max(f['laga.lv'] ?? 1, i + 1); pay(won ? 20000 + i * 20000 : 0, 'juara pamidangan', 4 + i); }, i, true) })), { text: 'Nanti saja', run: () => undefined }]);
+    this.d.hud.say('Mang Odang', 'Rék ngalawan saha Si Jalu?', `Mau lawan siapa?${luka && (luka.luka > 0.3 || luka.tanduk.some((t) => t <= 0)) ? ' Si Jalu masih luka. Lebih baik diobati dulu di kandang.' : ''}`, [...LAWAN.slice(0, buka).map((q, i) => ({ text: `${q.name}, ${rupiah(10000 + i * 7000)}`, run: () => this.tanding((won) => { if (won) f['laga.lv'] = Math.max(f['laga.lv'] ?? 1, i + 1); pay(won ? 10000 + i * 7000 : 0, 'juara pamidangan', 4 + i); }, i, true) })), { text: 'Nanti saja', run: () => undefined }]);
   }
   readonly gelanggang: Gelanggang;
   /** Yang dijalankan tiap bingkai selama adegan. */
@@ -338,7 +338,7 @@ export class Kriya {
   }
   private obati(): void {
     const s = this.g.save, { hud, sound, player } = this.d, salep = s.obat?.salep ?? 0;
-    if (salep) s.obat!.salep = salep - 1; else if (!this.g.pay(25000)) return;
+    if (salep) s.obat!.salep = salep - 1; else if (!this.g.pay(12000)) return;
     player.actor.do(new Jukut()); setTimeout(() => player.actor.do(null), 1600); sound.brush(); s.jalu = undefined; this.rawat(); sound.done(); player.actor.express('happy', 3);
     hud.toast(salep ? 'Salepnya dioles. Tanduknya disambung Mang Odang. Si Jalu siap lagi!' : 'Mang Odang mengobati Si Jalu dan menyambung tanduknya. Siap tarung lagi!', 4.5); this.g.persist();
   }

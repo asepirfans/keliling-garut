@@ -107,7 +107,7 @@ export class Kejadian {
         if (v?.kind !== 'motor') { hud.toast('Penumpangmu turun dan jalan kaki.', 3); this.done(false); return; }
         sitOnMotor(n.who, v, dt, true, true); n.gone! += Math.abs(v.speed) * dt;
         if (n.gone! > 650 && Math.abs(v.speed) > 2 && n.stage === 1) { n.stage = 2; hud.toast('"Kiri, A!" Berhenti sebentar.', 5); }
-        if (n.stage === 2 && Math.abs(v.speed) < 1) { this.g.earn(22000, 'uang bensin dari yang nebeng'); this.g.life.rep(8); this.done(); }
+        if (n.stage === 2 && Math.abs(v.speed) < 1) { this.g.jalanan(7000, 'uang bensin dari yang nebeng'); this.g.life.rep(8); this.done(); }
       }
     } else if (n.kind === 'balap') { if (n.stage && !this.g.aksi.racing) this.done(); else if (!n.stage && !hud.talking && n.clock > 1) this.done(false); }
     else if (n.kind === 'jambret') { if (!this.g.aksi.chasing) this.done(this.g.aksi.caught); }
@@ -121,7 +121,7 @@ export class Kejadian {
         left++; this.g.satwa!.steer(f.a, dt, f.to.x, f.to.z, n.scared ? 4.4 : 1.25, true);
         if (v && Math.abs(v.speed) > 1.5 && Math.hypot(f.a.x - v.x, f.a.z - v.z) < 1.5) { v.speed *= -0.2; this.d.sound.thump(); player.rig.shake = 0.2; hud.subtitle('Domba', 'MBEEEEE!', 1.6, '(Kesal, tapi tidak apa-apa)'); }
       }
-      if (!left || gap > 200 || n.clock > 45) { if (!n.scared && gap < 60) { this.g.earn(15000, 'oleh-oleh dari penggembala'); hud.toast('Penggembala: "Nuhun, Sép, sabar pisan!" Kamu dikasih telur asin.', 5); change(this.g.save, { lapar: 0.15 }); } this.done(gap < 200); }
+      if (!left || gap > 200 || n.clock > 45) { if (!n.scared && gap < 60) { this.g.jalanan(3000, 'oleh-oleh dari penggembala'); hud.toast('Penggembala: "Nuhun, Sép, sabar pisan!" Kamu dikasih telur asin.', 5); change(this.g.save, { lapar: 0.15 }); } this.done(gap < 200); }
     }
   }
   /** Bersihkan saat ganti mode atau kembali ke halaman depan. */

@@ -68,7 +68,7 @@ export class Obrolan {
     this.riddled.add(p.info.name);
     g.talk(p, p.info.name, line(p, key), options.map((text, i) => ({ text, run: () => {
       const ok = i === right;
-      if (ok) { g.harian.mark('tebak'); g.life.rep(3); g.earn(3000, 'menang tebak-tebakan'); } else this.d.sound.click();
+      if (ok) { g.harian.mark('tebak'); g.life.rep(3); g.jalanan(1000, 'menang tebak-tebakan'); } else this.d.sound.click();
       this.warm(p, 1);
       p.actor.play('laugh', false, 0.2);
       g.talk(p, p.info.name, line(p, ok ? 'tarka.ya' : 'tarka.salah'), [{ text: ok ? 'Heuheu, gampang' : `Jadi jawabannya "${options[right]}"?`, run: () => this.open(p, 2) }]);

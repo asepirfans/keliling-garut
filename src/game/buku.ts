@@ -53,8 +53,8 @@ export class Buku {
     const d = DAERAH.find((q) => q.id === id)!, { hud, sound } = this.g.d2, n = this.filled;
     if (isi === 'cap') this.g.jawara.ajar(id); else if (isi !== 'jagoan') this.g.jawara.naik(id, isi === 'jalan' ? 20 : 10);
     if (isi === 'foto' || isi === 'jalan') hud.toast(`Buku Bapa: ${ISI.find((q) => q.id === isi)!.name.toLowerCase()} ${d.name} terisi (${n}/${PENUH})`, 4);
-    if (ISI.every((q) => this.has(q.id, id))) { this.g.earn(75000, `halaman ${d.name} penuh`); this.g.life.rep(15); }
-    if (n === PENUH) { hud.reward('Buku Bapa penuh!', ['Seluruh Garut sudah kamu kelilingi', '+Rp500.000']); this.g.earn(500000, 'Buku Bapa penuh'); sound.music.sting('sukses'); }
+    if (ISI.every((q) => this.has(q.id, id))) { this.g.earn(25000, `halaman ${d.name} penuh`); this.g.life.rep(15); }
+    if (n === PENUH) { hud.reward('Buku Bapa penuh!', ['Seluruh Garut sudah kamu kelilingi', '+Rp200.000']); this.g.earn(200000, 'Buku Bapa penuh'); sound.music.sting('sukses'); }
     this.g.persist();
     return true;
   }

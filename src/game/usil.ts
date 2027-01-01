@@ -114,7 +114,7 @@ export class Usil {
   private score(title: string, note: string, n: number): void {
     if (title) this.g.aksi.shout(title); if (note) this.d.hud.toast(note, 4);
     const k = this.g.cerita.count('usil') + 1; this.g.cerita.set('usil', k); this.g.jadwal.catat('bebas');
-    if (k % 10 === 0) { this.g.earn(15000, `usil ke-${k}, warga patungan supaya kamu berhenti`); }
+    if (k % 10 === 0) { this.g.earn(4000, `usil ke-${k}, warga patungan supaya kamu berhenti`); }
     this.add(n);
   }
   private add(n: number): void { this.nakal = Math.min(this.nakal + n, 100); if (this.nakal >= 40 && !this.chase) this.alert('Euy! Saha nu ribut di dieu?!', 'Hei! Siapa yang ribut di sini?!'); }

@@ -173,7 +173,7 @@ export class Kantuk {
       crowd.gaze = 1.55; player.unseen = false; veil.classList.remove('tampak'); this.shade(0); a.asleep = false; player.rise(true);
       for (const w of ring) { if (!crowd.people.includes(w)) continue; w.home = null; w.role = null; w.mode = 'walk'; w.pause = Math.random() * 2.5; w.actor.hold(null); w.actor.play(null); }
       if (g.satwa) for (const o of pets) { const i = g.satwa.guests.indexOf(o); if (i >= 0) g.satwa.guests.splice(i, 1); }
-      const tip = 2000 + Math.floor(Math.random() * 7) * 1000;
+      const tip = 500 + Math.floor(Math.random() * 4) * 500;
       g.earn(tip, 'receh dari warga yang iba');
       setTimeout(() => hud.toast(`${night ? 'Pagi' : 'Sudah sore'}. Badanmu pegal${this.ill ? ' dan demam' : ''}. Tidur di kasur jauh lebih enak.`, 5), 2600);
       setTimeout(() => g.cerita.onMessage?.(times % 2 ? 'emak' : 'rizki', times % 2 ? 'SÉP! Cenah saré di jalan?! Kasur di imah téh keur naon?!' : 'Bro, vidéo manéh saré di jalan geus sarébu nu nongton. Judulna: “Kasur Alam”.'), 9000);

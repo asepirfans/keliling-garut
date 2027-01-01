@@ -7,7 +7,7 @@ export interface Blok { id: Kegiatan | 'malam'; from: number; to: number; name: 
 /** Hari dibagi lima. 1 jam permainan = 1 menit nyata, jadi satu blok 3-6 menit. */
 export const BLOK: Blok[] = [
   { id: 'belajar', from: 5, to: 10, name: 'Belajar', tugas: 'Latihan penca sama Emak, atau bantu sahabat Bapa', need: 1, mulai: ['Isuk-isuk kudu diajar heula!', 'Pagi waktunya belajar.'] },
-  { id: 'uang', from: 10, to: 16, name: 'Cari uang', tugas: 'Dapat Rp30.000 dari kerja apa saja', need: 30000, mulai: ['Beurang mah néangan duit.', 'Siang waktunya cari uang.'] },
+  { id: 'uang', from: 10, to: 16, name: 'Cari uang', tugas: 'Dapat Rp20.000 dari kerja apa saja', need: 20000, mulai: ['Beurang mah néangan duit.', 'Siang waktunya cari uang.'] },
   { id: 'nongkrong', from: 16, to: 19, name: 'Nongkrong', tugas: 'Ngobrol atau jajan tiga kali', need: 3, mulai: ['Soré, waktuna ngawangkong.', 'Sore waktunya nongkrong.'] },
   { id: 'bebas', from: 19, to: 22, name: 'Bebas', tugas: 'Usil dua kali, atau satu balapan, atau satu kejadian di jalan', need: 2, mulai: ['Peuting, bébas. Tong katéwak hansip.', 'Malam bebas. Jangan ketahuan hansip.'] },
   { id: 'malam', from: 22, to: 5, name: 'Jam malam', tugas: 'Pulang dan tidur. Hansip ronda sampai subuh', need: 0, mulai: ['Jam sapuluh. Hansip geus ngurilingan.', 'Jam sepuluh. Hansip sudah keliling.'] },
@@ -35,7 +35,7 @@ export class Jadwal {
     const all = this.done === 4;
     setTimeout(() => {
       this.d.hud.toast(`Jadwal ${b.name.toLowerCase()} beres (${this.done}/4)`, 3.5); this.g.life.rep(4); this.d.sound.done();
-      if (all) { this.g.earn(60000, 'jadwal hari ini lengkap'); this.d.hud.reward('Hari yang sempurna', ['Semua jadwal beres', '+Rp60.000', 'Emak bangga']); this.d.sound.music.sting('sukses'); }
+      if (all) { this.g.earn(25000, 'jadwal hari ini lengkap'); this.d.hud.reward('Hari yang sempurna', ['Semua jadwal beres', '+Rp25.000', 'Emak bangga']); this.d.sound.music.sting('sukses'); }
       this.g.persist();
     }, 1400);
   }
@@ -48,7 +48,7 @@ export class Jadwal {
     }
     // Kentongan tanda ganti jadwal, ditahan sampai tidak mengganggu dialog atau adegan.
     if (this.wait && !hud.talking && !this.g.cerita.playing && !this.g.laku.on && !this.d.player.cine && !this.g.aksi.busy && (this.wait += dt) > 0.6) { this.wait = 0; for (const i of [0, 1, 2]) setTimeout(() => sound.tok(), i * 330); hud.toast(`${b.mulai[1]} ${b.need ? `${b.tugas}.` : ''}`, 5); }
-    const n = this.n(b.id), t = b.need ? `${b.name} ${this.selesai(b) ? 'beres' : b.id === 'uang' ? `${Math.round(Math.min(n, b.need) / 1000)}/30 rb` : `${n}/${b.need}`}` : b.name;
+    const n = this.n(b.id), t = b.need ? `${b.name} ${this.selesai(b) ? 'beres' : b.id === 'uang' ? `${Math.round(Math.min(n, b.need) / 1000)}/20 rb` : `${n}/${b.need}`}` : b.name;
     if (el.textContent !== t) el.textContent = t; el.hidden = false; el.className = !b.need ? 'malam' : this.selesai(b) ? 'beres' : '';
   }
 }

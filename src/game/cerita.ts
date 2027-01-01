@@ -67,7 +67,7 @@ const ODANG = at('Mang Odang', (c) => c.k.keeper), JAJANG = at('Kang Jajang', (c
 
 export const MISSIONS: Mission[] = [
   {
-    title: 'Balik ka Lembur', goal: 'Udin, sobat Asep dari kecil, kirim pesan: rumahnya mau digusur. Asep pulang setelah lima tahun merantau. Naik delman ke alun-alun, Udin menunggu di sana.', money: 25000, rep: 10,
+    title: 'Balik ka Lembur', goal: 'Udin, sobat Asep dari kecil, kirim pesan: rumahnya mau digusur. Asep pulang setelah lima tahun merantau. Naik delman ke alun-alun, Udin menunggu di sana.', money: 15000, rep: 10,
     steps: [
       { text: () => 'Temui Mang Maman, kusir delman di depan stasiun', spot: at('Mang Maman', (c) => c.cartAt()), enter: (c) => c.waitCart(), act: { text: 'Bicara dengan Mang Maman', reach: 4.2, run: (c) => c.chat([say('maman', 'm0'), say('maman', 'm0.kuda')], () => c.next()) } },
       { text: () => 'Naik delman ke alun-alun sambil mendengar kabar kota', enter: (c) => c.rideCart(), done: (c) => !c.g.ride.on, spot: at('Alun-alun', (c) => c.d.spots.dodol) },
@@ -75,14 +75,14 @@ export const MISSIONS: Mission[] = [
     ],
   },
   {
-    title: 'Imah Udin', goal: 'Tujuh hari lagi Juragan Iwan meratakan rumah Udin jadi kolam renang. Baca suratnya, lalu tanya Pa Haji: benarkah tanahnya dulu dibayar Bapa?', money: 50000, rep: 15, gift: 'Buku Bapa',
+    title: 'Imah Udin', goal: 'Tujuh hari lagi Juragan Iwan meratakan rumah Udin jadi kolam renang. Baca suratnya, lalu tanya Pa Haji: benarkah tanahnya dulu dibayar Bapa?', money: 20000, rep: 15, gift: 'Buku Bapa',
     steps: [
       { text: () => 'Pulang, lihat rumah Udin di sebelah, dan baca surat Juragan Iwan', spot: at('Emak', (c) => c.d.spots.kos), enter: (c) => { const q = c.d.spots.kos, y = q.yaw ?? 0; c.extra('emak', { x: q.x + Math.cos(y) * 0.9 + Math.sin(y) * 0.5, z: q.z - Math.sin(y) * 0.9 + Math.cos(y) * 0.5, yaw: y }); c.extra('udin', depan(2.4, 1.3)(c)); }, act: { text: 'Peluk Emak', run: (c) => c.chat([say('emak', 'm1.sono'), say('asep', 'surat'), say('udin', 'm1')], () => { c.d.sound.ring(); c.pause(1.6, () => c.chat([say('iwan', 'm1.halo'), say('asep', 'm1.saha'), say('iwan', 'm1.kesel'), say('iwan', 'm1'), say('asep', 'm1.jawab'), say('emak', 'm1.haji'), say('udin', 'm1.nuhun')], () => c.next())); }) } },
       { text: () => 'Tanya Pa Haji di depan Masjid Agung: benarkah Bapa yang membayar tanah itu?', spot: at('Pa Haji', (c) => c.place('masjid')), enter: (c) => c.extra('haji', c.place('masjid')), act: { text: 'Bicara dengan Pa Haji', run: (c) => c.chat([say('asep', 'm1.leres'), say('haji', 'm1'), say('haji', 'm1.1'), say('asep', 'm1.tanya'), say('haji', 'm1.2'), say('haji', 'm1.3')], () => c.next()) } },
     ],
   },
   {
-    title: 'Ngaduk Dodol', goal: 'Kuitansi pertama ternyata ada di Teh Euis. Tunjukkan Buku Bapa, gantikan ia mengaduk dodol, lalu antar pesanannya selagi ia mencari kuitansinya.', money: 40000, rep: 20, gift: 'Kuitansi 1 dari 5',
+    title: 'Ngaduk Dodol', goal: 'Kuitansi pertama ternyata ada di Teh Euis. Tunjukkan Buku Bapa, gantikan ia mengaduk dodol, lalu antar pesanannya selagi ia mencari kuitansinya.', money: 15000, rep: 20, gift: 'Kuitansi 1 dari 5',
     steps: [
       { text: () => 'Kembali ke Teh Euis dan tunjukkan Buku Bapa', spot: EUIS, act: { text: 'Bicara dengan Teh Euis', run: (c) => c.chat([say('euis', 'm2'), say('asep', 'm2.naha'), say('euis', 'm2.pesen'), say('asep', 'm2.siap'), say('euis', 'm2.ulah')], () => c.next()) } },
       { text: () => 'Aduk dodol di kawah: putar terus, jaga api, masukkan bahan saat diminta', spot: at('Kawah dodol', (c) => c.k.at.kawah), act: { text: 'Mulai mengaduk', run: (c) => c.craft((done) => c.k.dodol((stars) => { if (!stars) { c.chat([say('euis', 'm2.gagal')], () => undefined); return; } c.set('bintang', stars); c.chat([say('euis', stars > 1 ? 'm2.ok3' : 'm2.ok1')], done); })) } },
@@ -91,7 +91,7 @@ export const MISSIONS: Mission[] = [
     ],
   },
   {
-    title: 'Motor Bapa', goal: 'Kuitansi kedua dipegang Mang Ujang di Kadungora, ujung utara Garut, bersama motor tua Bapa. Naik angkot ke sana, lalu buktikan motornya masih kuat menarik penumpang.', money: 50000, rep: 20, gift: 'Kuitansi 2 dari 5, motor Bapa',
+    title: 'Motor Bapa', goal: 'Kuitansi kedua dipegang Mang Ujang di Kadungora, ujung utara Garut, bersama motor tua Bapa. Naik angkot ke sana, lalu buktikan motornya masih kuat menarik penumpang.', money: 20000, rep: 20, gift: 'Kuitansi 2 dari 5, motor Bapa',
     onDone: (c) => { c.g.save.motor.mesin = Math.max(c.g.save.motor.mesin, 1); c.g.life.tune(); },
     steps: [
       { text: () => 'Pergi ke bengkel Mang Ujang di Kadungora. Jauh, jadi naik angkot 10', spot: UJANG, act: { text: 'Bicara dengan Mang Ujang', run: (c) => c.chat([say('ujang', 'm2'), say('ujang', 'm3.rem')], () => { if (!c.g.ojekOn) c.g.toggleOjek(); c.next(); }) } },
@@ -100,7 +100,7 @@ export const MISSIONS: Mission[] = [
     ],
   },
   {
-    title: 'Si Jalu Leupas', goal: 'Kuitansi ketiga ada di Mang Odang, peternak domba di Leles. Tapi urusan domba selalu didahulukan.', money: 80000, rep: 30, gift: 'Kuitansi 3 dari 5',
+    title: 'Si Jalu Leupas', goal: 'Kuitansi ketiga ada di Mang Odang, peternak domba di Leles. Tapi urusan domba selalu didahulukan.', money: 30000, rep: 30, gift: 'Kuitansi 3 dari 5',
     steps: [
       { text: () => 'Bawa motor Bapa ke Leles dan temui Mang Odang di kandang domba', spot: ODANG, enter: (c) => c.k.reset(), act: { text: 'Bicara dengan Mang Odang', reach: 4, run: (c) => c.chat([say('kuli', 'm4'), say('kuli', 'm4.1')], () => { c.k.escape(); c.next(); }) } },
       { text: () => 'Dekati Si Jalu pelan-pelan, jangan lari, lalu beri rumput', spot: (c) => ({ ...c.k.ram, label: 'Si Jalu' }), done: (c) => c.k.herd === 'ikut' },
@@ -111,7 +111,7 @@ export const MISSIONS: Mission[] = [
     ],
   },
   {
-    title: 'Preman Pasar', goal: 'Dua suruhan Juragan Iwan mengancam Teh Euis dan akan balik sore ini. Belajar penca dulu dari Emak, lalu tunggu mereka.', money: 100000, rep: 40, film: 1, telepon: () => [say('emak', 'm5.telp'), say('asep', 'm5.telp'), say('emak', 'm5.telp2')],
+    title: 'Preman Pasar', goal: 'Dua suruhan Juragan Iwan mengancam Teh Euis dan akan balik sore ini. Belajar penca dulu dari Emak, lalu tunggu mereka.', money: 40000, rep: 40, film: 1, telepon: () => [say('emak', 'm5.telp'), say('asep', 'm5.telp'), say('emak', 'm5.telp2')],
     steps: [
       { text: (c) => `Sebelum preman itu balik, belajar penca dari Emak di alun-alun (${Math.min(c.g.silat.level, 2)}/2)`, spot: at('Emak', (c) => c.g.silat.at), done: (c) => c.g.silat.level >= 2, act: { text: 'Belajar penca dari Emak', reach: 3.4, run: (c) => c.g.silat.start(c.g.silat.level) } },
       { text: () => 'Mereka datang! Cepat ke lapak Teh Euis', spot: EUIS, enter: (c) => c.thugs(), act: { text: 'Bela Teh Euis', reach: 4, run: (c) => c.chat([say('euis', 'm5'), say('dedi', 'm5')], () => c.standoff()) } },
@@ -120,7 +120,7 @@ export const MISSIONS: Mission[] = [
     ],
   },
   {
-    title: 'Cukur Asgar', goal: 'Kuitansi keempat ada di Kang Jajang, tukang cukur Asgar di Tarogong. Tangannya sakit, dan tiga orang sudah mengantre.', money: 60000, rep: 25, gift: 'Kuitansi 4 dari 5',
+    title: 'Cukur Asgar', goal: 'Kuitansi keempat ada di Kang Jajang, tukang cukur Asgar di Tarogong. Tangannya sakit, dan tiga orang sudah mengantre.', money: 25000, rep: 25, gift: 'Kuitansi 4 dari 5',
     steps: [
       { text: () => 'Temui Kang Jajang di lapak cukurnya di Tarogong', spot: JAJANG, act: { text: 'Bicara dengan Kang Jajang', run: (c) => c.chat([say('jajang', 'm6'), say('jajang', 'm6.1'), say('jajang', 'm6.kode')], () => c.next()) } },
       { text: () => 'Cukur tiga pelanggan: pilih alat dan sisi kepala, tahan sampai pas. Butuh 2 yang puas', spot: JAJANG, act: { text: 'Mulai mencukur', run: (c) => c.craft((done) => c.k.cukur(c.k.clients, (happy, pitak) => { if (happy < 2) { c.d.hud.toast(`Baru ${happy} yang puas. Coba sekali lagi.`, 4); return; } if (pitak) c.set('pitak', 1); c.chat([say('iwan', 'm6.beja')], done); })) } },
@@ -128,7 +128,7 @@ export const MISSIONS: Mission[] = [
     ],
   },
   {
-    title: 'Jakét Sukaregang', goal: 'Kuitansi terakhir ada di Pa Pardi, pembuat jaket kulit di Sukaregang. Tiga jaketnya harus naik kereta sebelum peluit berbunyi.', money: 90000, rep: 30, gift: 'Kuitansi 5 dari 5',
+    title: 'Jakét Sukaregang', goal: 'Kuitansi terakhir ada di Pa Pardi, pembuat jaket kulit di Sukaregang. Tiga jaketnya harus naik kereta sebelum peluit berbunyi.', money: 30000, rep: 30, gift: 'Kuitansi 5 dari 5',
     steps: [
       { text: () => 'Naik motor ke Sukaregang, Jalan Ahmad Yani sebelah timur', spot: PARDI, act: { text: 'Bicara dengan Pa Pardi', reach: 4.5, run: (c) => c.chat([say('pardi', 'm7'), say('pardi', 'm7.kulit')], () => c.craft((done) => c.k.kulit(() => c.chat([say('pardi', 'm7.bener')], done)))) } },
       { text: (c) => `Ngebut ke stasiun sebelum kereta berangkat${c.d.player.vehicle ? '' : '. Motormu ada di dekat lapak'}`, spot: at('Stasiun', (c) => c.place('stasiun')), enter: (c) => c.train(), tick: (c, dt) => c.race(dt), done: (c) => c.flag('naik') },
@@ -136,7 +136,7 @@ export const MISSIONS: Mission[] = [
     ],
   },
   {
-    title: 'Udag Yayan!', goal: 'Lima kuitansi sudah lengkap. Titipkan ke Pa Haji dan dengarkan cerita yang ia janjikan. Tapi kenapa Juragan Iwan selalu tahu kamu ada di mana?', money: 100000, rep: 40, gift: 'Empat kuitansi, dan satu rahasia',
+    title: 'Udag Yayan!', goal: 'Lima kuitansi sudah lengkap. Titipkan ke Pa Haji dan dengarkan cerita yang ia janjikan. Tapi kenapa Juragan Iwan selalu tahu kamu ada di mana?', money: 40000, rep: 40, gift: 'Empat kuitansi, dan satu rahasia',
     steps: [
       { text: () => 'Bawa lima kuitansi ke Pa Haji di depan Masjid Agung', spot: at('Pa Haji', (c) => c.place('masjid')), enter: (c) => { c.set('hilang', 0); c.extra('haji', c.place('masjid')); c.extra('yayan', c.near(c.place('masjid'), -2.6, 1.6), 'text'); }, act: { text: 'Titipkan kuitansi', run: (c) => c.chat([say('haji', 'm8'), say('yayan', 'm8')], () => { c.set('hilang', 1); const q = c.near(c.place('masjid'), 2.4, 0.4); if (Math.hypot(c.d.motor.x - q.x, c.d.motor.z - q.z) > 25) c.d.motor.place(q.x, q.z, q.yaw + Math.PI / 2); c.next(); }) } },
       { text: (c) => `Yayan merebut kuitansinya! Naik motor dan tempel terus dari dekat (${Math.round(c.count('tempel') * 100)}%)`, enter: (c) => { c.set('tempel', 0); c.flee(); }, tick: (c, dt) => c.chase(dt), spot: (c) => c.runner(), done: (c) => c.count('tempel') >= 1 },
@@ -166,7 +166,7 @@ export const MISSIONS: Mission[] = [
     onDone: (c) => { c.g.save.usaha.lv = 2; c.d.openStall(2); },
   },
   {
-    title: 'Hajat Imah Udin', goal: 'Rumah Udin selamat. Malam ini syukuran, di alun-alun karena terasnya tidak muat. Undang Udin, para sahabat Bapa, dan Pa Haji.', money: 300000, rep: 120, film: 1, telepon: (c) => [say('emak', c.count('akhir') === 3 ? 'm11.telp3' : 'm11.telp')], gift: 'Kota Garut, bebas dijelajahi',
+    title: 'Hajat Imah Udin', goal: 'Rumah Udin selamat. Malam ini syukuran, di alun-alun karena terasnya tidak muat. Undang Udin, para sahabat Bapa, dan Pa Haji.', money: 150000, rep: 120, film: 1, telepon: (c) => [say('emak', c.count('akhir') === 3 ? 'm11.telp3' : 'm11.telp')], gift: 'Kota Garut, bebas dijelajahi',
     steps: [
       { text: (c) => { const l = c.guests.filter(([m]) => !c.flag(`undang.${m}`)).map(([, n]) => n); return l.length ? `Undang mereka, langsung atau lewat telepon di HP: ${l.join(', ')}` : 'Semua sudah diundang'; }, spot: (c) => { const g = c.guests.find(([m]) => !c.flag(`undang.${m}`)); return g ? { ...g[2](c), label: g[1] } : null; }, enter: (c) => { c.extra('haji', c.place('masjid')); if (c.count('akhir') !== 3) c.extra('iwan', { x: 54.6, z: 77.6, yaw: 0 }, 'wait'); }, act: { text: 'Undang ke syukuran', reach: 4, run: (c) => { const g = c.guests.find(([m]) => !c.flag(`undang.${m}`)); if (g) c.invite(g[0]); } }, done: (c) => c.guests.every(([m]) => c.flag(`undang.${m}`)) },
       { text: () => 'Datang ke alun-alun. Acara mulai jam 19.00', spot: at('Syukuran', () => PARTY), act: { text: 'Mulai acara', reach: 5, run: (c) => void c.finale() } },

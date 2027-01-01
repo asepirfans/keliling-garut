@@ -39,6 +39,7 @@ import type { Borrow } from './borrow.ts';
 import { lounging, type Seats } from './seats.ts';
 import type { Apotek } from './obat.ts';
 import type { Kampung } from './kampung.ts';
+import { potong } from './upah.ts';
 import type { Bengkel } from './bengkel.ts';
 import type { Courier, Life } from './life.ts';
 import { direction, line as spoken, pick, type Line } from './lines.ts';
@@ -146,10 +147,18 @@ export class Game {
   /** Riwayat uang untuk aplikasi Dompet, terbaru di depan. */
   readonly log: { n: number; why: string }[] = [];
   get d2(): Deps { return this.d; }
-  earn(n: number, why: string): void {
+  private ditegur = 0;
+  /** Uang iseng di jalan, dibatasi per hari. Tidak dihitung sebagai kerja. */
+  jalanan(n: number, why: string): number {
+    const s = this.save; if (s.jalanan?.hari !== s.hari) s.jalanan = { hari: s.hari, n: 0 };
+    const dapat = potong(n, s.jalanan!.n); s.jalanan!.n += dapat;
+    if (dapat) this.earn(dapat, why, false); else if (n && this.ditegur !== s.hari) { this.ditegur = s.hari; this.d.hud.toast('Uang dari jalanan cukup buat hari ini. Kerja beneran, yuk: ojol, angkot, atau bantu Teh Euis.', 5); }
+    return dapat;
+  }
+  earn(n: number, why: string, kerja = true): void {
     this.save.uang += n;
     this.log.unshift({ n, why }); this.log.length = Math.min(this.log.length, 40);
-    if (!/^(jadwal|tantangan|usil|halaman|Buku)/.test(why)) this.jadwal?.catat('uang', n);
+    if (kerja && !/^(jadwal|tantangan|usil|halaman|Buku)/.test(why)) this.jadwal?.catat('uang', n);
     this.d.sound.cash();
     this.d.hud.toast(`+${rupiah(n)}  ${why}`);
   }
@@ -344,14 +353,14 @@ export class Game {
     s.done = true;
     const p = this.d.crowd.closest(s.x, s.z, 3);
     this.talk(p, s.name, spoken('terima'), [{ text: 'Sami-sami', run: () => {
-      this.earn(12000, 'ongkos antar');
+      this.earn(5000, 'ongkos antar');
       this.marks();
       if (j.stops.every((q) => q.done)) {
         const fast = j.clock < 420;
         this.job = null;
         this.save.misi.dodol++; this.harian.mark('dodol');
         this.life.rep(15);
-        this.earn(fast ? 40000 : 25000, fast ? 'bonus antar cepat' : 'upah Teh Euis');
+        this.earn(fast ? 20000 : 12000, fast ? 'bonus antar cepat' : 'upah Teh Euis');
         this.d.sound.done();
         this.idle();
         this.persist();

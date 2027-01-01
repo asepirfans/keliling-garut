@@ -39,10 +39,10 @@ export class Domba {
       if (d < 1.3 && !this.d.player.vehicle) {
         save.domba.push(s.id); this.g.harian.mark('domba');
         this.d.hud.markers.delete('domba');
-        this.g.earn(25000, `domba emas ${save.domba.length}/${this.spots.length}`);
+        this.g.earn(8000, `domba emas ${save.domba.length}/${this.spots.length}`);
         this.g.life.rep(8); this.d.sound.done(); this.d.sound.music.sting('sukses');
         void this.d.sound.speech.say('asep', 'dodol.emas').then((q) => this.d.hud.subtitle('Asep', spokenOf('asep', 'dodol.emas'), (q || 2) + 0.6, textOf('asep', 'dodol.emas')));
-        if (!this.left) { this.g.earn(500000, 'semua domba emas ketemu'); this.d.hud.reward('Pemburu Domba Emas', ['+Rp500.000', '+50 nama baik']); this.g.life.rep(50); }
+        if (!this.left) { this.g.earn(150000, 'semua domba emas ketemu'); this.d.hud.reward('Pemburu Domba Emas', ['+Rp150.000', '+50 nama baik']); this.g.life.rep(50); }
         this.g.persist();
       }
     }

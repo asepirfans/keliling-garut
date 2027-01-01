@@ -68,7 +68,7 @@ export class Ojol {
     let far = 0;
     for (let i = 1; i < route.length; i++) far += Math.hypot(graph.nodes[route[i]].x - graph.nodes[route[i - 1]].x, graph.nodes[route[i]].z - graph.nodes[route[i - 1]].z);
     if (far < 90) return null;
-    const pay = Math.round(((kind === 'orang' ? 7000 : 8500) + far * (far > 1500 ? 7 : 11)) * this.g.life.bonus * (1 + levelOf(this.s.n) * 0.06) / 500) * 500;
+    const pay = Math.round(((kind === 'orang' ? 5000 : 6000) + far * (far > 1500 ? 4.5 : 7)) * this.g.life.bonus * (1 + levelOf(this.s.n) * 0.06) / 500) * 500;
     return { kind: kind === 'makan' && !dish ? 'paket' : kind, title: kind === 'makan' && dish ? `Antar ${dish.name}` : kind === 'paket' || kind === 'makan' ? 'Antar paket' : 'Antar penumpang', from, to: { ...to, name: this.name(to.x, to.z) }, pay, far, dish, left: 14 };
   }
 
@@ -138,14 +138,14 @@ export class Ojol {
 
   private rate(n: number): void { this.s.nilai.push(n); if (this.s.nilai.length > 20) this.s.nilai.shift(); }
   private finish(j: Run, stars: number): void {
-    const { hud } = this.d, n = Math.max(1, Math.min(5, Math.round(stars))), tip = n === 5 ? Math.round((2000 + j.o.pay * 0.12) / 500) * 500 : 0, before = levelOf(this.s.n);
+    const { hud } = this.d, n = Math.max(1, Math.min(5, Math.round(stars))), tip = n === 5 ? Math.round((1000 + j.o.pay * 0.08) / 500) * 500 : 0, before = levelOf(this.s.n);
     this.g.job = null;
     this.rate(n); this.s.n++; this.s.hari = this.s.tanggal === this.g.save.hari ? this.s.hari + 1 : 1; this.s.tanggal = this.g.save.hari;
     this.g.save.misi.ojek++; this.g.harian.mark('ojol');
     this.g.life.rep(n > 3 ? 8 : 2);
     hud.markers.delete('ojek'); hud.timer(null);
     this.g.earn(j.o.pay + tip, `${j.o.title.toLowerCase()}, bintang ${n}${tip ? `, tip ${rupiah(tip)}` : ''}`);
-    if (this.s.hari === 5) setTimeout(() => this.g.earn(35000, 'bonus lima pesanan hari ini'), 1800);
+    if (this.s.hari === 5) setTimeout(() => this.g.earn(15000, 'bonus lima pesanan hari ini'), 1800);
     if (levelOf(this.s.n) > before) setTimeout(() => { hud.reward(`Ojol ${this.level}`, ['Ongkos naik 6%']); this.d.sound.music.sting('sukses'); }, 2600);
     const who = j.who;
     setTimeout(() => { who.dispose(); }, 7000);

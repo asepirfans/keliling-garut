@@ -19,7 +19,7 @@ export interface LifeDeps extends Deps { nav: Nav; landmarks: Landmarks; carts: 
 const nextRep = (l: number): number => (l + 1) ** 2 * 30;
 
 export const PRICE = { gerobak: 250000, warung: 750000, cat: 30000, mesin: [120000, 220000, 350000] };
-const RATE = [0, 55, 170], CAP = [0, 60000, 200000];
+const RATE = [0, 12, 26], CAP = [0, 18000, 40000];
 export const PAINTS: [string, number][] = [['Merah', 0x9a1d18], ['Hitam', 0x17191c], ['Putih', 0xe8e6e0], ['Biru', 0x1f4f9a], ['Hijau tosca', 0x2f9a8a], ['Kuning', 0xd9a21c]];
 const ASIDE = '#ffe066', RUN = '#ff7ab8';
 
@@ -94,7 +94,7 @@ cart(x: number, z: number): Cart | null { return this.d.carts.filter((c) => Math
     if (!best) return '';
     this.g.cerita.set('jepret', this.g.cerita.count('jepret') + 1);
     const { s } = best, first = !this.s.foto.includes(s.id), h = this.d.atmosphere.hour, golden = (h > 5.4 && h < 7.2) || (h > 16.4 && h < 18.2);
-    if (first) { this.s.foto.push(s.id); this.rep(12); this.g.earn(golden ? 25000 : 15000, golden ? 'foto kartu pos, cahaya emas' : 'foto kartu pos'); this.refresh(); this.g.persist(); }
+    if (first) { this.s.foto.push(s.id); this.rep(12); this.g.earn(golden ? 8000 : 5000, golden ? 'foto kartu pos, cahaya emas' : 'foto kartu pos'); this.refresh(); this.g.persist(); }
     return `${s.name}. ${s.note}${first ? ` Kartu pos ${this.s.foto.length}/${this.d.landmarks.shots.length}.` : ''}`;
   }
 
@@ -134,7 +134,7 @@ cart(x: number, z: number): Cart | null { return this.d.carts.filter((c) => Math
       const f = j.left / j.total, stars = f > 0.24 ? 3 : f > 0.09 ? 2 : 1;
       this.g.job = null; hud.timer(null); hud.markers.delete('kurir');
       this.s.kurir.n++; this.s.kurir.best = Math.max(this.s.kurir.best, stars);
-      this.g.earn(Math.round((j.stops.length * 5000 * (0.7 + stars * 0.35) * this.bonus) / 500) * 500, `kurir kilat, ${stars} dari 3 bintang`);
+      this.g.earn(Math.round((j.stops.length * 3000 * (0.7 + stars * 0.35) * this.bonus) / 500) * 500, `kurir kilat, ${stars} dari 3 bintang`);
       this.rep(6 * stars); this.d.sound.done(); this.g.idle(); this.g.persist();
     } else if (j.left <= 0) { this.g.job = null; hud.timer(null); hud.markers.delete('kurir'); hud.toast('Waktu habis. Paketnya diambil kurir lain.'); this.g.idle(); }
   }
@@ -170,15 +170,15 @@ cart(x: number, z: number): Cart | null { return this.d.carts.filter((c) => Math
     const near = (p: { x: number; z: number }, r: number) => Math.hypot(p.x - x, p.z - z) < r, e = this.event, { hud } = this.d;
     if (e?.kind === 'dompet' && e.stage === 'jatuh' && near(e, 2)) return { text: 'Ambil dompet', run: () => hud.say('Dompet jatuh', 'Aya dompét murag! Saha nu gaduhna?', 'Ada KTP dan uang di dalamnya. Pemiliknya mungkin belum jauh.', [
       { text: 'Kembalikan ke pemiliknya', run: () => this.owner(e) },
-      { text: 'Simpan uangnya Rp50.000', run: () => { this.s.uang += 50000; this.d.sound.cash(); this.rep(-40); hud.toast('Uang bertambah, tapi kabar cepat menyebar. Nama baik turun.'); this.end(); } },
+      { text: 'Simpan uangnya Rp20.000', run: () => { this.s.uang += 20000; this.d.sound.cash(); this.rep(-40); hud.toast('Uang bertambah, tapi kabar cepat menyebar. Nama baik turun.'); this.end(); } },
     ]) };
-    if (e?.kind === 'dompet' && e.stage === 'antar' && e.who && near(e.who, 2.6)) return { text: 'Kembalikan dompet', run: () => { const w = e.who!; this.end(); this.s.bantu++; this.rep(30); this.g.talk(w, w.info.name, line('dompet'), [{ text: 'Sami-sami', run: () => this.g.earn(20000, 'tanda terima kasih') }]); } };
+    if (e?.kind === 'dompet' && e.stage === 'antar' && e.who && near(e.who, 2.6)) return { text: 'Kembalikan dompet', run: () => { const w = e.who!; this.end(); this.s.bantu++; this.rep(30); this.g.talk(w, w.info.name, line('dompet'), [{ text: 'Sami-sami', run: () => this.g.jalanan(5000, 'tanda terima kasih') }]); } };
     if (e?.kind === 'titip' && near(e.who, 2.6)) {
       if (e.stage === 'minta') return { text: `Tanya ${e.who.info.name}`, run: () => this.g.talk(e.who, e.who.info.name, [sunda('titip'), `${say('titip')} Titipannya: ${e.dish.name.toLowerCase()}.`, 'titip'], [
         { text: 'Siap, saya belikan', run: () => { e.stage = 'cari'; e.clock = 210; const c = this.nearestCart(e.dish.id, x, z); hud.markers.delete('warga'); if (c) hud.markers.set('titipan', { x: c.x, z: c.z, color: ASIDE, label: e.dish.name }); hud.mission('Titipan warga', `Beli ${e.dish.name} dan bungkus untuk ${e.who.info.name}.`); } },
         { text: 'Punten, lagi buru-buru', run: () => this.end() },
       ]) };
-      if (e.stage === 'antar') return { text: `Serahkan ${e.dish.name}`, run: () => { const w = e.who, pay = e.dish.price + 14000; this.end(); this.s.bantu++; this.rep(18); this.g.talk(w, w.info.name, line('titip.ok'), [{ text: 'Sami-sami', run: () => this.g.earn(pay, 'ganti titipan + tip') }]); } };
+      if (e.stage === 'antar') return { text: `Serahkan ${e.dish.name}`, run: () => { const w = e.who, pay = e.dish.price + 4000; this.end(); this.s.bantu++; this.rep(18); this.g.talk(w, w.info.name, line('titip.ok'), [{ text: 'Sami-sami', run: () => this.g.earn(pay, 'ganti titipan + tip') }]); } };
     }
     if (e?.kind === 'turis' && near(e.who, 2.6)) return { text: `Bantu ${e.who.info.name}`, run: () => this.quiz(e.who) };
     if (this.s.usaha.lv && near(this.d.stall, 3)) return { text: `Ambil setoran ${rupiah(Math.floor(this.s.usaha.kas / 500) * 500)}`, run: () => this.collect() };
@@ -198,7 +198,7 @@ cart(x: number, z: number): Cart | null { return this.d.carts.filter((c) => Math
     this.end();
     const reply = (key: string) => void this.d.sound.speech.say(w.info.model, key, w.actor.root, (s) => { w.actor.talking = s; });
     this.g.talk(w, w.info.name, [sunda('turis'), `${say('turis')} Saya cari ${t.name}, ke arah mana ya?`, 'turis'], [right, ...wrong].sort((a, b) => a - b).map((i) => ({ text: `Ke ${names[i]}`, run: () => {
-      if (i === right) { this.s.bantu++; this.rep(14); this.g.earn(10000, 'tip wisatawan'); this.d.hud.toast(`Betul! "${say('turis.ya')}"`); reply('turis.ya'); } else { this.rep(-4); reply('turis.salah'); this.d.hud.toast(`Wah, salah arah. ${t.name} ada di ${names[right]}. Cek peta dulu, ya.`, 5); }
+      if (i === right) { this.s.bantu++; this.rep(14); this.g.jalanan(3000, 'tip wisatawan'); this.d.hud.toast(`Betul! "${say('turis.ya')}"`); reply('turis.ya'); } else { this.rep(-4); reply('turis.salah'); this.d.hud.toast(`Wah, salah arah. ${t.name} ada di ${names[right]}. Cek peta dulu, ya.`, 5); }
     } })));
   }
 

@@ -47,8 +47,6 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #10161a; ove
 #labels span, #penanda span { position: absolute; left: 0; top: 0; white-space: nowrap; font-size: 13px; padding: 2px 8px; background: var(--panel); border-radius: 4px; }
 #labels span::after { content: ''; position: absolute; left: 50%; top: 100%; height: 22px; border-left: 1px solid var(--ink); }
 #penanda span { font-weight: 600; border-bottom: 3px solid var(--c); }
-#credit { position: absolute; left: calc(var(--l) + 176px); bottom: calc(var(--b) - 6px); font-size: 11px; opacity: .8; text-shadow: 0 1px 2px #000; }
-#credit a { color: inherit; pointer-events: auto; }
 #gelap { position: fixed; inset: 0; background: #000; opacity: 0; transition: opacity .45s; z-index: 5; pointer-events: none; }
 #gelap.tampak { opacity: 1; }
 #tombol { position: absolute; right: var(--r); bottom: calc(var(--b) + 44px); display: none; flex-wrap: wrap-reverse; justify-content: flex-end; gap: 10px; width: 210px; }
@@ -95,7 +93,7 @@ body:not(.kemudi) :is(#b-klakson, #b-rem), body.kemudi #b-lari, .dialog #tombol,
 #babak p { font-size: 17px; }
 @keyframes babak { 0% { opacity: 0; transform: translateX(-30px); } 7%, 88% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 .judul #hud, .dalam :is(#penanda, #labels, #tombol #b-kendaraan) { display: none; }
-.foto #status, .foto #misi, .foto #kiri-bawah, .foto #atas-kanan, .foto #petunjuk, .foto #penanda, .foto #laju, .foto #tombol, .foto #credit { display: none; }
+.foto #status, .foto #misi, .foto #kiri-bawah, .foto #atas-kanan, .foto #petunjuk, .foto #penanda, .foto #laju, .foto #tombol { display: none; }
 @media (pointer: coarse) {
   #tombol { display: flex; }
   #petunjuk { bottom: 46%; }
@@ -105,7 +103,6 @@ body:not(.kemudi) :is(#b-klakson, #b-rem), body.kemudi #b-lari, .dialog #tombol,
   #peta { width: 112px; height: 112px; } #jalan { width: 112px; font-size: 12px; }
   #misi { top: calc(var(--t) + 314px); width: min(210px, 52vw); }
   #misi p { font-size: 13px; }
-  #credit { left: var(--l); }
 }
 @media (pointer: coarse) and (orientation: landscape) {
   #misi { top: var(--t); left: calc(var(--l) + 186px); width: 250px; }
@@ -440,3 +437,5 @@ body.gelut :is(#b-buku, #b-peta, #b-hp, #b-foto, #b-lari, #b-kendaraan), .gelut 
 html.bingkai, html.bingkai body { margin: 0; height: 100%; background: #0b1210; overflow: hidden; } #bungkus { position: fixed; border: 0; left: 0; top: 0; width: 100vw; height: 100dvh; } @media (orientation: portrait) { #bungkus { width: 100dvh; height: 100vw; transform-origin: 0 0; transform: translateX(100vw) rotate(90deg); } }
 #setelan #fs-kuota p { margin: 0; font-size: 15px; line-height: 1.4; } #setelan #fs-kuota button { min-height: 44px; }
 #setelan fieldset button { min-height: 44px; padding: 8px 14px; border: 0; border-radius: 8px; background: rgb(255 255 255 / .13); color: inherit; font: 600 16px/1.25 Isi, sans-serif; cursor: pointer; } #setelan fieldset button:disabled { opacity: .55; cursor: default; } #setelan fieldset button:focus-visible { outline: 3px solid #ffd24a; }
+
+#petabesar-sumber { color: inherit; font-size: 12px; opacity: .8; pointer-events: auto; white-space: nowrap; }

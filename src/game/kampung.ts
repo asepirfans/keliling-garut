@@ -8,29 +8,29 @@ export interface KampungSave { n: number; hari: number; pesta?: boolean; ide: nu
 export const awal = (): KampungSave => ({ n: 0, hari: 0, ide: 0, langkah: -1, jeda: 0 });
 /** Lima bagian kampung Udin: harga dan kiriman tiap paginya. */
 export const BAGIAN: { nama: string; harga: number; kata: [string, string]; uang: number; bahan?: number; rep?: number; hasil: string }[] = [
-  { nama: 'Pagar bambu', harga: 75000, kata: ['Pagerna heula, Sép. Sangkan nu rék ngagusur ngetok heula.', 'Pagarnya dulu, Sep. Biar yang mau gusur mengetuk dulu.'], uang: 0, rep: 4, hasil: 'Nama baik bertambah tiap pagi' },
-  { nama: 'Cat dan genteng', harga: 150000, kata: ['Catna biru. Sangkan jiga kolam renang, tapi euweuh caina.', 'Catnya biru. Biar kayak kolam renang, tapi nggak ada airnya.'], uang: 0, rep: 4, hasil: 'Silang merahnya hilang selamanya' },
-  { nama: 'Warung Dua Sobat', harga: 250000, kata: ['Warung Bapa manéh jeung Juragan, hirup deui di téras urang. Kopi gratis keur nu boga téras.', 'Warung Bapakmu dan Juragan, hidup lagi di terasku. Kopi gratis buat yang punya teras.'], uang: 20000, hasil: `${rupiah(20000)} tiap pagi` },
-  { nama: 'Kandang ayam', harga: 120000, kata: ['Tungguan, ieu mah ayam tatangga téa. Ayeuna resmi jadi ayam urang. Panjang caritana.', 'Tunggu, ini ayam tetangga itu. Sekarang resmi jadi ayamku. Panjang ceritanya.'], uang: 5000, bahan: 1, hasil: 'Telur buat masak tiap pagi' },
-  { nama: 'Pos ronda', harga: 200000, kata: ['Pos ronda! Tempat ngajaga kampung. Jeung saré beurang.', 'Pos ronda! Tempat menjaga kampung. Dan tidur siang.'], uang: 10000, rep: 6, hasil: 'Warga ronda ikut patungan' },
+  { nama: 'Pagar bambu', harga: 50000, kata: ['Pagerna heula, Sép. Sangkan nu rék ngagusur ngetok heula.', 'Pagarnya dulu, Sep. Biar yang mau gusur mengetuk dulu.'], uang: 0, rep: 4, hasil: 'Nama baik bertambah tiap pagi' },
+  { nama: 'Cat dan genteng', harga: 90000, kata: ['Catna biru. Sangkan jiga kolam renang, tapi euweuh caina.', 'Catnya biru. Biar kayak kolam renang, tapi nggak ada airnya.'], uang: 0, rep: 4, hasil: 'Silang merahnya hilang selamanya' },
+  { nama: 'Warung Dua Sobat', harga: 160000, kata: ['Warung Bapa manéh jeung Juragan, hirup deui di téras urang. Kopi gratis keur nu boga téras.', 'Warung Bapakmu dan Juragan, hidup lagi di terasku. Kopi gratis buat yang punya teras.'], uang: 9000, hasil: `${rupiah(9000)} tiap pagi` },
+  { nama: 'Kandang ayam', harga: 70000, kata: ['Tungguan, ieu mah ayam tatangga téa. Ayeuna resmi jadi ayam urang. Panjang caritana.', 'Tunggu, ini ayam tetangga itu. Sekarang resmi jadi ayamku. Panjang ceritanya.'], uang: 2000, bahan: 1, hasil: 'Telur buat masak tiap pagi' },
+  { nama: 'Pos ronda', harga: 120000, kata: ['Pos ronda! Tempat ngajaga kampung. Jeung saré beurang.', 'Pos ronda! Tempat menjaga kampung. Dan tidur siang.'], uang: 3000, rep: 6, hasil: 'Warga ronda ikut patungan' },
 ];
 type Kata = [siapa: string, sunda: string, indo: string];
 interface Langkah { teks: string; di: string; label: string; tombol: string; orang?: string; kata: Kata[] }
 /** Ide bisnis Udin: pendek, ngaco, dan anehnya selalu ada untungnya. */
 export const IDE: { judul: string; buka: Kata[]; langkah: Langkah[]; tutup: Kata[]; uang: number; hujan?: boolean }[] = [
-  { judul: 'És Kuwut Usum Hujan', hujan: true, uang: 35000,
+  { judul: 'És Kuwut Usum Hujan', hujan: true, uang: 12000,
     buka: [['Udin', 'Sép, urang boga ide! Dagang és pas hujan. Saingan nol!', 'Sep, aku punya ide! Jualan es pas hujan. Saingan nol!'], ['Asep', 'Nu meulina ogé nol, Din.', 'Yang beli juga nol, Din.'], ['Udin', 'Tah, éta tangtanganana.', 'Nah, itu tantangannya.']],
     langkah: [
       { teks: 'Tawarkan es ke Pa Haji di Masjid Agung', di: 'masjid', label: 'Pa Haji', tombol: 'Tawarkan es', orang: 'haji', kata: [['Pa Haji', 'És? Hujan-hujan kieu? Jang... Bapa mah milih ngadoakeun.', 'Es? Hujan-hujan begini? Nak... Bapak pilih mendoakan saja.']] },
       { teks: 'Coba peruntungan di stasiun, Kang Dadang lagi jaga', di: 'stasiun', label: 'Kang Dadang', tombol: 'Tawarkan es', orang: 'dadang', kata: [['Kang Dadang', 'Meuli kabéh! Panumpang tadi tijalikeuh, butuh kompres!', 'Kubeli semua! Penumpang tadi keseleo, butuh kompres!'], ['Asep', '...Ide si Udin jalan. Urang sieun.', '...Idenya si Udin jalan. Aku takut.']] }],
     tutup: [['Udin', 'Tuh, ceuk urang gé! Isukan dagang wedang jahé di kolam renang.', 'Tuh, kan kubilang! Besok jualan wedang jahe di kolam renang.']] },
-  { judul: 'Alarm Hayam', uang: 50000,
+  { judul: 'Alarm Hayam', uang: 15000,
     buka: [['Udin', 'Sép, jalma-jalma hésé hudang subuh. Urang séwakeun hayam!', 'Sep, orang-orang susah bangun subuh. Kita sewakan ayam!'], ['Asep', 'Hayamna aya tombol snooze-na teu?', 'Ayamnya ada tombol snooze nggak?'], ['Udin', 'Aya. Dibéré jagong.', 'Ada. Dikasih jagung.']],
     langkah: [
       { teks: 'Antar ayam alarm pertama ke petugas Pendopo', di: 'pendopo', label: 'Pemesan pertama', tombol: 'Serahkan ayam', orang: 'pns', kata: [['Pa Pegawai', 'Ieu hayamna? Aya garansina?', 'Ini ayamnya? Ada garansinya?'], ['Asep', 'Mun teu kongkorongok, meunang digoréng.', 'Kalau tidak berkokok, boleh digoreng.']] },
       { teks: 'Ada keluhan pelanggan di Babancong', di: 'babancong', label: 'Keluhan', tombol: 'Dengarkan keluhan', orang: 'imas', kata: [['Bu Imas', 'A! Hayamna kongkorongok jam DUA peuting! Jeung teu eureun-eureun!', 'A! Ayamnya berkokok jam DUA malam! Dan nggak berhenti!'], ['Asep', 'Éta fitur, Bu. Sangkan tiasa tahajud.', 'Itu fitur, Bu. Biar bisa tahajud.'], ['Bu Imas', '...Heueuh ogé, nya. Perpanjang saminggu.', '...Iya juga, ya. Perpanjang seminggu.']] }],
     tutup: [['Udin', 'Bénten lima! Kecuali ti hayamna, béré hiji.', 'Bintang lima! Kecuali dari ayamnya, kasih satu.']] },
-  { judul: 'Wisata Tilas Gusuran', uang: 90000,
+  { judul: 'Wisata Tilas Gusuran', uang: 25000,
     buka: [['Udin', 'Ékskavator nganggur di buruan. Urang jieun tempat wisata! Tikétna dua puluh rébu.', 'Ekskavator nganggur di halaman. Kita jadikan tempat wisata! Tiketnya dua puluh ribu.'], ['Asep', 'Aya naon waé wahanana?', 'Wahananya apa saja?'], ['Udin', 'Ningali jemuran urang.', 'Lihat jemuranku.']],
     langkah: [
       { teks: 'Minta Wulan mempromosikannya di Alun-alun', di: 'alun', label: 'Wulan', tombol: 'Minta promosi', orang: 'wulan', kata: [['Wulan', 'Spot foto jemuran di ékskavator? A... ieu mah bakal viral.', 'Spot foto jemuran di ekskavator? A... ini bakal viral.']] },
@@ -109,7 +109,7 @@ export class Kampung {
       siapa.forEach((m, i) => { const a = -1.35 + (i / (siapa.length - 1)) * 2.7, p = this.imah.titik(-24 + Math.sin(a) * 3.5, 9.3 - Math.cos(a) * 2.7); c.extra(m, { ...p, yaw: p.yaw - a }, i % 3 ? 'tepuk' : 'sorak'); });
       const p = this.imah.titik(-24, 9.6); this.d.player.place(p.x, p.z, p.yaw + Math.PI); this.d.player.camYaw = p.yaw + Math.PI; this.g.settle(); v.classList.remove('tampak'); sound.music.sting('sukses'); hud.chapter('Kampung Udin', 'Hajat Kampung', 'Semua yang pernah kamu tolong datang.');
       setTimeout(() => this.bicara([['Udin', 'Sép. Baheula urang ngan boga imah. Ayeuna urang boga kampung.', 'Sep. Dulu aku cuma punya rumah. Sekarang aku punya kampung.'], ['Emak', 'Jeung martabak! Ti Juragan. Genep dus!', 'Dan martabak! Dari Juragan. Enam dus!'], ['Udin', '...Urang nangis lain lantaran kampungna.', '...Aku nangis bukan karena kampungnya.']], () => {
-        this.g.earn(500000, 'hajat kampung'); this.g.life.rep(80); this.ubah(); setTimeout(() => { bongkar(); siapa.forEach((m) => c.usir(m)); }, 45000);
+        this.g.earn(150000, 'hajat kampung'); this.g.life.rep(80); this.ubah(); setTimeout(() => { bongkar(); siapa.forEach((m) => c.usir(m)); }, 45000);
         setTimeout(() => c.onMessage?.('udin', 'Sép, aya surat jang manéh. Ti Bandung, teu aya ngaran nu ngirimna. Di jerona poto urang duaan keur budak... jeung saurang deui. Saha ieu, Sép?'), 30000);
       }), 5200);
     }, 700);
@@ -131,7 +131,7 @@ export class Kampung {
     if (!this.d.hud.markers.has('kampung')) this.tanda();
     if (!s.hari) s.hari = h;
     if (h > s.hari) { s.hari = h; const b = BAGIAN.slice(0, s.n), u = b.reduce((q, r) => q + r.uang, 0), e = b.reduce((q, r) => q + (r.bahan ?? 0), 0); b.forEach((q) => q.rep && this.g.life.rep(q.rep)); if (u) { this.g.earn(u, 'kiriman kampung'); this.g.save.bahan += e; this.d.hud.toast(`Kiriman kampung: ${rupiah(u)}${e ? ' dan telur' : ''}`, 4); } }
-    if (!s.jawara && this.jawara.every(([, n, m]) => n >= m)) { s.jawara = true; this.g.earn(500000, 'gelar Jawara Garut'); this.g.life.rep(150); this.d.hud.reward('Jawara Garut', ['Semua daerah menaruh hormat', `+${rupiah(500000)}`]); this.d.sound.music.sting('sukses'); this.ubah(); }
+    if (!s.jawara && this.jawara.every(([, n, m]) => n >= m)) { s.jawara = true; this.g.earn(200000, 'gelar Jawara Garut'); this.g.life.rep(150); this.d.hud.reward('Jawara Garut', ['Semua daerah menaruh hormat', `+${rupiah(200000)}`]); this.d.sound.music.sting('sukses'); this.ubah(); }
   }
 }
 export type { Save };

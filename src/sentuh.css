@@ -1,5 +1,5 @@
 /* Ikon tombol hanya untuk layar sentuh; di komputer tetap tulisan. */
-#hud .ik { display: none; } #credit em { display: none; font-style: normal; }
+#hud .ik { display: none; }
 #stick.setir { width: 176px; height: 66px; margin: -33px 0 0 -88px; border-radius: 33px; }
 #stick.setir::before, #stick.setir::after { content: ''; position: absolute; top: 50%; width: 12px; height: 12px; margin-top: -6px; border: solid #fff; border-width: 0 0 3px 3px; opacity: .75; } #stick.setir::before { left: 14px; transform: rotate(45deg); } #stick.setir::after { right: 14px; transform: rotate(225deg); }
 #stick.setir i { width: 52px; height: 52px; margin: -26px; }
@@ -56,7 +56,6 @@ body:not(.kemudi) #b-gas { display: none; }
   .kemudi #hud #tombol #b-aksi.kembar { display: none; } .tebas #hud #tombol #b-tinju { right: 170px; bottom: 0; } .tebas #hud #tombol #b-barang { right: 170px; bottom: 68px; } .tebas #hud #tombol #b-ganti { right: 96px; bottom: 88px; width: 54px; height: 54px; }
   /* pesanan ojol */
   #hud #order { left: var(--kiri); right: var(--kanan); top: calc(var(--t) + 2px); width: auto; max-width: 330px; margin: 0 auto; transform: none; padding: 7px 11px 8px; } #order strong { font-size: 15px; } #order-bayar { font-size: 16px; } #hud #order p { margin: 1px 0 5px; font-size: 12.5px; } #order > i { margin-bottom: 6px; } #order button { min-height: 36px; padding: 4px 10px; } .pesanan :is(#arah, #kabar) { visibility: hidden; }
-  #credit { left: var(--l); bottom: 2px; font-size: 9.5px; opacity: .65; } #credit span { display: none; } #credit em { display: inline; }
   #hadiah { top: 14%; padding: 10px 22px 12px; } #hadiah strong { font-size: 27px; } #hadiah ul { font-size: 15px; margin-top: 4px; }
 
   /* HP Asep: satu bilah judul di atas, tidak ada baris yang saling timpa */
