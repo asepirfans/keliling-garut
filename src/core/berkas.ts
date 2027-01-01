@@ -46,10 +46,17 @@ async function mentah(k: string): Promise<ArrayBuffer> {
 }
 /** Kebalikan `selisih` di tools/kemas.ts. */
 export function pulihkan(z: Uint8Array, langkah: number): Uint8Array {
+  if (langkah < 0) return pulihBidang(z, -langkah);
   const n = z.length >> 1, out = new Uint8Array(z.length), v = new Uint16Array(n);
   for (let i = 0; i < n; i++) { const q = z[i] | (z[n + i] << 8); v[i] = ((q >> 1) ^ -(q & 1)) + (i >= langkah ? v[i - langkah] : 0); out[i * 2] = v[i] & 255; out[i * 2 + 1] = v[i] >> 8; }
   if (z.length & 1) out[z.length - 1] = z[z.length - 1];
   return out;
+}
+/** Kebalikan `bidang` di tools/kemas.ts. */
+function pulihBidang(z: Uint8Array, w: number): Uint8Array {
+  const n = z.length >> 1, v = new Int16Array(n);
+  for (let i = 0; i < n; i++) { const q = z[i] | (z[n + i] << 8), x = i % w, y = i >= w; v[i] = ((q >> 1) ^ -(q & 1)) + (x ? v[i - 1] : 0) + (y ? v[i - w] : 0) - (x && y ? v[i - w - 1] : 0); }
+  return new Uint8Array(v.buffer);
 }
 async function gunzip(b: Uint8Array): Promise<ArrayBuffer> {
   if (typeof DecompressionStream === 'undefined') { const { gunzipSync } = await import('three/addons/libs/fflate.module.js') as { gunzipSync: (b: Uint8Array) => Uint8Array }, u = gunzipSync(b); return u.buffer.slice(u.byteOffset, u.byteOffset + u.byteLength) as ArrayBuffer; }
@@ -60,7 +67,7 @@ export async function buka(b: ArrayBuffer): Promise<ArrayBuffer> {
   const v = new DataView(b), gz = v.getUint16(0, true) === 0x8b1f;
   if (gz) return gunzip(new Uint8Array(b));
   if (v.getUint32(0, true) !== TANDA) return b;
-  return pulihkan(new Uint8Array(await gunzip(new Uint8Array(b, 8))), v.getUint32(4, true)).buffer as ArrayBuffer;
+  return pulihkan(new Uint8Array(await gunzip(new Uint8Array(b, 8))), v.getInt32(4, true)).buffer as ArrayBuffer;
 }
 const jalan = new Map<string, Promise<ArrayBuffer>>();
 /** Paling banyak enam berkas diunduh dan dibuka bersamaan: semuanya sekaligus membuat memori HP melonjak saat memuat. */
@@ -69,9 +76,19 @@ async function giliran<T>(f: () => Promise<T>): Promise<T> {
   if (sibuk >= 6) await new Promise<void>((ok) => { antri.push(ok); }); else sibuk++;
   try { return await f(); } finally { const n = antri.shift(); if (n) n(); else sibuk--; }
 }
+/** Unduhan yang sudah dimulai sebelum ada yang memintanya; isinya masih padat dan dilepas begitu dipakai. */
+const hangat = new Map<string, Promise<ArrayBuffer>>(), diminta = new Set<string>();
+/** Mulai mengunduh berkas yang pasti dipakai sebentar lagi, supaya internetnya tidak menganggur selagi kota dibangun. */
+export function panaskan(list: string[]): void {
+  const antre = list.filter((k) => !diminta.has(k));
+  for (let i = 0; i < 4; i++) void (async () => { for (let k = antre.shift(); k; k = antre.shift()) { if (diminta.has(k)) continue; diminta.add(k); const p = mentah(k); hangat.set(k, p); await p.catch(() => { hangat.delete(k); }); } })();
+}
+/** Ukuran unduhan semua berkas ini menurut daftar, untuk garis kemajuan. */
+export const berat = (list: string[]): number => list.reduce((a, k) => a + (daftar[k]?.[1] ?? 0), 0);
+const dariHangat = (k: string): Promise<ArrayBuffer> => { const h = hangat.get(k); diminta.add(k); if (!h) return mentah(k); hangat.delete(k); return h.catch(() => mentah(k)); };
 export function ambil(k: string): Promise<ArrayBuffer> {
   let p = jalan.get(k);
-  if (!p) { p = giliran(() => mentah(k).then(buka)).finally(() => jalan.delete(k)); jalan.set(k, p); }
+  if (!p) { p = giliran(() => dariHangat(k).then(buka)).finally(() => jalan.delete(k)); jalan.set(k, p); }
   return p;
 }
 

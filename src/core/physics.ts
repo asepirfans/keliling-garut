@@ -7,6 +7,9 @@ import type { Terrain } from '../../shared/heightfield.ts';
 const BODY = 0x00010001, CAMERA = 0x00020002;
 const HALF = 600, CELL = 10;
 export type Collider = RAPIER.Collider;
+let siap: Promise<void> | null = null;
+/** Dipanggil paling awal supaya mesinnya terunduh bersama petanya. */
+export const siapFisika = (): Promise<void> => (siap ??= RAPIER.init());
 
 /** Dunia Rapier: tanah, dinding, dan benda tetap. Pemain dan kendaraan bergerak kinematis di dalamnya. */
 export class Physics {
@@ -22,7 +25,7 @@ export class Physics {
   }
 
   static async create(terrain: Terrain, map: MapData): Promise<Physics> {
-    await RAPIER.init();
+    await siapFisika();
     const p = new Physics(terrain);
     for (const [k, c] of Object.entries(map.chunks)) p.pending.set(k, c);
     p.stream(0, 0, 620, 9999);

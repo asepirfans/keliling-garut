@@ -1,5 +1,5 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { PNG } from 'pngjs';
+import sharp from 'sharp';
 import { CHUNK, PLAY_RADIUS, chunkKey, type Building, type MapData, type Road } from '../shared/map-types.ts';
 import { centroid, clean, isRect } from './bentuk.ts';
 import { insideRing, parseOsm, signedArea, type OsmElement, type Point, type Tags } from './osm.ts';
@@ -183,16 +183,17 @@ for (const { tags: t, outer, holes } of osm.areas) {
   else if (['park', 'garden', 'pitch'].includes(t.leisure) || ['grass', 'meadow', 'cemetery', 'forest', 'village_green', 'recreation_ground'].includes(t.landuse) || ['wood', 'grassland', 'scrub'].includes(t.natural)) { keepArea(green, outer, holes); surfaceUse.green++; }
   else if (t.place === 'square' || t.amenity === 'parking' || (t.highway && t.area === 'yes') || t['area:highway']) { keepArea(foot, outer, holes); surfaceUse.paved++; }
 }
-function writeMask(file: string, r: DistanceMask, g: DistanceMask, b: DistanceMask): number {
-  const png = new PNG({ width: r.size, height: r.size, colorType: 2 });
-  for (let i = 0; i < r.size * r.size; i++) png.data.set([r.byte(i), g.byte(i), b.byte(i), 255], i * 4);
-  const buffer = PNG.sync.write(png, { colorType: 2, deflateLevel: 9 });
+/** WebP tanpa susut: isinya persis sama dengan PNG, ukurannya seperempatnya. */
+async function writeMask(file: string, r: DistanceMask, g: DistanceMask, b: DistanceMask): Promise<number> {
+  const px = new Uint8Array(r.size * r.size * 3);
+  for (let i = 0; i < r.size * r.size; i++) px.set([r.byte(i), g.byte(i), b.byte(i)], i * 3);
+  const buffer = await sharp(px, { raw: { width: r.size, height: r.size, channels: 3 } }).webp({ lossless: true, quality: 100, effort: 6 }).toBuffer();
   writeFileSync(`${root}public/map/${file}`, buffer);
   return buffer.length;
 }
 mkdirSync(`${root}public/map`, { recursive: true });
 const keepMasks = process.argv.includes('--tanpa-masker'); // masker lama dipakai lagi, jauh lebih cepat
-const maskBytes = keepMasks ? 0 : writeMask('surface.png', road, foot, unused) + writeMask('cover.png', green, water, rail);
+const maskBytes = keepMasks ? 0 : (await writeMask('surface.webp', road, foot, unused)) + (await writeMask('cover.webp', green, water, rail));
 
 const plaza = osm.areas.find((a) => a.tags.name === 'Alun-Alun Garut');
 if (!plaza) throw new Error('Poligon Alun-Alun Garut tidak ditemukan di data OSM');
@@ -212,7 +213,7 @@ const map: MapData = {
   osmTimestamp: osm.newest,
   chunkSize: CHUNK,
   playRadius: PLAY_RADIUS,
-  masks: { half: MASK.half, range: MASK.range, surface: 'surface.png', cover: 'cover.png' },
+  masks: { half: MASK.half, range: MASK.range, surface: 'surface.webp', cover: 'cover.webp' },
   chunks,
   roads,
   decor,

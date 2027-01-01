@@ -35,7 +35,9 @@ const STARS = new Set(['iwan', 'dedi', 'satpam', 'yayan', 'polisi', 'ojol', 'jek
 /** Tokoh cerita yang wajahnya gampang dikenali tidak boleh punya kembaran yang jalan-jalan di kota. */
 const TOKOH = new Set(['udin', 'euis', 'emak', 'haji', 'maman', 'jajang', 'pardi', 'kuli']);
 const FOLK = PEOPLE.flatMap((p, i) => (STARS.has(p.model) || TOKOH.has(p.model) ? [] : [i]));
-const FIRST = ['dadang', 'ujang', 'neng', 'euis', 'maman', 'rina', 'rizki', 'cecep', 'imas', 'pns'];
+/** Cukup untuk halaman depan; disusul LALU begitu tombol mulai tampil. */
+export const FIRST = ['dadang', 'neng', 'ujang', 'euis'];
+export const LALU = ['maman', 'rina', 'rizki', 'cecep', 'imas', 'pns'];
 export const ADULTS = PEOPLE.flatMap((p, i) => (p.child || ['polisi', 'ojol', 'jek'].includes(p.model) ? [] : [i]));
 export const RIDERS = [...['ojol', 'jek', 'jajang', 'rizki', 'ojol', 'rina', 'wulan', 'jek', 'pns', 'neng'].map(by)];
 
@@ -104,9 +106,12 @@ export class Crowd {
     this.distant = new Distant();
   }
 
-  /** Sepuluh orang pertama cukup untuk mulai; sisanya menyusul lewat `rest`, supaya unduhan awal kecil. */
+  /** Empat orang pertama cukup untuk mulai; sisanya menyusul lewat `susul` dan `rest`, supaya unduhan awal kecil. */
   async load(): Promise<void> { await Promise.all(FIRST.map((m) => this.fetch(by(m)))); }
   private async fetch(i: number): Promise<void> { const p = PEOPLE[i]; this.models[i] = await loadModel(p.model, p.sex, p.scale); }
+  private bebas = false;
+  /** Tombol mulai sudah tampil: wajah lain boleh diunduh sambil pemain melihat-lihat. */
+  async susul(): Promise<void> { if (this.bebas) return; this.bebas = true; for (const m of LALU) if (!this.models[by(m)]) await this.fetch(by(m)).catch((e: unknown) => console.warn('Warga tidak termuat', e)); }
   async rest(): Promise<void> {
     this.distant.load(this.scene);
     if (hemat) return; // yang lain menyusul satu per satu saat ada yang membutuhkannya
@@ -114,7 +119,7 @@ export class Crowd {
   }
   private readonly minta = new Set<number>();
   /** Mode hemat: unduh tokoh ini sekarang juga, sekali saja. */
-  private perlu(i: number): void { if (!hemat || i < 0 || this.models[i] || this.minta.has(i)) return; this.minta.add(i); void this.fetch(i).catch(() => { setTimeout(() => this.minta.delete(i), 8000); }); }
+  private perlu(i: number): void { if (!hemat || !this.bebas || i < 0 || this.models[i] || this.minta.has(i)) return; this.minta.add(i); void this.fetch(i).catch(() => { setTimeout(() => this.minta.delete(i), 8000); }); }
   private known(i: number): boolean { return !!this.models[i]; }
   /** Warga umum untuk pos ini; mode hemat memakai wajah yang sudah ada. */
   private umum(id: number): number { const all = hemat ? FOLK.filter((i) => this.known(i)) : FOLK; return all[(id * 7 + 3) % all.length]; }
