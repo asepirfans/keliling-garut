@@ -1,0 +1,8 @@
+node_modules/
+dist/
+data/raw/
+__pycache__/
+*.tar.gz
+gambar-terbaru.jpg
+layar-hp.png
+.env*

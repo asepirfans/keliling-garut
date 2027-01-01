@@ -1,0 +1,48 @@
+{
+ "source": "Terrain Tiles (Mapzen/Tilezen, AWS Open Data)",
+ "baseElevation": 724.3,
+ "near": {
+  "file": "near.bin",
+  "size": 401,
+  "half": 1000,
+  "unit": 0.01
+ },
+ "mid": {
+  "file": "mid.bin",
+  "size": 721,
+  "half": 3600,
+  "unit": 0.02
+ },
+ "far": {
+  "file": "far.bin",
+  "size": 1025,
+  "half": 30720,
+  "unit": 0.1
+ },
+ "peaks": [
+  {
+   "name": "Gunung Guntur",
+   "x": -6563,
+   "z": -8124,
+   "elevation": 2236,
+   "distance": 10444,
+   "bearing": 321.1
+  },
+  {
+   "name": "Gunung Cikuray",
+   "x": -4516,
+   "z": 11797,
+   "elevation": 2792,
+   "distance": 12632,
+   "bearing": 200.9
+  },
+  {
+   "name": "Gunung Papandayan",
+   "x": -20434,
+   "z": 12506,
+   "elevation": 2651,
+   "distance": 23957,
+   "bearing": 238.5
+  }
+ ]
+}

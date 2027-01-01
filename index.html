@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Keliling Garut</title>
+<meta name="claude:search" content="Game simulator hidup 3D orang ketiga di Garut, dari seluruh Garut Kota sampai Tarogong, Leles, dan Kadungora, dari data OpenStreetMap dan elevasi asli, bergaya dunia terbuka. Pemain menyelesaikan cerita tiga belas misi sampai tamat, naik motor dan delman, berkelahi, duduk, melompat, belanja di mal, memasak dan makan di rumah, serta bekerja sebagai ojol, sopir angkot, atau kurir. Ada HP di dalam game dengan pesan, telepon, browser, kamera, dan media sosial, serta warga yang mengobrol dalam bahasa Sunda. Empat mode langsung main: Balapan, Kabur dari Patroli, Kejar Copet, dan Gaspol 2 Menit.">
+<link rel="icon" type="image/svg+xml" href="/ikon.svg">
+<link rel="preload" as="font" type="font/woff2" href="/font/judul.woff2" crossorigin>
+<script>if (window.name === 'garut-bungkus') parent.postMessage('garut-hidup', '*');</script>
+<script type="application/json" id="berkas">{}</script>
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="Kota Garut 3D"></canvas>
+<div id="hud">
+  <div id="labels" hidden></div>
+  <div id="penanda"></div>
+  <div id="balon"></div>
+  <section id="status" aria-label="Keadaanmu">
+    <div id="uang"></div>
+    <div id="gelar"></div>
+    <div id="jam"></div>
+    <div id="jadwal" hidden></div>
+    <div id="kondisi" role="status" hidden></div>
+    <div class="bar"><span>Tenaga</span><i><b id="b-tenaga-isi"></b></i></div>
+  </section>
+  <section id="misi" hidden><strong id="misi-judul"></strong><p id="misi-isi"></p><div id="misi-kuitansi" hidden></div><div id="misi-langkah" aria-hidden="true"></div><p id="misi-hadiah"></p></section>
+  <section id="hadiah" hidden aria-live="polite"><span>Misi selesai</span><strong id="hadiah-judul"></strong><ul id="hadiah-isi"></ul></section>
+  <section id="tamat" hidden><div id="tamat-isi"></div><button id="tamat-lewati" type="button">Lewati</button></section>
+  <div id="kiri-bawah">
+    <canvas id="peta" width="196" height="196" aria-label="Peta mini"></canvas>
+    <button id="b-rute" type="button" hidden>Lihat rute</button>
+    <div id="jalan"></div>
+  </div>
+  <section id="gelut" hidden aria-label="Tenaga"><div><span>Asep</span><i><b id="gelut-aku"></b></i><i id="gelut-jero" hidden><b></b></i></div><div id="gelut-lawan" hidden><span id="gelut-nama"></span><i><b id="gelut-dia"></b></i></div></section>
+  <div id="laju" hidden></div>
+  <section id="aksi" hidden aria-label="Turbo dan combo"><strong id="combo"></strong><i class="tipis"><b id="combo-sisa"></b></i><span>Turbo</span><i><b id="turbo-isi"></b></i></section>
+  <div id="bintang" hidden aria-label="Tingkat kejaran patroli"></div>
+  <section id="lomba" hidden aria-live="off"><strong id="lomba-besar"></strong><span id="lomba-kecil"></span><i><b id="lomba-isi"></b></i></section>
+  <div id="pop" aria-live="polite"></div>
+  <section id="arah" hidden aria-label="Petunjuk jalan">
+    <svg id="arah-ikon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4M6 10l6-6 6 6"/></svg>
+    <div><strong id="arah-jarak"></strong><span id="arah-teks"></span><small id="arah-lalu"></small></div>
+    <b id="arah-sisa"></b>
+  </section>
+  <div id="waktu" role="timer" hidden></div>
+  <section id="order" hidden aria-live="polite">
+    <div><strong id="order-judul"></strong><b id="order-bayar"></b></div>
+    <p id="order-isi"></p>
+    <i><b id="order-sisa"></b></i>
+    <div><button id="order-tidak" type="button">Lewati</button><button id="order-ya" type="button">Terima (Y)</button></div>
+  </section>
+  <div id="masak" hidden><span id="masak-teks"></span><i><b id="masak-pas"></b><u id="masak-jarum"></u></i></div>
+  <section id="alat" hidden aria-label="Tombol permainan"><header><strong id="alat-judul"></strong><p id="alat-pesan" aria-live="polite"></p><div id="alat-ukur"></div></header><div id="alat-lain"></div><div id="alat-kiri"></div><div id="alat-kanan"></div></section>
+  <button id="b-jalan" type="button" hidden></button>
+  <div id="petunjuk" role="status" hidden></div>
+  <div id="kabar" role="status" hidden></div>
+  <p id="ucapan" hidden></p>
+  <section id="kuitansi" hidden aria-live="polite"><small id="kuitansi-label"></small><strong id="kuitansi-no"></strong><img id="kuitansi-foto" alt="Foto lama dua sahabat di depan warung" hidden><b id="kuitansi-uang"></b><p id="kuitansi-isi"></p><em id="kuitansi-dari"></em><button id="kuitansi-tutup" type="button"></button></section>
+  <section id="babak" hidden aria-live="polite"><span id="babak-no"></span><strong id="babak-judul"></strong><p id="babak-tip"></p></section>
+  <section id="dialog" hidden aria-live="polite">
+    <strong id="dialog-nama"></strong>
+    <p id="dialog-sunda" lang="su"></p>
+    <p id="dialog-indo"></p>
+    <div id="dialog-pilihan"></div>
+  </section>
+  <div id="atas-kanan">
+    <button id="b-kamera" type="button" title="Kamera kemudi (V)" aria-pressed="false" hidden>Kemudi</button>
+    <button id="b-payung" type="button" title="Payung (U)" aria-pressed="false" hidden>Payung</button>
+    <button id="b-buku" type="button" title="Buku Bapa (B)" aria-expanded="false" aria-controls="buku">Buku</button>
+    <button id="b-foto" type="button" title="Mode foto (P)">Foto</button>
+    <button id="b-peta" type="button" title="Peta (M)" aria-expanded="false" aria-controls="petabesar">Peta</button>
+    <button id="b-hp" type="button" title="HP (Tab)" aria-expanded="false" aria-controls="hp">HP</button>
+    <button id="b-menu" type="button" title="Menu (Esc)" aria-haspopup="dialog" aria-controls="jeda">Menu</button>
+  </div>
+  <section id="hp" hidden aria-label="HP Asep">
+    <header><b id="hp-jam"></b><i><b id="hp-baterai"></b></i></header>
+    <div id="hp-atas"><strong id="hp-judul"></strong><button id="hp-tutup" type="button" aria-label="Tutup HP">Tutup</button></div>
+    <div id="hp-layar"></div>
+    <footer><button id="hp-kembali" type="button">Kembali</button><button id="hp-beranda" type="button">Beranda</button></footer>
+  </section>
+  <div id="foto" hidden>
+    <span class="keys">WASD gerak, E/Q naik turun, gulir untuk zoom</span>
+    <button id="foto-jepret" type="button">Jepret</button>
+    <button id="foto-tutup" type="button">Selesai</button>
+  </div>
+  <figure id="hasil" hidden><img alt="Hasil foto"><figcaption><strong id="hasil-info"></strong> Tahan atau klik kanan gambar untuk menyimpan. <button id="hasil-tutup" type="button">Tutup</button></figcaption></figure>
+  <pre id="debug" hidden></pre>
+  <div id="stick" aria-hidden="true"><i></i></div>
+  <div id="tombol">
+    <button id="b-klakson" type="button">Klakson</button>
+    <button id="b-turbo" type="button">Turbo</button>
+    <button id="b-rem" type="button">Rem</button>
+    <button id="b-lari" type="button">Lari</button>
+    <button id="b-lompat" type="button">Lompat</button>
+    <button id="b-pukul" type="button">Pukul</button>
+    <button id="b-tendang" type="button">Tendang</button>
+    <button id="b-tinju" type="button">Tinju</button>
+    <button id="b-barang" type="button">Sapu</button>
+    <button id="b-ganti" type="button">Ganti</button>
+    <button id="b-seruduk" type="button" hidden>Seruduk</button>
+    <button id="b-tangkis" type="button">Tangkis</button>
+    <button id="b-usil" type="button" hidden>Usil</button>
+    <button id="b-kendaraan" type="button">Naik</button>
+    <button id="b-aksi" type="button" hidden>Aksi</button>
+  </div>
+  <section id="petabesar" hidden aria-label="Peta kota">
+    <canvas id="petabesar-kanvas" aria-label="Geser, perbesar, dan ketuk untuk memasang tanda"></canvas>
+    <header><h2>Peta Garut</h2><button id="petabesar-hapus" type="button" hidden>Hapus tanda</button><button id="petabesar-tutup" type="button">Tutup</button></header>
+    <div id="petabesar-zoom"><button id="petabesar-dekat" type="button" aria-label="Perbesar">+</button><button id="petabesar-jauh" type="button" aria-label="Perkecil">−</button><button id="petabesar-aku" type="button">Aku</button></div>
+    <aside><p>Ketuk peta atau pilih tempat untuk memasang tanda.</p><div id="petabesar-saring"></div><div id="petabesar-daftar"></div></aside>
+  </section>
+  <div id="credit"></div>
+  </div>
+<div id="kilat"></div>
+<div id="film" hidden><div id="film-teks"></div><button id="film-lewati" type="button">Lewati</button></div>
+<div id="gelap"></div>
+<div id="kelopak" hidden></div>
+<section id="buku" hidden role="dialog" aria-modal="true" aria-label="Buku Bapa">
+  <div id="buku-lembar">
+    <div id="buku-kiri"><h2>Buku Bapa <span id="buku-jumlah"></span></h2><div id="buku-peta"></div><button id="buku-jurus" type="button">Jurus</button></div>
+    <article id="buku-halaman"></article>
+    <button id="buku-tutup" type="button">Tutup</button>
+  </div>
+</section>
+<section id="jeda" hidden role="dialog" aria-modal="true" aria-labelledby="jeda-judul">
+  <div>
+    <h2 id="jeda-judul">Jeda</h2>
+    <button id="jeda-lanjut" type="button" class="utama">Lanjut main</button>
+    <button id="jeda-musik" type="button">Musik: nyala</button>
+    <button id="jeda-setelan" type="button">Setelan</button>
+    <button id="jeda-home" type="button">Ke halaman depan</button>
+    <p>Ceritamu disimpan. Pesanan atau ronde yang belum selesai harus diulang.</p>
+  </div>
+</section>
+<form id="setelan" class="lembar" hidden>
+  <header><h2>Setelan</h2><button id="setelan-tutup" type="button">Selesai</button></header>
+  <div class="kolom">
+  <fieldset id="fs-gambar"><legend>Gambar</legend>
+    <label>Kualitas <select id="quality"><option value="auto">Otomatis (jaga lancar)</option><option value="ringan">Ringan</option><option value="low">Rendah</option><option value="medium">Sedang</option><option value="high">Tinggi</option></select></label>
+    <label>Warna <select id="gaya"><option value="natural">Natural</option><option value="hangat">Sinematik hangat</option><option value="dingin">Film dingin</option></select></label>
+    <label>Pekat warna <input type="range" id="pekat" min="0.6" max="1.4" step="0.05"></label>
+    <label>Terang <input type="range" id="terang" min="0.7" max="1.4" step="0.05"></label>
+    <label>FPS <select id="fps"><option value="60">60</option><option value="30">30 (hemat)</option></select></label>
+  </fieldset>
+  <fieldset id="fs-kuota"><legend>Kuota internet</legend>
+    <label>Unduhan <select id="kuota"><option value="hemat">Hemat</option><option value="penuh">Lengkap</option></select></label>
+    <p id="kuota-ket"></p>
+    <p id="kuota-angka" role="status"></p>
+    <button id="kuota-unduh" type="button">Unduh semua sekarang</button>
+    <button id="kuota-hapus" type="button">Hapus simpanan di HP</button>
+  </fieldset>
+  <fieldset><legend>Suara</legend>
+    <label>Semua suara <input type="range" id="volume" min="0" max="1" step="0.05"></label>
+    <label>Musik <input type="range" id="v-musik" min="0" max="1" step="0.05"></label>
+    <label><input type="checkbox" id="musik"> Musik latar</label>
+  </fieldset>
+  <fieldset><legend>Tampilan</legend>
+    <button id="bebaskan" type="button">Asep nyangkut? Pindah ke jalan terdekat</button>
+    <label>Garis rute <select id="rute"><option value="otomatis">Saat berkendara</option><option value="selalu">Selalu tampil</option><option value="tekan">Hanya kalau ditekan</option></select></label>
+    <label><input type="checkbox" id="efek-darah"> Darah saat domba bertarung</label>
+    <label><input type="checkbox" id="efek-sinema"> Kamera sinema saat ngobrol dan film</label>
+    <label><input type="checkbox" id="efek-blur"> Blur saat ngebut</label>
+    <label><input type="checkbox" id="efek-pantul"> Pantulan jalan basah</label>
+    <label><input type="checkbox" id="show-peaks"> Nama gunung</label>
+    <label><input type="checkbox" id="show-estimates"> Warnai tinggi perkiraan</label>
+    <label><input type="checkbox" id="show-debug"> Panel debug</label>
+    <p id="legend" hidden><i class="known"></i> tinggi dari OSM <i class="guess"></i> perkiraan</p>
+  </fieldset>
+  <fieldset><legend>Tombol</legend>
+    <dl class="tuts"><dt>W A S D</dt><dd>jalan, setir</dd><dt>Shift</dt><dd>lari</dd><dt>E</dt><dd>bicara, masuk, pakai benda</dd><dt>F</dt><dd>naik dan turun kendaraan</dd><dt>Spasi</dt><dd>lompat, rem</dd><dt>C</dt><dd>duduk</dd><dt>J atau klik kiri</dt><dd>pukul</dd><dt>K atau klik kanan</dt><dd>tendang</dd><dt>L</dt><dd>tangkis</dd><dt>H</dt><dd>klakson</dd><dt>M</dt><dd>peta</dd><dt>N</dt><dd>lihat rute sebentar</dd><dt>Tab</dt><dd>HP</dd><dt>P</dt><dd>mode foto</dd><dt>U</dt><dd>payung</dd><dt>Y</dt><dd>terima pesanan ojol</dd></dl>
+    <p>Di layar sentuh: sisi kiri untuk jalan, sisi kanan untuk melihat.</p>
+  </fieldset>
+  </div>
+</form>
+<section id="kredit" class="lembar" hidden>
+  <header><h2>Kredit</h2><button id="kredit-tutup" type="button">Selesai</button></header>
+  <div class="kolom">
+    <div><h3>Kota</h3><p>Data peta © kontributor OpenStreetMap (ODbL). Tinggi tanah dari Terrarium. Letak, bentuk, dan nama jalan serta tapak bangunan di Garut Kota, Tarogong, sampai Kadungora asli; lebar jalan dilebarkan untuk bermain. Bentuk jembatan, tugu bundaran, terminal, gapura, pasar, dan pom bensin perkiraan. Warna langit dihitung dari data hamburan cahaya Three Geospatial (MIT, model Bruneton). Bentuk landmark dibuat ulang dari foto acuan; bagian yang tidak terlihat di foto adalah perkiraan. Isi ruangan masjid, stasiun, pendopo, dan Ciplaz juga perkiraan, begitu pula muka gedung Ciplaz; hanya tapaknya yang asli. Nama mal dan toko besar milik pemiliknya masing-masing; game ini tidak terafiliasi.</p></div>
+    <div><h3>Orang dan kuda</h3><p>Aset 3D oleh chalidade, <a href="https://github.com/chalidade/character-3d" target="_blank" rel="noopener">github.com/chalidade/character-3d</a>. Diubah untuk game ini: rangka, jumlah segitiga, dan tekstur disesuaikan. Bahan dasarnya MakeHuman dan MPFB2 (CC0) dan rekaman gerak CMU (mocap.cs.cmu.edu, dibuat dengan dana NSF EIA-0196217). Sebagian gerak dari Microsoft Rocketbox (MIT). Tokoh, dialog, dan nama toko kecil dalam game ini fiktif.</p></div>
+    <div><h3>Kendaraan dan perabot</h3><p>Mobil, angkot, motor, becak, gerobak, warung, lapak, dan hewan oleh chalidade (tautan di atas), diubah jumlah segitiga, warna, dan pelat nomornya. Perabot dari katalog Mint (CC0). Kereta delman, logo, dan bangunan dibuat untuk game ini.</p></div>
+    <div><h3>Musik</h3><p>Lagu tema dan suasana digubah untuk game ini dalam laras degung, dimainkan dengan rekaman alat musik VCSL (CC0).</p></div>
+    <div><h3>Huruf</h3><p>Shrikhand dan Barlow (SIL Open Font License).</p></div>
+  </div>
+</section>
+<section id="papan" hidden aria-labelledby="papan-judul">
+  <h2 id="papan-judul"></h2><strong id="papan-skor"></strong><p id="papan-rekor"></p><div id="papan-tingkat"></div>
+  <button id="papan-lagi" type="button" class="utama">Main lagi</button>
+  <div><button type="button" data-mode="balap">Balapan</button><button type="button" data-mode="kabur">Kabur dari Patroli</button><button type="button" data-mode="copet">Kejar Copet</button><button type="button" data-mode="gaspol">Gaspol 2 Menit</button><button type="button" data-mode="domba">Adu Domba</button></div>
+  <button id="papan-keliling" type="button">Keliling Garut saja</button>
+  <button id="papan-home" type="button">Ke halaman depan</button>
+</section>
+<main id="judul" hidden>
+  <img src="/logo.svg" alt="Keliling Garut">
+  <nav>
+    <button id="j-lanjut" type="button" hidden>Lanjut keliling<small id="j-info"></small></button>
+    <p id="j-pulih" role="status" hidden></p>
+    <button id="j-baru" type="button">Mulai keliling<small>Lima daerah, lima sahabat, satu buku yang harus penuh</small></button>
+    <button id="j-musik" type="button">Musik: nyala</button>
+    <button id="j-kuota" type="button">Grafis dan kuota</button>
+    <button id="j-setelan" type="button">Setelan</button>
+    <button id="j-kredit" type="button">Kredit</button>
+  </nav>
+  <div id="mode">
+    <h2>Main cepat</h2>
+    <div>
+      <button type="button" data-mode="balap"><img src="/foto/mode-balap.webp" alt="" width="560" height="482"><strong>Balapan</strong><span>Salip semua lawan sampai finis</span><em></em></button>
+      <button type="button" data-mode="kabur"><img src="/foto/mode-kabur.webp" alt="" width="560" height="482"><strong>Kabur dari Patroli</strong><span>Bertahan selama mungkin</span><em></em></button>
+      <button type="button" data-mode="copet"><img src="/foto/mode-copet.webp" alt="" width="560" height="482"><strong>Kejar Copet</strong><span>Tangkap sebanyak-banyaknya</span><em></em></button>
+      <button type="button" data-mode="gaspol"><img src="/foto/mode-gaspol.webp" alt="" width="560" height="482"><strong>Gaspol 2 Menit</strong><span>Nyalip mepet, loncat, sambung combo</span><em></em></button>
+      <button type="button" data-mode="domba"><img src="/foto/mode-domba.webp" alt="" width="560" height="482"><strong>Adu Domba</strong><span>Kendalikan Si Jalu, keluarkan jurusnya</span><em></em></button>
+    </div>
+  </div>
+</main>
+<div id="miring" role="alertdialog" aria-labelledby="miring-judul"><svg viewBox="0 0 120 120" aria-hidden="true"><g><rect x="38" y="16" width="44" height="88" rx="8"/><path d="M54 94h12"/></g><path d="M14 52a48 48 0 0 1 34-34M44 10l5 8-9 4"/></svg><strong id="miring-judul">Miringkan HP-mu</strong><p>Keliling Garut dimainkan mendatar.</p><button id="miring-penuh" type="button">Layar penuh mendatar</button><button id="miring-paksa" type="button">Layarnya tidak mau berputar? Putar gambarnya</button></div>
+<div id="lagu" role="status" hidden></div>
+<div id="modif" role="dialog" aria-label="Bengkel modifikasi" hidden></div>
+<div id="loading"><img id="loading-latar" src="/foto/muat.webp" alt="" width="1920" height="1080" fetchpriority="high"><img id="loading-logo" src="/logo.svg" alt="Keliling Garut" width="520"><div><p id="loading-teks" role="alert" hidden></p><i role="progressbar" aria-label="Memuat permainan" aria-valuemin="0" aria-valuemax="100"><b id="loading-isi"></b></i><button id="loading-mulai" type="button" aria-label="Mulai" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button></div></div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

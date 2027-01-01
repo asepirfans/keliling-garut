@@ -1,0 +1,4965 @@
+{
+ "pemeran": {
+  "asep": [
+   "SU-01899",
+   1.04,
+   0
+  ],
+  "dadang": [
+   "SU-01855",
+   1.02,
+   0
+  ],
+  "ujang": [
+   "SU-00454",
+   1.06,
+   0
+  ],
+  "haji": [
+   "SU-01855",
+   0.88,
+   0
+  ],
+  "jajang": [
+   "SU-01038",
+   1.03,
+   0
+  ],
+  "maman": [
+   "SU-00060",
+   0.94,
+   0
+  ],
+  "dedi": [
+   "SU-01552",
+   1.05,
+   0
+  ],
+  "iwan": [
+   "SU-01596",
+   0.97,
+   0
+  ],
+  "yayan": [
+   "SU-01038",
+   1.1,
+   0
+  ],
+  "pardi": [
+   "SU-00060",
+   0.88,
+   0
+  ],
+  "satpam": [
+   "SU-01552",
+   1,
+   0
+  ],
+  "rizki": [
+   "SU-00454",
+   1.1,
+   0
+  ],
+  "neng": [
+   "SU-00600",
+   1.02,
+   0
+  ],
+  "euis": [
+   "SU-01359",
+   1,
+   0
+  ],
+  "emak": [
+   "SU-02092",
+   0.88,
+   0
+  ],
+  "rina": [
+   "SU-00691",
+   1.03,
+   0
+  ],
+  "imas": [
+   "SU-01056",
+   0.98,
+   0
+  ],
+  "wulan": [
+   "SU-00297",
+   1.04,
+   0
+  ],
+  "lia": [
+   "SU-01359",
+   1.06,
+   0
+  ],
+  "santi": [
+   "SU-00691",
+   1,
+   0
+  ],
+  "cecep": [
+   "SU-02395",
+   1.06,
+   1.4
+  ],
+  "siti": [
+   "SU-00994",
+   1.03,
+   1.4
+  ],
+  "lilis": [
+   "SU-02395",
+   1.03,
+   1.6
+  ],
+  "agus": [
+   "SU-00600",
+   1.08,
+   1.4
+  ]
+ },
+ "umum": {
+  "halo.pagi": [
+   "Wilujeng énjing, A! Tos sarapan teu acan?",
+   "Selamat pagi, A! Sudah sarapan belum?"
+  ],
+  "halo.siang": [
+   "Wilujeng siang, A. Panas nya, dinten ieu?",
+   "Selamat siang, A. Panas ya, hari ini?"
+  ],
+  "halo.sore": [
+   "Wilujeng sonten, A. Nembé uih damel?",
+   "Selamat sore, A. Baru pulang kerja?"
+  ],
+  "halo.malam": [
+   "Wilujeng wengi, A. Tiris pisan, nya.",
+   "Selamat malam, A. Dingin sekali, ya."
+  ],
+  "chat.0": [
+   "Punten, badé ka mana, A?",
+   "Permisi, mau ke mana, A?"
+  ],
+  "chat.1": [
+   "Kumaha damang, A?",
+   "Apa kabar, sehat, A?"
+  ],
+  "chat.2": [
+   "Alhamdulillah, saé. Aa kumaha?",
+   "Alhamdulillah, baik. Aa bagaimana?"
+  ],
+  "chat.3": [
+   "Tiris kieu mah énakna ngopi, atuh.",
+   "Dingin begini enaknya ngopi."
+  ],
+  "chat.4": [
+   "Tuh, Gunung Guntur katingali jelas pisan!",
+   "Tuh, Gunung Guntur kelihatan jelas sekali!"
+  ],
+  "chat.5": [
+   "Mangga atuh, calik heula sakedap.",
+   "Silakan, duduk dulu sebentar."
+  ],
+  "chat.6": [
+   "Ati-ati di jalan nya, A.",
+   "Hati-hati di jalan ya, A."
+  ],
+  "chat.7": [
+   "Abdi nembé ti pasar. Capé, euy.",
+   "Saya baru dari pasar. Capek, nih."
+  ],
+  "chat.8": [
+   "Tos tuang teu acan? Tong telat, nya.",
+   "Sudah makan belum? Jangan telat, ya."
+  ],
+  "chat.9": [
+   "Hatur nuhun tos mampir, A.",
+   "Terima kasih sudah mampir, A."
+  ],
+  "hujan.0": [
+   "Aduh, hujanna ageung! Hayu ngiuhan heula!",
+   "Aduh, hujannya besar! Ayo berteduh dulu!"
+  ],
+  "hujan.1": [
+   "Euleuh, jemuran can diangkat!",
+   "Astaga, jemuran belum diangkat!"
+  ],
+  "awas.0": [
+   "Éh, ati-ati atuh, A!",
+   "Eh, hati-hati dong, A!"
+  ],
+  "awas.1": [
+   "Astagfirullah! Lalaunan, A!",
+   "Astagfirullah! Pelan-pelan, A!"
+  ],
+  "arah.0": [
+   "Oh, éta mah ka kalér, A. Teu tebih.",
+   "Oh, itu ke utara, A. Tidak jauh."
+  ],
+  "arah.1": [
+   "Oh, éta mah ka wétan, A. Teu tebih.",
+   "Oh, itu ke timur, A. Tidak jauh."
+  ],
+  "arah.2": [
+   "Oh, éta mah ka kidul, A. Teu tebih.",
+   "Oh, itu ke selatan, A. Tidak jauh."
+  ],
+  "arah.3": [
+   "Oh, éta mah ka kulon, A. Teu tebih.",
+   "Oh, itu ke barat, A. Tidak jauh."
+  ],
+  "terima": [
+   "Aduh, hatur nuhun pisan! Dodolna haneut kénéh.",
+   "Aduh, terima kasih banyak! Dodolnya masih hangat."
+  ],
+  "dompet": [
+   "Ya Allah, dompét abdi! Hatur nuhun pisan, A!",
+   "Ya Allah, dompet saya! Terima kasih banyak, A!"
+  ],
+  "titip": [
+   "A, punten, tiasa nitip teu? Engké digentosan.",
+   "A, maaf, bisa titip tidak? Nanti diganti."
+  ],
+  "titip.ok": [
+   "Alhamdulillah, gancang pisan! Nuhun, A!",
+   "Alhamdulillah, cepat sekali! Makasih, A!"
+  ],
+  "turis": [
+   "Punten, A. Saya baru pertama ke Garut. Mau nanya jalan.",
+   "Permisi, A. Saya baru pertama ke Garut. Mau tanya jalan."
+  ],
+  "turis.ya": [
+   "Oh, ka ditu, nya? Hatur nuhun, A!",
+   "Oh, ke sana, ya? Terima kasih, A!"
+  ],
+  "turis.salah": [
+   "Hmm, sigana mah sanés ka dinya.",
+   "Hmm, sepertinya bukan ke situ."
+  ],
+  "ojek.naik": [
+   "Lalaunan wé, A. Nu penting salamet.",
+   "Pelan-pelan saja, A. Yang penting selamat."
+  ],
+  "ojek.turun": [
+   "Tah, dugi. Nuhun nya, A. Ieu ongkosna.",
+   "Nah, sampai. Makasih ya, A. Ini ongkosnya."
+  ],
+  "pukul.0": [
+   "Aduh! Naon ieu téh?",
+   "Aduh! Apa-apaan ini?"
+  ],
+  "pukul.1": [
+   "Tulung! Tulungan!",
+   "Tolong! Tolong!"
+  ],
+  "pukul.2": [
+   "Wani, sia? Hayu!",
+   "Berani kamu? Ayo!"
+  ],
+  "lerai": [
+   "Tos, tos! Ulah garelut, isin!",
+   "Sudah, sudah! Jangan berkelahi, malu!"
+  ],
+  "motor": [
+   "Éh! Éta motor urang! Balikkeun!",
+   "Eh! Itu motor saya! Kembalikan!"
+  ],
+  "telepon": [
+   "Halo? Muhun, A Asep. Aya naon?",
+   "Halo? Iya, A Asep. Ada apa?"
+  ]
+ },
+ "siapa": {
+  "dadang": [
+   "halo.pagi",
+   "halo.siang",
+   "halo.sore",
+   "halo.malam",
+   "chat.0",
+   "chat.1",
+   "chat.2",
+   "chat.3",
+   "chat.4",
+   "chat.5",
+   "chat.6",
+   "chat.7",
+   "chat.8",
+   "chat.9",
+   "hujan.0",
+   "hujan.1",
+   "awas.0",
+   "awas.1",
+   "arah.0",
+   "arah.1",
+   "arah.2",
+   "arah.3",
+   "terima",
+   "dompet",
+   "titip",
+   "titip.ok",
+   "turis",
+   "turis.ya",
+   "turis.salah",
+   "ojek.naik",
+   "ojek.turun",
+   "pukul.0",
+   "pukul.1",
+   "pukul.2",
+   "lerai",
+   "motor",
+   "telepon"
+  ],
+  "ujang": [
+   "halo.pagi",
+   "halo.siang",
+   "halo.sore",
+   "halo.malam",
+   "chat.0",
+   "chat.1",
+   "chat.2",
+   "chat.3",
+   "chat.4",
+   "chat.5",
+   "chat.6",
+   "chat.7",
+   "chat.8",
+   "chat.9",
+   "hujan.0",
+   "hujan.1",
+   "awas.0",
+   "awas.1",
+   "arah.0",
+   "arah.1",
+   "arah.2",
+   "arah.3",
+   "terima",
+   "dompet",
+   "titip",
+   "titip.ok",
+   "turis",
+   "turis.ya",
+   "turis.salah",
+   "ojek.naik",
+   "ojek.turun",
+   "pukul.0",
+   "pukul.1",
+   "pukul.2",
+   "lerai",
+   "motor",
+   "telepon"
+  ],
+  "haji": [
+   "halo.pagi",
+   "halo.siang",
+   "halo.sore",
+   "halo.malam",
+   "chat.0",
+   "chat.1",
+   "chat.2",
+   "chat.3",
+   "chat.4",
+   "chat.5",
+   "chat.6",
+   "chat.7",
+   "chat.8",
+   "chat.9",
+   "hujan.0",
+   "hujan.1",
+   "awas.0",
+   "awas.1",
+   "arah.0",
+   "arah.1",
+   "arah.2",
+   "arah.3",
+   "terima",
+   "dompet",
+   "titip",
+   "titip.ok",
+   "turis",
+   "turis.ya",
+   "turis.salah",
+   "ojek.naik",
+   "ojek.turun",
+   "pukul.0",
+   "pukul.1",
+   "pukul.2",
+   "lerai",
+   "motor",
+   "telepon"
+  ],
+  "jajang": [
+   "halo.pagi",
+   "halo.siang",
+   "halo.sore",
+   "halo.malam",
+   "chat.0",
+   "chat.1",
+   "chat.2",
+   "chat.3",
+   "chat.4",
+   "chat.5",
+   "chat.6",
+   "chat.7",
+   "chat.8",
+   "chat.9",
+   "hujan.0",
+   "hujan.1",
+   "awas.0",
+   "awas.1",
+   "arah.0",
+   "arah.1",
+   "arah.2",
+   "arah.3",
+   "terima",
+   "dompet",
+   "titip",
+   "titip.ok",
+   "turis",
+   "turis.ya",
+   "turis.salah",
+   "ojek.naik",
+   "ojek.turun",
+   "pukul.0",
+   "pukul.1",
+   "pukul.2",
+   "lerai",
+   "motor",
+   "telepon"
+  ],
+  "maman": [
+   "halo.pagi",
+   "halo.siang",
+   "halo.sore",
+   "halo.malam",
+   "chat.0",
+   "chat.1",
+   "chat.2",
+   "chat.3",
+   "chat.4",
+   "chat.5",
+   "chat.6",
+   "chat.7",
+   "chat.8",
+   "chat.9",
+   "hujan.0",
+   "hujan.1",
+   "awas.0",
+   "awas.1",
+   "arah.0",
+   "arah.1",
+   "arah.2",
+   "arah.3",
+   "terima",
+   "dompet",
+   "titip",
+   "titip.ok",
+   "turis",
+   "turis.ya",
+   "turis.salah",
+   "ojek.naik",
+   "ojek.turun",
+   "pukul.0",
+   "pukul.1",
+   "pukul.2",
+   "lerai",
+   "motor",
+   "telepon"
+  ],
+  "dedi": [
+   "halo.pagi",
+   "halo.siang",
+   "halo.sore",
+   "halo.malam",
+   "chat.0",
+   "chat.1",
+   "chat.2",
+   "chat.3",
+   "chat.4",
+   "chat.5",
+   "chat.6",
+   "chat.7",
+   "chat.8",
+   "chat.9",
+   "hujan.0",
+   "hujan.1",
+   "awas.0",
+   "awas.1",
+   "arah.0",
+   "arah.1",
+   "arah.2",
+   "arah.3",
+   "pukul.0",
+   "pukul.1",
+   "pukul.2",
+   "lerai",
+   "motor",
+   "telepon"
+  ],
+  "iwan": [
+   "halo.pagi",
+   "halo.siang",
+   "halo.sore",
+   "halo.malam",
+   "chat.0",
+   "chat.1",
+   "chat.2",
+   "chat.3",
+   "chat.4",
+   "chat.5",
+   "chat.6",
+   "chat.7",
+   "chat.8",
+   "chat.9",
+   "hujan.0",
+   "hujan.1",
+   "awas.0",
+   "awas.1",
+   "arah.0",
+   "arah.1",
+   "arah.2",
+   "arah.3",
+   "pukul.0",
+   "pukul.1",
+   "pukul.2",
+   "lerai",
+   "motor",
+   "telepon"
+  ],
+  "yayan": [
+   "halo.pagi",
+   "halo.siang",
+   "halo.sore",
+   "halo.malam",
+   "chat.0",
+   "chat.1",
+   "chat.2",
+   "chat.3",
+   "chat.4",
+   "chat.5",
+   "chat.6",
+   "chat.7",
+   "chat.8",
+   "chat.9",
+   "hujan.0",
+   "hujan.1",
+   "awas.0",
+   "awas.1",
+   "arah.0",
+   "arah.1",
+   "arah.2",
+   "arah.3",
+   "pukul.0",
+   "pukul.1",
+   "pukul.2",
+   "lerai",
+   "motor",
+   "telepon"
+  ],
+  "pardi": [
+   "halo.pagi",
+   "halo.siang",
+   "halo.sore",
+   "halo.malam",
+   "chat.0",
+   "chat.1",
+   "chat.2",
+   "chat.3",
+   "chat.4",
+   "chat.5",
+   "chat.6",
+   "chat.7",
+   "chat.8",
+   "chat.9",
+   "hujan.0",
+   "hujan.1",
+   "awas.0",
+   "awas.1",
+   "arah.0",
+   "arah.1",
+   "arah.2",
+   "arah.3",
+   "pukul.0",
+   "pukul.1",
+   "pukul.2",
+   "lerai",
+   "motor",
+   "telepon"
+  ],
+  "satpam": [
+   "halo.pagi",
+   "halo.siang",
+   "halo.sore",
+   "halo.malam",
+   "chat.0",
+   "chat.1",
+   "chat.2",
+   "chat.3",
+   "chat.4",
+   "chat.5",
+   "chat.6",
+   "chat.7",
+   "chat.8",
+   "chat.9",
+   "hujan.0",
+   "hujan.1",
+   "awas.0",
+   "awas.1",
+   "arah.0",
+   "arah.1",
+   "arah.2",
+   "arah.3",
+   "pukul.0",
+   "pukul.1",
+   "pukul.2",
+   "lerai",
+   "motor",
+   "telepon"
+  ],
+  "rizki": [
+   "halo.pagi",
+   "halo.siang",
+   "halo.sore",
+   "halo.malam",
+   "chat.0",
+   "chat.1",
+   "chat.2",
+   "chat.3",
+   "chat.4",
+   "chat.5",
+   "chat.6",
+   "chat.7",
+   "chat.8",
+   "chat.9",
+   "hujan.0",
+   "hujan.1",
+   "awas.0",
+   "awas.1",
+   "arah.0",
+   "arah.1",
+   "arah.2",
+   "arah.3",
+   "pukul.0",
+   "pukul.1",
+   "pukul.2",
+   "lerai",
+   "motor",
+   "telepon"
+  ],
+  "neng": [
+   "halo.pagi",
+   "halo.siang",
+   "halo.sore",
+   "halo.malam",
+   "chat.0",
+   "chat.1",
+   "chat.2",
+   "chat.3",
+   "chat.4",
+   "chat.5",
+   "chat.6",
+   "chat.7",
+   "chat.8",
+   "chat.9",
+   "hujan.0",
+   "hujan.1",
+   "awas.0",
+   "awas.1",
+   "arah.0",
+   "arah.1",
+   "arah.2",
+   "arah.3",
+   "terima",
+   "dompet",
+   "titip",
+   "titip.ok",
+   "turis",
+   "turis.ya",
+   "turis.salah",
+   "ojek.naik",
+   "ojek.turun",
+   "pukul.0",
+   "pukul.1",
+   "pukul.2",
+   "lerai",
+   "motor",
+   "telepon"
+  ],
+  "euis": [
+   "halo.pagi",
+   "halo.siang",
+   "halo.sore",
+   "halo.malam",
+   "chat.0",
+   "chat.1",
+   "chat.2",
+   "chat.3",
+   "chat.4",
+   "chat.5",
+   "chat.6",
+   "chat.7",
+   "chat.8",
+   "chat.9",
+   "hujan.0",
+   "hujan.1",
+   "awas.0",
+   "awas.1",
+   "arah.0",
+   "arah.1",
+   "arah.2",
+   "arah.3",
+   "terima",
+   "dompet",
+   "titip",
+   "titip.ok",
+   "turis",
+   "turis.ya",
+   "turis.salah",
+   "ojek.naik",
+   "ojek.turun",
+   "pukul.0",
+   "pukul.1",
+   "pukul.2",
+   "lerai",
+   "motor",
+   "telepon"
+  ],
+  "emak": [
+   "halo.pagi",
+   "halo.siang",
+   "halo.sore",
+   "halo.malam",
+   "chat.0",
+   "chat.1",
+   "chat.2",
+   "chat.3",
+   "chat.4",
+   "chat.5",
+   "chat.6",
+   "chat.7",
+   "chat.8",
+   "chat.9",
+   "hujan.0",
+   "hujan.1",
+   "awas.0",
+   "awas.1",
+   "arah.0",
+   "arah.1",
+   "arah.2",
+   "arah.3",
+   "terima",
+   "dompet",
+   "titip",
+   "titip.ok",
+   "turis",
+   "turis.ya",
+   "turis.salah",
+   "ojek.naik",
+   "ojek.turun",
+   "pukul.0",
+   "pukul.1",
+   "pukul.2",
+   "lerai",
+   "motor",
+   "telepon"
+  ],
+  "rina": [
+   "halo.pagi",
+   "halo.siang",
+   "halo.sore",
+   "halo.malam",
+   "chat.0",
+   "chat.1",
+   "chat.2",
+   "chat.3",
+   "chat.4",
+   "chat.5",
+   "chat.6",
+   "chat.7",
+   "chat.8",
+   "chat.9",
+   "hujan.0",
+   "hujan.1",
+   "awas.0",
+   "awas.1",
+   "arah.0",
+   "arah.1",
+   "arah.2",
+   "arah.3",
+   "terima",
+   "dompet",
+   "titip",
+   "titip.ok",
+   "turis",
+   "turis.ya",
+   "turis.salah",
+   "ojek.naik",
+   "ojek.turun",
+   "pukul.0",
+   "pukul.1",
+   "pukul.2",
+   "lerai",
+   "motor",
+   "telepon"
+  ],
+  "imas": [
+   "halo.pagi",
+   "halo.siang",
+   "halo.sore",
+   "halo.malam",
+   "chat.0",
+   "chat.1",
+   "chat.2",
+   "chat.3",
+   "chat.4",
+   "chat.5",
+   "chat.6",
+   "chat.7",
+   "chat.8",
+   "chat.9",
+   "hujan.0",
+   "hujan.1",
+   "awas.0",
+   "awas.1",
+   "arah.0",
+   "arah.1",
+   "arah.2",
+   "arah.3",
+   "pukul.0",
+   "pukul.1",
+   "pukul.2",
+   "lerai",
+   "motor",
+   "telepon"
+  ],
+  "wulan": [
+   "halo.pagi",
+   "halo.siang",
+   "halo.sore",
+   "halo.malam",
+   "chat.0",
+   "chat.1",
+   "chat.2",
+   "chat.3",
+   "chat.4",
+   "chat.5",
+   "chat.6",
+   "chat.7",
+   "chat.8",
+   "chat.9",
+   "hujan.0",
+   "hujan.1",
+   "awas.0",
+   "awas.1",
+   "arah.0",
+   "arah.1",
+   "arah.2",
+   "arah.3",
+   "pukul.0",
+   "pukul.1",
+   "pukul.2",
+   "lerai",
+   "motor",
+   "telepon"
+  ],
+  "lia": [
+   "halo.pagi",
+   "halo.siang",
+   "halo.sore",
+   "halo.malam",
+   "chat.0",
+   "chat.1",
+   "chat.2",
+   "chat.3",
+   "chat.4",
+   "chat.5",
+   "chat.6",
+   "chat.7",
+   "chat.8",
+   "chat.9",
+   "hujan.0",
+   "hujan.1",
+   "awas.0",
+   "awas.1",
+   "arah.0",
+   "arah.1",
+   "arah.2",
+   "arah.3",
+   "pukul.0",
+   "pukul.1",
+   "pukul.2",
+   "lerai",
+   "motor",
+   "telepon"
+  ],
+  "santi": [
+   "halo.pagi",
+   "halo.siang",
+   "halo.sore",
+   "halo.malam",
+   "chat.0",
+   "chat.1",
+   "chat.2",
+   "chat.3",
+   "chat.4",
+   "chat.5",
+   "chat.6",
+   "chat.7",
+   "chat.8",
+   "chat.9",
+   "hujan.0",
+   "hujan.1",
+   "awas.0",
+   "awas.1",
+   "arah.0",
+   "arah.1",
+   "arah.2",
+   "arah.3",
+   "pukul.0",
+   "pukul.1",
+   "pukul.2",
+   "lerai",
+   "motor",
+   "telepon"
+  ],
+  "cecep": [
+   "halo.pagi",
+   "halo.siang",
+   "halo.sore",
+   "halo.malam",
+   "chat.0",
+   "chat.1",
+   "chat.2",
+   "chat.3",
+   "chat.4",
+   "chat.5",
+   "chat.6",
+   "chat.7",
+   "chat.8",
+   "chat.9",
+   "hujan.0",
+   "hujan.1",
+   "awas.0",
+   "awas.1",
+   "arah.0",
+   "arah.1",
+   "arah.2",
+   "arah.3",
+   "pukul.0",
+   "pukul.1",
+   "pukul.2",
+   "lerai",
+   "motor",
+   "telepon"
+  ],
+  "siti": [
+   "halo.pagi",
+   "halo.siang",
+   "halo.sore",
+   "halo.malam",
+   "chat.0",
+   "chat.1",
+   "chat.2",
+   "chat.3",
+   "chat.4",
+   "chat.5",
+   "chat.6",
+   "chat.7",
+   "chat.8",
+   "chat.9",
+   "hujan.0",
+   "hujan.1",
+   "awas.0",
+   "awas.1",
+   "arah.0",
+   "arah.1",
+   "arah.2",
+   "arah.3",
+   "pukul.0",
+   "pukul.1",
+   "pukul.2",
+   "lerai",
+   "motor",
+   "telepon"
+  ],
+  "lilis": [
+   "halo.pagi",
+   "halo.siang",
+   "halo.sore",
+   "halo.malam",
+   "chat.0",
+   "chat.1",
+   "chat.2",
+   "chat.3",
+   "chat.4",
+   "chat.5",
+   "chat.6",
+   "chat.7",
+   "chat.8",
+   "chat.9",
+   "hujan.0",
+   "hujan.1",
+   "awas.0",
+   "awas.1",
+   "arah.0",
+   "arah.1",
+   "arah.2",
+   "arah.3",
+   "pukul.0",
+   "pukul.1",
+   "pukul.2",
+   "lerai",
+   "motor",
+   "telepon"
+  ],
+  "agus": [
+   "halo.pagi",
+   "halo.siang",
+   "halo.sore",
+   "halo.malam",
+   "chat.0",
+   "chat.1",
+   "chat.2",
+   "chat.3",
+   "chat.4",
+   "chat.5",
+   "chat.6",
+   "chat.7",
+   "chat.8",
+   "chat.9",
+   "hujan.0",
+   "hujan.1",
+   "awas.0",
+   "awas.1",
+   "arah.0",
+   "arah.1",
+   "arah.2",
+   "arah.3",
+   "pukul.0",
+   "pukul.1",
+   "pukul.2",
+   "lerai",
+   "motor",
+   "telepon"
+  ],
+  "parkir": [
+   "halo.pagi",
+   "halo.siang",
+   "halo.sore",
+   "halo.malam",
+   "chat.0",
+   "chat.1",
+   "chat.2",
+   "chat.3",
+   "chat.4",
+   "chat.5",
+   "chat.6",
+   "chat.7",
+   "chat.8",
+   "chat.9",
+   "hujan.0",
+   "hujan.1",
+   "awas.0",
+   "awas.1",
+   "arah.0",
+   "arah.1",
+   "arah.2",
+   "arah.3",
+   "terima",
+   "dompet",
+   "titip",
+   "titip.ok",
+   "turis",
+   "turis.ya",
+   "turis.salah",
+   "ojek.naik",
+   "ojek.turun",
+   "pukul.0",
+   "pukul.1",
+   "pukul.2",
+   "lerai",
+   "motor",
+   "telepon"
+  ],
+  "ojol": [
+   "halo.pagi",
+   "halo.siang",
+   "halo.sore",
+   "halo.malam",
+   "chat.0",
+   "chat.1",
+   "chat.2",
+   "chat.3",
+   "chat.4",
+   "chat.5",
+   "chat.6",
+   "chat.7",
+   "chat.8",
+   "chat.9",
+   "hujan.0",
+   "hujan.1",
+   "awas.0",
+   "awas.1",
+   "arah.0",
+   "arah.1",
+   "arah.2",
+   "arah.3",
+   "terima",
+   "dompet",
+   "titip",
+   "titip.ok",
+   "turis",
+   "turis.ya",
+   "turis.salah",
+   "ojek.naik",
+   "ojek.turun",
+   "pukul.0",
+   "pukul.1",
+   "pukul.2",
+   "lerai",
+   "motor",
+   "telepon"
+  ],
+  "jek": [
+   "halo.pagi",
+   "halo.siang",
+   "halo.sore",
+   "halo.malam",
+   "chat.0",
+   "chat.1",
+   "chat.2",
+   "chat.3",
+   "chat.4",
+   "chat.5",
+   "chat.6",
+   "chat.7",
+   "chat.8",
+   "chat.9",
+   "hujan.0",
+   "hujan.1",
+   "awas.0",
+   "awas.1",
+   "arah.0",
+   "arah.1",
+   "arah.2",
+   "arah.3",
+   "terima",
+   "dompet",
+   "titip",
+   "titip.ok",
+   "turis",
+   "turis.ya",
+   "turis.salah",
+   "ojek.naik",
+   "ojek.turun",
+   "pukul.0",
+   "pukul.1",
+   "pukul.2",
+   "lerai",
+   "motor",
+   "telepon"
+  ],
+  "pns": [
+   "halo.pagi",
+   "halo.siang",
+   "halo.sore",
+   "halo.malam",
+   "chat.0",
+   "chat.1",
+   "chat.2",
+   "chat.3",
+   "chat.4",
+   "chat.5",
+   "chat.6",
+   "chat.7",
+   "chat.8",
+   "chat.9",
+   "hujan.0",
+   "hujan.1",
+   "awas.0",
+   "awas.1",
+   "arah.0",
+   "arah.1",
+   "arah.2",
+   "arah.3",
+   "terima",
+   "dompet",
+   "titip",
+   "titip.ok",
+   "turis",
+   "turis.ya",
+   "turis.salah",
+   "ojek.naik",
+   "ojek.turun",
+   "pukul.0",
+   "pukul.1",
+   "pukul.2",
+   "lerai",
+   "motor",
+   "telepon"
+  ],
+  "kuli": [
+   "halo.pagi",
+   "halo.siang",
+   "halo.sore",
+   "halo.malam",
+   "chat.0",
+   "chat.1",
+   "chat.2",
+   "chat.3",
+   "chat.4",
+   "chat.5",
+   "chat.6",
+   "chat.7",
+   "chat.8",
+   "chat.9",
+   "hujan.0",
+   "hujan.1",
+   "awas.0",
+   "awas.1",
+   "arah.0",
+   "arah.1",
+   "arah.2",
+   "arah.3",
+   "terima",
+   "dompet",
+   "titip",
+   "titip.ok",
+   "turis",
+   "turis.ya",
+   "turis.salah",
+   "ojek.naik",
+   "ojek.turun",
+   "pukul.0",
+   "pukul.1",
+   "pukul.2",
+   "lerai",
+   "motor",
+   "telepon"
+  ],
+  "polisi": [
+   "halo.pagi",
+   "halo.siang",
+   "halo.sore",
+   "halo.malam",
+   "chat.0",
+   "chat.1",
+   "chat.2",
+   "chat.3",
+   "chat.4",
+   "chat.5",
+   "chat.6",
+   "chat.7",
+   "chat.8",
+   "chat.9",
+   "hujan.0",
+   "hujan.1",
+   "awas.0",
+   "awas.1",
+   "arah.0",
+   "arah.1",
+   "arah.2",
+   "arah.3",
+   "terima",
+   "dompet",
+   "titip",
+   "titip.ok",
+   "turis",
+   "turis.ya",
+   "turis.salah",
+   "ojek.naik",
+   "ojek.turun",
+   "pukul.0",
+   "pukul.1",
+   "pukul.2",
+   "lerai",
+   "motor",
+   "telepon"
+  ],
+  "jamu": [
+   "halo.pagi",
+   "halo.siang",
+   "halo.sore",
+   "halo.malam",
+   "chat.0",
+   "chat.1",
+   "chat.2",
+   "chat.3",
+   "chat.4",
+   "chat.5",
+   "chat.6",
+   "chat.7",
+   "chat.8",
+   "chat.9",
+   "hujan.0",
+   "hujan.1",
+   "awas.0",
+   "awas.1",
+   "arah.0",
+   "arah.1",
+   "arah.2",
+   "arah.3",
+   "terima",
+   "dompet",
+   "titip",
+   "titip.ok",
+   "turis",
+   "turis.ya",
+   "turis.salah",
+   "ojek.naik",
+   "ojek.turun",
+   "pukul.0",
+   "pukul.1",
+   "pukul.2",
+   "lerai",
+   "motor",
+   "telepon"
+  ],
+  "kopi": [
+   "halo.pagi",
+   "halo.siang",
+   "halo.sore",
+   "halo.malam",
+   "chat.0",
+   "chat.1",
+   "chat.2",
+   "chat.3",
+   "chat.4",
+   "chat.5",
+   "chat.6",
+   "chat.7",
+   "chat.8",
+   "chat.9",
+   "hujan.0",
+   "hujan.1",
+   "awas.0",
+   "awas.1",
+   "arah.0",
+   "arah.1",
+   "arah.2",
+   "arah.3",
+   "terima",
+   "dompet",
+   "titip",
+   "titip.ok",
+   "turis",
+   "turis.ya",
+   "turis.salah",
+   "ojek.naik",
+   "ojek.turun",
+   "pukul.0",
+   "pukul.1",
+   "pukul.2",
+   "lerai",
+   "motor",
+   "telepon"
+  ]
+ },
+ "khusus": {
+  "asep": {
+   "judul": [
+    "Garut. Kota leutik di antara gunung, tempat sagala na dimimitian.",
+    "Garut. Kota kecil di antara gunung, tempat semuanya dimulai."
+   ],
+   "m0": [
+    "Lima taun di Bekasi. Balik ka Garut, duit pas-pasan, tapi haté mah lega.",
+    "Lima tahun di Bekasi. Pulang ke Garut, uang pas-pasan, tapi hati lega."
+   ],
+   "tamat.1": [
+    "Baheula urang indit, sabab ngarasa ieu kota leutik teuing.",
+    "Dulu aku pergi, karena merasa kota ini terlalu kecil."
+   ],
+   "tamat.2": [
+    "Horéng, nu leutik téh lain kotana. Tapi cara urang ningali na.",
+    "Ternyata yang kecil bukan kotanya. Tapi caraku melihatnya."
+   ],
+   "tamat.3": [
+    "Pa, warung na geus muka deui. Hatur nuhun, Garut.",
+    "Pak, warungnya sudah buka lagi. Terima kasih, Garut."
+   ],
+   "surat": [
+    "Hutang Énjang tujuh ratus lima puluh rébu. Mun teu dibayar, warungna jadi milik kuring. Juragan Iwan.",
+    "Utang Enjang tujuh ratus lima puluh ribu. Kalau tidak dibayar, warungnya jadi milikku. Juragan Iwan."
+   ],
+   "bangun": [
+    "Haah. Isuk-isuk tiris kieu, simbut mani beurat.",
+    "Haah. Pagi dingin begini, selimut terasa berat."
+   ],
+   "tidur": [
+    "Capé pisan poé ieu. Saré heula, ah.",
+    "Capek sekali hari ini. Tidur dulu, ah."
+   ],
+   "mandi": [
+    "Brrr! Tiis pisan cai na! Tapi seger.",
+    "Brrr! Dingin sekali airnya! Tapi segar."
+   ],
+   "masak": [
+    "Hmm, seungit. Sakeudeung deui asak.",
+    "Hmm, wangi. Sebentar lagi matang."
+   ],
+   "makan": [
+    "Alhamdulillah, wareg.",
+    "Alhamdulillah, kenyang."
+   ],
+   "baju": [
+    "Tah, kieu mah kasép.",
+    "Nah, begini kan ganteng."
+   ],
+   "baju.baru": [
+    "Cocog ogé euy, dipaké jalan-jalan.",
+    "Cocok juga, dipakai jalan-jalan."
+   ],
+   "tv": [
+    "Berita, sinetron, berita deui. Keun wé lah.",
+    "Berita, sinetron, berita lagi. Biarlah."
+   ],
+   "gitar": [
+    "Geus lila teu ngagitar. Fals saeutik teu nanaon.",
+    "Sudah lama tidak main gitar. Fals sedikit tidak apa-apa."
+   ],
+   "rumah": [
+    "Alhamdulillah, nepi ka imah.",
+    "Alhamdulillah, sampai rumah."
+   ],
+   "keluar": [
+    "Hayu, rejeki geus ngadagoan.",
+    "Ayo, rezeki sudah menunggu."
+   ],
+   "lapar": [
+    "Lapar, euy. Néangan dahareun heula.",
+    "Lapar, nih. Cari makan dulu."
+   ],
+   "haus": [
+    "Hanaang. És goyobod sigana ngeunah.",
+    "Haus. Es goyobod kayaknya enak."
+   ],
+   "capek": [
+    "Capé, euy. Balik heula.",
+    "Capek. Pulang dulu."
+   ],
+   "bau": [
+    "Aduh, bau késang. Kudu mandi ieu mah.",
+    "Aduh, bau keringat. Harus mandi ini."
+   ],
+   "hujan": [
+    "Hujan deui. Garut pisan.",
+    "Hujan lagi. Garut banget."
+   ],
+   "kurang": [
+    "Yah, duit na kurang.",
+    "Yah, uangnya kurang."
+   ],
+   "bahan": [
+    "Bahan masak na béak. Balanja heula.",
+    "Bahan masaknya habis. Belanja dulu."
+   ],
+   "masjid": [
+    "Tiis, tengtrem. Haté jadi leuwih tenang.",
+    "Adem, tenteram. Hati jadi lebih tenang."
+   ],
+   "babancong": [
+    "Ti dieu katingali sakabéh alun-alun.",
+    "Dari sini kelihatan seluruh alun-alun."
+   ],
+   "bagus": [
+    "Mantap, euy!",
+    "Mantap!"
+   ],
+   "gagal": [
+    "Yah, telat. Cobaan deui, ah.",
+    "Yah, telat. Coba lagi, ah."
+   ],
+   "delman": [
+    "Naék délman mah laun, tapi sagala katingali.",
+    "Naik delman memang pelan, tapi semuanya kelihatan."
+   ],
+   "mall": [
+    "Euleuh, ramé pisan di dieu.",
+    "Wah, ramai sekali di sini."
+   ],
+   "lompat": [
+    "Hup!",
+    "Hup!"
+   ],
+   "pukul": [
+    "Tah, ieu!",
+    "Nih!"
+   ],
+   "sakit": [
+    "Aduh!",
+    "Aduh!"
+   ],
+   "kalah": [
+    "Aduh, poék...",
+    "Aduh, gelap..."
+   ],
+   "menang": [
+    "Geus, ulah diulang deui.",
+    "Sudah, jangan diulangi lagi."
+   ],
+   "tantang": [
+    "Hayu, mun wani mah!",
+    "Ayo, kalau berani!"
+   ],
+   "duduk": [
+    "Reureuh heula sakeudeung.",
+    "Istirahat dulu sebentar."
+   ],
+   "pinjam": [
+    "Punten, nginjeum heula motor na!",
+    "Maaf, pinjam dulu motornya!"
+   ],
+   "iwan.1": [
+    "Juragan, hutang Bapa geus lunas. Buktina aya di dieu.",
+    "Juragan, utang Bapak sudah lunas. Buktinya ada di sini."
+   ],
+   "iwan.2": [
+    "Ieu lima kuitansi, lima saksi. Sok, tingali ku saréréa!",
+    "Ini lima kuitansi, lima saksi. Silakan, lihat semuanya!"
+   ],
+   "iwan.maaf": [
+    "Urang teu dendam. Tapi ulah aya deui nu dikieukeun.",
+    "Saya tidak dendam. Tapi jangan ada lagi yang diperlakukan begini."
+   ],
+   "iwan.lapor": [
+    "Keun, hukum nu mutuskeun.",
+    "Biar hukum yang memutuskan."
+   ],
+   "telp.bapa": [
+    "Mak, warung Bapa rék dibuka deui. Duakeun nya.",
+    "Mak, warung Bapak mau dibuka lagi. Doakan, ya."
+   ],
+   "tanya": [
+    "Punten, kumaha damangna?",
+    "Permisi, apa kabar?"
+   ],
+   "canda": [
+    "Ah, sakali-kali mah seuri atuh.",
+    "Ah, sekali-kali tertawa dong."
+   ],
+   "potong": [
+    "Bawangna matak ceurik, euy.",
+    "Bawangnya bikin menangis."
+   ],
+   "aduk": [
+    "Osréng, osréng. Seungit!",
+    "Osreng, osreng. Wangi!"
+   ],
+   "gosong": [
+    "Aduh, tutung! Keun wé, masih bisa didahar.",
+    "Aduh, gosong! Biarlah, masih bisa dimakan."
+   ],
+   "enak": [
+    "Mmm. Raos, jiga masakan Emak.",
+    "Mmm. Enak, seperti masakan Emak."
+   ],
+   "dodol.emas": [
+    "Euleuh, domba emas! Hérang pisan.",
+    "Wah, domba emas! Berkilau sekali."
+   ],
+   "order": [
+    "Aya order asup. Gas!",
+    "Ada order masuk. Gas!"
+   ],
+   "ngetem": [
+    "Kadungora, Kadungora! Leles, Tarogong! Hayu, kosong kénéh!",
+    "Kadungora, Kadungora! Leles, Tarogong! Ayo, masih kosong!"
+   ],
+   "setor": [
+    "Alhamdulillah, setoran nutup poé ieu.",
+    "Alhamdulillah, setoran tertutup hari ini."
+   ],
+   "jauh": [
+    "Jauh ogé, nya. Tapi pamandanganna, euy.",
+    "Jauh juga, ya. Tapi pemandangannya, wah."
+   ],
+   "sikat": [
+    "Sikat huntu heula, ngarah pede.",
+    "Sikat gigi dulu, biar percaya diri."
+   ],
+   "m1": [
+    "Suratna di imah. Urang balik heula, sakalian nepungan Emak.",
+    "Suratnya di rumah. Aku pulang dulu, sekalian ketemu Emak."
+   ],
+   "m2": [
+    "Téh Euis? Tadi patepung teu nyarita nanaon! Balik deui ka lapakna.",
+    "Teh Euis? Tadi ketemu tidak bilang apa-apa! Balik lagi ke lapaknya."
+   ],
+   "m3": [
+    "Kadungora, tungtung kalér. Naék angkot sapuluh, nyusul Mang Ujang jeung motor Bapa.",
+    "Kadungora, ujung utara. Naik angkot sepuluh, menyusul Mang Ujang dan motor Bapak."
+   ],
+   "m4": [
+    "Leles, sajalur balik ti Kadungora. Mang Odang, jeung dombana nu galak téa.",
+    "Leles, searah pulang dari Kadungora. Mang Odang, dan dombanya yang galak itu."
+   ],
+   "m5": [
+    "Téh Euis kakara diancam, sedengkeun urang can bisa gelut. Ka Emak heula.",
+    "Teh Euis diancam, sedangkan aku belum bisa berkelahi. Ke Emak dulu."
+   ],
+   "m6": [
+    "Tarogong. Kang Jajang, tukang cukur Asgar. Kari dua kuitansi deui.",
+    "Tarogong. Kang Jajang, tukang cukur Asgar. Tinggal dua kuitansi lagi."
+   ],
+   "m7": [
+    "Nu pamungkas. Pa Pardi, tukang jakét kulit di Sukaregang.",
+    "Yang terakhir. Pak Pardi, pembuat jaket kulit di Sukaregang."
+   ],
+   "m8": [
+    "Lima kuitansi geus lengkep. Titipkeun ka Pa Haji, terus ménta carita nu dijangjikeun téa.",
+    "Lima kuitansi sudah lengkap. Titipkan ke Pa Haji, lalu minta cerita yang dijanjikan itu."
+   ],
+   "m9": [
+    "Kuitansi kalima dina laci mobil Juragan. Peuting ieu ogé. Ka Mang Odang heula, manéhna apal tempatna.",
+    "Kuitansi kelima di laci mobil Juragan. Malam ini juga. Ke Mang Odang dulu, dia hafal tempatnya."
+   ],
+   "m10": [
+    "Isuk ieu warung rék disita. Kabéh kudu réngsé, di Babancong.",
+    "Pagi ini warungnya mau disita. Semuanya harus selesai, di Babancong."
+   ],
+   "m1.jawab": [
+    "Bapa urang moal ninggalkeun hutang. Ku urang dibuktikeun!",
+    "Bapakku tidak mungkin meninggalkan utang. Akan kubuktikan!"
+   ],
+   "m1.tanya": [
+    "Saha waé lima sobatna, Pa?",
+    "Siapa saja lima sahabatnya, Pak?"
+   ],
+   "m2.siap": [
+    "Siap, Téh. Baheula sok nempoan Bapa ngaduk. Nempoan hungkul, tapi.",
+    "Siap, Teh. Dulu suka lihat Bapak mengaduk. Cuma lihat, tapi."
+   ],
+   "m11": [
+    "Warung Bapa hirup deui. Peuting ieu, kabéh sobatna kudu datang.",
+    "Warung Bapak hidup lagi. Malam ini, semua sahabatnya harus datang."
+   ],
+   "m1.saha": [
+    "Iwan saha? Iwan tukang galon? Galonna dua, Kang.",
+    "Iwan siapa? Iwan tukang galon? Galonnya dua, Kang."
+   ],
+   "m8.ngobrol": [
+    "Ngobrol naon waé ka Juragan, Mang?",
+    "Ngobrol apa saja ke Juragan, Mang?"
+   ],
+   "m8.asep": [
+    "Éta mah lain ngobrol, Mang. Éta mah siaran langsung!",
+    "Itu bukan ngobrol, Mang. Itu siaran langsung!"
+   ],
+   "n.laci": [
+    "Laci kahiji: sisir, minyak buuk, tilu bungkus dodol. Tah! Kuitansi kalima! Jeung... poto saha ieu?",
+    "Laci pertama: sisir, minyak rambut, tiga bungkus dodol. Nah! Kuitansi kelima! Dan... foto siapa ini?"
+   ],
+   "n.emak": [
+    "Mak! Sssst! Engké deui! Urang keur... olahraga peuting!",
+    "Mak! Sssst! Nanti lagi! Aku lagi... olahraga malam!"
+   ],
+   "n.poto": [
+    "Mang, ieu dina laci Juragan. Bapa jeung... Juragan Iwan?",
+    "Mang, ini di laci Juragan. Bapak dan... Juragan Iwan?"
+   ],
+   "n.asep": [
+    "Jadi nu rék nyita warung Bapa téh... sobatna sorangan?",
+    "Jadi yang mau menyita warung Bapak itu... sahabatnya sendiri?"
+   ],
+   "m10.tukang": [
+    "Antosan... tulisan Bapa di tukangeunana. Sugan téh ngan catetan. Mun dijéjérkeun...",
+    "Tunggu... tulisan Bapak di baliknya. Kukira cuma catatan. Kalau dijajarkan..."
+   ],
+   "m1.leres": [
+    "Pa Haji, leres Bapa boga hutang ka Juragan Iwan?",
+    "Pa Haji, benar Bapak punya utang ke Juragan Iwan?"
+   ],
+   "m2.naha": [
+    "Naha tadi teu sasauran, Téh?",
+    "Kok tadi tidak bilang, Teh?"
+   ],
+   "m2.wan": [
+    "“Wan, modal manéh geus dibalikeun...” Modal naon ieu, Téh?",
+    "“Wan, modalmu sudah kukembalikan...” Modal apa ini, Teh?"
+   ],
+   "m5.telp": [
+    "Tapi urang can kungsi gelut, Mak!",
+    "Tapi aku belum pernah berkelahi, Mak!"
+   ],
+   "m8.tanya": [
+    "Mang Maman... saha nu ngabéjaan Juragan unggal isuk?",
+    "Mang Maman... siapa yang memberi tahu Juragan tiap pagi?"
+   ],
+   "n.naha": [
+    "Naha teu aya nu nyarita ti baheula, Mang?",
+    "Kenapa tidak ada yang cerita dari dulu, Mang?"
+   ]
+  },
+  "euis": {
+   "misi.0": [
+    "Éh, A Asép! Iraha dugi? Kaleresan pisan. Tiasa ngabantos Tétéh? Aya tilu pesenan dodol kedah dianterkeun.",
+    "Eh, A Asep! Kapan sampai? Kebetulan sekali. Bisa bantu Teteh? Ada tiga pesanan dodol yang harus diantar."
+   ],
+   "misi.1": [
+    "Aya pesenan deui, A. Tiasa ngabantos?",
+    "Ada pesanan lagi, A. Bisa bantu?"
+   ],
+   "misi.tanya": [
+    "Taroskeun wé ka warga, A. Pasti terang bumina.",
+    "Tanyakan saja ke warga, A. Pasti tahu rumahnya."
+   ],
+   "misi.sibuk": [
+    "Réngsékeun heula nu ayeuna, A.",
+    "Selesaikan dulu yang sekarang, A."
+   ],
+   "misi.siap": [
+    "Nuhun nya, A! Ati-ati kresék na.",
+    "Makasih ya, A! Hati-hati kreseknya."
+   ],
+   "m0": [
+    "Wilujeng sumping, A Asép! Lima taun teu uih, geuning jadi kasép kieu.",
+    "Selamat datang, A Asep! Lima tahun tidak pulang, kok jadi ganteng begini."
+   ],
+   "m5": [
+    "A, tulungan! Maksa ménta kuitansi. Geus dibéjakeun aya di Aa, keukeuh teu percaya!",
+    "A, tolong! Mereka memaksa minta kuitansi. Sudah dibilang ada di Aa, tetap tidak percaya!"
+   ],
+   "m5.ok": [
+    "Alhamdulillah. Kawani Aa jiga Bapa, pisan.",
+    "Alhamdulillah. Keberanian Aa mirip sekali Bapak."
+   ],
+   "m12": [
+    "Dodol hajatan tos siap, A. Gratis kanggo saréréa!",
+    "Dodol hajatan sudah siap, A. Gratis untuk semua!"
+   ],
+   "di.alun": [
+    "Unggal soré budak kuring ménta ka dieu waé.",
+    "Tiap sore anakku minta ke sini terus."
+   ],
+   "di.tarogong": [
+    "Ti Tarogong ka Cipanas téh deukeut. Sok, ngeueum heula.",
+    "Dari Tarogong ke Cipanas itu dekat. Sana, berendam dulu."
+   ],
+   "di.leles": [
+    "Leles mah sohor ku burayot. Tos nyobian teu acan?",
+    "Leles itu terkenal dengan burayot. Sudah coba belum?"
+   ],
+   "di.kadungora": [
+    "Pasar Kadungora mah ramé ti saméméh subuh.",
+    "Pasar Kadungora itu ramai dari sebelum subuh."
+   ],
+   "di.pasar": [
+    "Harga céngék naék deui. Sambel jadi barang méwah.",
+    "Harga cabai rawit naik lagi. Sambal jadi barang mewah."
+   ],
+   "jam.pagi": [
+    "Isuk-isuk kieu mah hawana seger. Sok, leumpang.",
+    "Pagi begini udaranya segar. Ayo, jalan kaki."
+   ],
+   "cuaca.basah": [
+    "Ya ampun, A, rancucut kitu! Engké salesma.",
+    "Ya ampun, A, basah kuyup begitu! Nanti pilek."
+   ],
+   "aa.gaya": [
+    "Wéy, gaya pisan! Badé ka ondangan, A?",
+    "Wah, gaya sekali! Mau ke undangan, A?"
+   ],
+   "aa.bau": [
+    "Ih, bau késang. Mandi atuh, A!",
+    "Ih, bau keringat. Mandi dong, A!"
+   ],
+   "aa.sohor": [
+    "Eh, ieu A Asép téa! Nu sok nulungan téa, nya?",
+    "Eh, ini A Asep itu! Yang suka menolong itu, kan?"
+   ],
+   "aa.goreng": [
+    "Hmm. Ceuk batur mah anjeun téh sok ribut.",
+    "Hmm. Kata orang kamu suka bikin ribut."
+   ],
+   "crita.preman": [
+    "Lebah lapak dodol sok aya nu maksa ménta duit. Sieun, ah.",
+    "Di dekat lapak dodol suka ada yang memaksa minta uang. Takut, ah."
+   ],
+   "crita.iwan": [
+    "Sing ati-ati ka Juragan Iwan mah. Suratna sok aya-aya waé.",
+    "Hati-hati dengan Juragan Iwan. Suratnya suka ada-ada saja."
+   ],
+   "crita.tamat": [
+    "Warungna ramé, Sép! Isukan urang ka ditu deui.",
+    "Warungnya ramai, Sep! Besok aku ke sana lagi."
+   ],
+   "hidup.online": [
+    "Abdi icalan online ayeuna. Pakétna tos tilu puluh!",
+    "Aku jualan online sekarang. Paketnya sudah tiga puluh!"
+   ],
+   "hidup.hajat": [
+    "Minggu ieu tilu ondangan. Amplopna nu lieur!",
+    "Minggu ini tiga undangan. Amplopnya yang bikin pusing!"
+   ],
+   "tarka.buka": [
+    "Tatarucingan, yu! Sing baleg ngajawabna.",
+    "Tebak-tebakan, yuk! Jawab yang benar."
+   ],
+   "tarka.1": [
+    "Naon, nu dibawa beurat, tapi mun ditinggalkeun leuwih beurat?",
+    "Apa yang dibawa berat, tapi kalau ditinggal lebih berat?"
+   ],
+   "tarka.2": [
+    "Sato naon nu calikna dina sirah?",
+    "Hewan apa yang duduknya di kepala?"
+   ],
+   "tarka.3": [
+    "Naon, nu ditutup katingali, dibuka malah teu katingali?",
+    "Apa yang ditutup kelihatan, dibuka malah tidak kelihatan?"
+   ],
+   "tarka.4": [
+    "Cai naon nu teu bisa diinum, tapi matak lieur?",
+    "Air apa yang tidak bisa diminum, tapi bikin pusing?"
+   ],
+   "tarka.5": [
+    "Naon, beuki dicokot beuki gedé?",
+    "Apa, makin diambil makin besar?"
+   ],
+   "tarka.ya": [
+    "Leres! Pinter ogé si Aa!",
+    "Benar! Pintar juga si Aa!"
+   ],
+   "tarka.salah": [
+    "Salah! Hahaha. Cobian deui isukan.",
+    "Salah! Hahaha. Coba lagi besok."
+   ],
+   "kabar.domba": [
+    "Cenah mah aya domba emas leutik disumputkeun di sabudeureun dieu.",
+    "Katanya ada domba emas kecil disembunyikan di sekitar sini."
+   ],
+   "traktir": [
+    "Ditraktir? Alhamdulillah, rejeki budak soléh!",
+    "Ditraktir? Alhamdulillah, rezeki anak saleh!"
+   ],
+   "puji": [
+    "Ah, Aa mah sok ngabibisani. Jadi isin.",
+    "Ah, Aa suka menghibur. Jadi malu."
+   ],
+   "pamit": [
+    "Mangga, dipayunkeun. Salam ka Emak, nya!",
+    "Silakan, duluan. Salam ke Emak, ya!"
+   ],
+   "ob.2a": [
+    "Ceuk saha si Neng rék kawin?",
+    "Kata siapa si Neng mau nikah?"
+   ],
+   "ob.2b": [
+    "Éh, ulah tarik teuing, bisi kadéngé!",
+    "Eh, jangan keras-keras, nanti kedengaran!"
+   ],
+   "ob.6b": [
+    "Budak ngora jaman ayeuna. Astagfirullah.",
+    "Anak muda zaman sekarang. Astagfirullah."
+   ],
+   "numpang.0": [
+    "A, tos lami narik ojég?",
+    "A, sudah lama narik ojek?"
+   ],
+   "numpang.1": [
+    "Lalaunan wé, abdi mah sieun gancang.",
+    "Pelan saja, saya takut ngebut."
+   ],
+   "numpang.3": [
+    "Ramah, nya, si Aa téh. Bintang lima, lah!",
+    "Ramah ya, si Aa. Bintang lima, deh!"
+   ],
+   "numpang.4": [
+    "Aduh, ulah ngerem ngadadak atuh!",
+    "Aduh, jangan mengerem mendadak dong!"
+   ],
+   "kiri.0": [
+    "Kiri, kiri! Payun, A!",
+    "Kiri, kiri! Di depan, A!"
+   ],
+   "kiri.lewat": [
+    "Yah, kalangkung! Abdi kedah leumpang deui.",
+    "Yah, kelewatan! Saya harus jalan lagi."
+   ],
+   "naik.0": [
+    "Kadungora, A? Muhun, abdi ngiring.",
+    "Kadungora, A? Iya, saya ikut."
+   ],
+   "geser": [
+    "Punten, digéséran saeutik. Tujuh, lima!",
+    "Permisi, geser sedikit. Tujuh, lima!"
+   ],
+   "nampi": [
+    "Tah, ieu pesenan abdi! Haneut kénéh. Nuhun, A!",
+    "Nah, ini pesananku! Masih hangat. Makasih, A!"
+   ],
+   "nampi.tiis": [
+    "Lami pisan, A. Tos tiis, yeuh.",
+    "Lama sekali, A. Sudah dingin, nih."
+   ],
+   "siap.pesan": [
+    "Pesenan ojol? Antosan sakedap, nuju dibungkus.",
+    "Pesanan ojol? Tunggu sebentar, sedang dibungkus."
+   ],
+   "m0.1": [
+    "Enggal ka bumi, A. Emak tos ngantosan. Aya serat ti Juragan Iwan.",
+    "Cepat pulang, A. Emak sudah menunggu. Ada surat dari Juragan Iwan."
+   ],
+   "m2": [
+    "Éta buku Pa Énjang! Hartosna Aa tos ti Pa Haji. Kuitansina aya di Tétéh, A.",
+    "Itu buku Pak Enjang! Berarti Aa sudah dari Pa Haji. Kuitansinya ada di Teteh, A."
+   ],
+   "m2.ok3": [
+    "Wah, lemes, hérang, teu tutung! Panangan Aa mah panangan Pa Énjang. Hayu, urang bungkus!",
+    "Wah, lembut, mengilap, tidak gosong! Tangan Aa ini tangannya Pak Enjang. Ayo, kita bungkus!"
+   ],
+   "m2.ok1": [
+    "Aya saeutik nu tutung, tapi raos kénéh. Hayu, urang bungkus!",
+    "Ada sedikit yang gosong, tapi masih enak. Ayo, kita bungkus!"
+   ],
+   "m2.gagal": [
+    "Aduh, tutung, A! Teu sawios, urang ulang deui.",
+    "Aduh, gosong, A! Tidak apa-apa, kita ulang lagi."
+   ],
+   "m2.kuitansi": [
+    "Nuhun, A! Tah, kapendak. Cicilan kahiji, dibayar di lapak ieu, basa bulan Puasa.",
+    "Makasih, A! Nah, ketemu. Cicilan pertama, dibayar di lapak ini, waktu bulan Puasa."
+   ],
+   "m2.tanda": [
+    "Juragan Iwan ngitung artosna bari nyandak dodol sakantong. Dugi ka ayeuna can dibayar!",
+    "Juragan Iwan menghitung uangnya sambil mengambil dodol sekantong. Sampai sekarang belum dibayar!"
+   ],
+   "k": [
+    "Aéh, Juragan! Dodol sakantong téa can dibayar kénéh, geuning!",
+    "Lah, Juragan! Dodol sekantong itu belum dibayar juga, kan!"
+   ],
+   "m2.ulah": [
+    "Tong eureun, tong ngalamun, tong mikiran mantan. Dodol mah cemburuan!",
+    "Jangan berhenti, jangan melamun, jangan mikirin mantan. Dodol itu cemburuan!"
+   ],
+   "m5.curiga": [
+    "Ngan hérannya, A... naha Juragan terang waé Aa badé ka mana?",
+    "Tapi anehnya, A... kok Juragan selalu tahu Aa mau ke mana?"
+   ],
+   "m10.dodol": [
+    "Punten ngaganggu, Juragan... dodol sakantong téa, badé dibayar ayeuna?",
+    "Maaf mengganggu, Juragan... dodol sekantong itu, mau dibayar sekarang?"
+   ],
+   "m2.pesen": [
+    "Pesen Bapa: ulah dibikeun saméméh bukuna dicandak. Ngan punten, dodol teu tiasa ditinggalkeun. Tiasa gentosan ngaduk?",
+    "Pesan Bapak: jangan dikasih sebelum bukunya dibawa. Tapi maaf, dodolnya tidak bisa ditinggal. Bisa gantikan mengaduk?"
+   ],
+   "m2.antar": [
+    "Tos dibungkus, A. Ieu tilu pesenan, pangnganteurkeun nya. Kuitansina ku Tétéh dipilarian heula.",
+    "Sudah dibungkus, A. Ini tiga pesanan, tolong antarkan ya. Kuitansinya Teteh carikan dulu."
+   ],
+   "m2.tuluy": [
+    "Duka, A. Ditaros téh Bapa ngan seuri. Nu kadua mah di Mang Ujang, Kadungora. Motor Bapa ogé aya di ditu!",
+    "Entah, A. Ditanya, Bapak cuma tertawa. Yang kedua di Mang Ujang, Kadungora. Motor Bapak juga ada di sana!"
+   ],
+   "m5.tuluy": [
+    "Teraskeun, A. Kang Jajang di Tarogong pasti tos ngantosan. Tétéh mah tos wantun ayeuna.",
+    "Teruskan, A. Kang Jajang di Tarogong pasti sudah menunggu. Teteh sudah berani sekarang."
+   ]
+  },
+  "maman": {
+   "kusir.ajak": [
+    "Mangga, numpak délman, A? Ngurilingan kota, santéy wé.",
+    "Mari, naik delman, A? Keliling kota, santai saja."
+   ],
+   "kusir.jalan": [
+    "Siap! Cepengan nya. Hayu, jalan!",
+    "Siap! Pegangan, ya. Ayo, jalan!"
+   ],
+   "kusir.sampai": [
+    "Tah, tos dugi, A. Hatur nuhun.",
+    "Nah, sudah sampai, A. Terima kasih."
+   ],
+   "kusir.0": [
+    "Baheula mah délman di dieu loba, A. Ayeuna mah kari sababaraha.",
+    "Dulu delman di sini banyak, A. Sekarang tinggal beberapa."
+   ],
+   "kusir.1": [
+    "Babancong éta, baheula dipaké pajabat biantara.",
+    "Babancong itu, dulu dipakai pejabat berpidato."
+   ],
+   "kusir.2": [
+    "Mun isuk-isuk, Gunung Guntur katingali nepi ka puncak na.",
+    "Kalau pagi, Gunung Guntur kelihatan sampai puncaknya."
+   ],
+   "kusir.3": [
+    "Alun-alun nu anyar mah resep, budak bisa ulin.",
+    "Alun-alun yang baru enak, anak-anak bisa main."
+   ],
+   "kusir.4": [
+    "Stasion Garut kungsi paéh ampir opat puluh taun. Ayeuna hirup deui.",
+    "Stasiun Garut pernah mati hampir empat puluh tahun. Sekarang hidup lagi."
+   ],
+   "kusir.5": [
+    "Kuda na ulah dikagétkeun nya, A. Isinan.",
+    "Kudanya jangan dikagetkan ya, A. Pemalu."
+   ],
+   "m0": [
+    "Euleuh, Asép anak Pa Énjang! Naék, naék. Gratis kanggo anjeun mah.",
+    "Wah, Asep anak Pak Enjang! Naik, naik. Gratis untuk kamu."
+   ],
+   "m0.1": [
+    "Ti saprak Bapa anjeun teu aya, warung na tutup. Karunya.",
+    "Sejak Bapakmu tiada, warungnya tutup. Kasihan."
+   ],
+   "m0.2": [
+    "Ayeuna Juragan Iwan rék nyita warung éta. Cenah Bapa anjeun boga hutang.",
+    "Sekarang Juragan Iwan mau menyita warung itu. Katanya Bapakmu punya utang."
+   ],
+   "m12": [
+    "Kuda gé milu bungah, A!",
+    "Kuda juga ikut senang, A!"
+   ],
+   "di.masjid": [
+    "Kakara bérés solat. Tiis di jero mah, A.",
+    "Baru selesai salat. Adem di dalam, A."
+   ],
+   "di.stasiun": [
+    "Karéta ti Padalarang sakeudeung deui dugi.",
+    "Kereta dari Padalarang sebentar lagi sampai."
+   ],
+   "di.alun2": [
+    "Baheula di dieu mah ngan lapang jukut, ayeuna alus.",
+    "Dulu di sini cuma lapangan rumput, sekarang bagus."
+   ],
+   "di.tarogong": [
+    "Ti Tarogong ka Cipanas téh deukeut. Sok, ngeueum heula.",
+    "Dari Tarogong ke Cipanas itu dekat. Sana, berendam dulu."
+   ],
+   "di.tiis": [
+    "Ngaranna gé Leuweung Tiis. Komo mun peuting, euy.",
+    "Namanya juga Leuweung Tiis. Apalagi kalau malam."
+   ],
+   "di.kadungora": [
+    "Pasar Kadungora mah ramé ti saméméh subuh.",
+    "Pasar Kadungora itu ramai dari sebelum subuh."
+   ],
+   "jam.malam": [
+    "Geus peuting, A. Kadé di jalan, sok aya domba nyebrang.",
+    "Sudah malam, A. Hati-hati di jalan, suka ada domba menyeberang."
+   ],
+   "cuaca.panas": [
+    "Panas banget! És goyobod, yu?",
+    "Panas banget! Es goyobod, yuk?"
+   ],
+   "cuaca.reda": [
+    "Tos raat hujanna. Tingali, aya katumbiri!",
+    "Hujannya sudah reda. Lihat, ada pelangi!"
+   ],
+   "aa.proyek": [
+    "Kuli bangunan ayeuna, Sép? Halal mah hayu wé.",
+    "Kuli bangunan sekarang, Sep? Yang penting halal."
+   ],
+   "aa.sohor": [
+    "Eh, ieu A Asép téa! Nu sok nulungan téa, nya?",
+    "Eh, ini A Asep itu! Yang suka menolong itu, kan?"
+   ],
+   "aa.goreng": [
+    "Hmm. Ceuk batur mah anjeun téh sok ribut.",
+    "Hmm. Kata orang kamu suka bikin ribut."
+   ],
+   "aa.motor": [
+    "Motorna resik. Bapa anjeun gé baheula apik kitu.",
+    "Motornya bersih. Bapakmu dulu juga rapi begitu."
+   ],
+   "crita.tamat": [
+    "Warungna ramé, Sép! Isukan urang ka ditu deui.",
+    "Warungnya ramai, Sep! Besok aku ke sana lagi."
+   ],
+   "hidup.persib": [
+    "Peuting tadi lalajo Persib teu? Kiperna édan!",
+    "Semalam nonton Persib tidak? Kipernya gila!"
+   ],
+   "hidup.domba": [
+    "Domba kuring kamari meunang kontés. Tandukna sagedé kieu!",
+    "Dombaku kemarin menang kontes. Tanduknya sebesar ini!"
+   ],
+   "hidup.tani": [
+    "Paré tos konéng. Minggu payun panén, insya Allah.",
+    "Padi sudah kuning. Minggu depan panen, insya Allah."
+   ],
+   "hidup.bandung": [
+    "Damel di Bandung capé di jalan. Hoyong uih waé.",
+    "Kerja di Bandung capek di jalan. Inginnya pulang terus."
+   ],
+   "hidup.mancing": [
+    "Tadi mancing ti subuh. Kénging hiji, sagedé ramo.",
+    "Tadi mancing dari subuh. Dapat satu, sebesar jari."
+   ],
+   "hidup.ngopi": [
+    "Ngopi heula, A. Hirup mah ulah rusuh teuing.",
+    "Ngopi dulu, A. Hidup jangan terlalu buru-buru."
+   ],
+   "hidup.mogok": [
+    "Motor mogok deui. Tos tilu balik minggu ieu.",
+    "Motor mogok lagi. Sudah tiga kali minggu ini."
+   ],
+   "hidup.guntur": [
+    "Gunung Guntur bitu téh taun dalapan welas opat puluhan. Ayeuna mah keur saré.",
+    "Gunung Guntur meletus itu tahun seribu delapan ratus empat puluhan. Sekarang sedang tidur."
+   ],
+   "tarka.buka": [
+    "Tatarucingan, yu! Sing baleg ngajawabna.",
+    "Tebak-tebakan, yuk! Jawab yang benar."
+   ],
+   "tarka.1": [
+    "Naon, nu dibawa beurat, tapi mun ditinggalkeun leuwih beurat?",
+    "Apa yang dibawa berat, tapi kalau ditinggal lebih berat?"
+   ],
+   "tarka.2": [
+    "Sato naon nu calikna dina sirah?",
+    "Hewan apa yang duduknya di kepala?"
+   ],
+   "tarka.3": [
+    "Naon, nu ditutup katingali, dibuka malah teu katingali?",
+    "Apa yang ditutup kelihatan, dibuka malah tidak kelihatan?"
+   ],
+   "tarka.4": [
+    "Cai naon nu teu bisa diinum, tapi matak lieur?",
+    "Air apa yang tidak bisa diminum, tapi bikin pusing?"
+   ],
+   "tarka.5": [
+    "Naon, beuki dicokot beuki gedé?",
+    "Apa, makin diambil makin besar?"
+   ],
+   "tarka.ya": [
+    "Leres! Pinter ogé si Aa!",
+    "Benar! Pintar juga si Aa!"
+   ],
+   "tarka.salah": [
+    "Salah! Hahaha. Cobian deui isukan.",
+    "Salah! Hahaha. Coba lagi besok."
+   ],
+   "kabar.domba": [
+    "Cenah mah aya domba emas leutik disumputkeun di sabudeureun dieu.",
+    "Katanya ada domba emas kecil disembunyikan di sekitar sini."
+   ],
+   "traktir": [
+    "Ditraktir? Alhamdulillah, rejeki budak soléh!",
+    "Ditraktir? Alhamdulillah, rezeki anak saleh!"
+   ],
+   "pamit": [
+    "Mangga, dipayunkeun. Salam ka Emak, nya!",
+    "Silakan, duluan. Salam ke Emak, ya!"
+   ],
+   "ob.1a": [
+    "Iraha atuh mayar nu kamari?",
+    "Kapan dong bayar yang kemarin?"
+   ],
+   "ob.4b": [
+    "Sami, Pa. Mun turun mah kuat kénéh.",
+    "Sama, Pak. Kalau turun masih kuat."
+   ],
+   "ob.6a": [
+    "Tadi aya nu ngebut di dieu, ampir nabrak.",
+    "Tadi ada yang ngebut di sini, hampir menabrak."
+   ],
+   "ob.6b": [
+    "Budak ngora jaman ayeuna. Astagfirullah.",
+    "Anak muda zaman sekarang. Astagfirullah."
+   ],
+   "numpang.0": [
+    "A, tos lami narik ojég?",
+    "A, sudah lama narik ojek?"
+   ],
+   "numpang.3": [
+    "Ramah, nya, si Aa téh. Bintang lima, lah!",
+    "Ramah ya, si Aa. Bintang lima, deh!"
+   ],
+   "numpang.4": [
+    "Aduh, ulah ngerem ngadadak atuh!",
+    "Aduh, jangan mengerem mendadak dong!"
+   ],
+   "kiri.0": [
+    "Kiri, kiri! Payun, A!",
+    "Kiri, kiri! Di depan, A!"
+   ],
+   "kiri.lewat": [
+    "Yah, kalangkung! Abdi kedah leumpang deui.",
+    "Yah, kelewatan! Saya harus jalan lagi."
+   ],
+   "naik.0": [
+    "Kadungora, A? Muhun, abdi ngiring.",
+    "Kadungora, A? Iya, saya ikut."
+   ],
+   "nampi": [
+    "Tah, ieu pesenan abdi! Haneut kénéh. Nuhun, A!",
+    "Nah, ini pesananku! Masih hangat. Makasih, A!"
+   ],
+   "nampi.tiis": [
+    "Lami pisan, A. Tos tiis, yeuh.",
+    "Lama sekali, A. Sudah dingin, nih."
+   ],
+   "siap.pesan": [
+    "Pesenan ojol? Antosan sakedap, nuju dibungkus.",
+    "Pesanan ojol? Tunggu sebentar, sedang dibungkus."
+   ],
+   "m0.kuda": [
+    "Kuda ieu ngaranna Si Turbo. Tong ngarep teuing, ngan ngaranna hungkul.",
+    "Kuda ini namanya Si Turbo. Jangan terlalu berharap, cuma namanya saja."
+   ],
+   "m8": [
+    "Ngabéjaan? Astagfirullah! Juragan téh langganan unggal isuk. Urang mah ngan... ngobrol!",
+    "Memberi tahu? Astagfirullah! Juragan itu langganan tiap pagi. Aku cuma... ngobrol!"
+   ],
+   "m8.b": [
+    "Nya biasa wé. Dodol, motor, domba, cukur, jakét, jam indit, jam balik, warna calana...",
+    "Ya biasa saja. Dodol, motor, domba, cukur, jaket, jam berangkat, jam pulang, warna celana..."
+   ],
+   "m8.c": [
+    "Punten pisan, Sép! Tapi urang ogé apal rusiah manéhna: peuting ieu ngalatih Si Sultan di pamidangan. Kuitansina dina laci mobil!",
+    "Maaf sekali, Sep! Tapi aku juga tahu rahasianya: malam ini dia melatih Si Sultan di pamidangan. Kuitansinya di laci mobil!"
+   ],
+   "m0.3": [
+    "Juragan mah langganan urang, unggal isuk ka pasar. Jalmana resep ngobrol. Urang ogé.",
+    "Juragan itu langgananku, tiap pagi ke pasar. Orangnya suka mengobrol. Aku juga."
+   ]
+  },
+  "ujang": {
+   "bengkel": [
+    "Badé diropéa naon motorna, A?",
+    "Mau diapakan motornya, A?"
+   ],
+   "bengkel.ok": [
+    "Réngsé! Gas, pasti hampang!",
+    "Beres! Gas, pasti enteng!"
+   ],
+   "m2": [
+    "Sép! Jauh-jauh ka Kadungora! Kuitansi? Aya. Tapi motor Bapa anjeun hirupkeun heula. Tarik hiji panumpang. Mun teu mogok, bawa!",
+    "Sep! Jauh-jauh ke Kadungora! Kuitansi? Ada. Tapi hidupkan dulu motor Bapakmu. Tarik satu penumpang. Kalau tidak mogok, bawa!"
+   ],
+   "m2.ok": [
+    "Tah, halus sora na! Setél mesin ieu mah gratis, keur Pa Énjang.",
+    "Nah, halus suaranya! Setel mesin ini gratis, demi Pak Enjang."
+   ],
+   "m12": [
+    "Knalpot na tong ribut nya, urang nyanyi.",
+    "Knalpotnya jangan ribut, kita nyanyi."
+   ],
+   "di.masjid": [
+    "Kakara bérés solat. Tiis di jero mah, A.",
+    "Baru selesai salat. Adem di dalam, A."
+   ],
+   "di.stasiun": [
+    "Karéta ti Padalarang sakeudeung deui dugi.",
+    "Kereta dari Padalarang sebentar lagi sampai."
+   ],
+   "di.alun2": [
+    "Baheula di dieu mah ngan lapang jukut, ayeuna alus.",
+    "Dulu di sini cuma lapangan rumput, sekarang bagus."
+   ],
+   "di.tarogong": [
+    "Ti Tarogong ka Cipanas téh deukeut. Sok, ngeueum heula.",
+    "Dari Tarogong ke Cipanas itu dekat. Sana, berendam dulu."
+   ],
+   "di.tiis": [
+    "Ngaranna gé Leuweung Tiis. Komo mun peuting, euy.",
+    "Namanya juga Leuweung Tiis. Apalagi kalau malam."
+   ],
+   "di.kadungora": [
+    "Pasar Kadungora mah ramé ti saméméh subuh.",
+    "Pasar Kadungora itu ramai dari sebelum subuh."
+   ],
+   "jam.malam": [
+    "Geus peuting, A. Kadé di jalan, sok aya domba nyebrang.",
+    "Sudah malam, A. Hati-hati di jalan, suka ada domba menyeberang."
+   ],
+   "cuaca.panas": [
+    "Panas banget! És goyobod, yu?",
+    "Panas banget! Es goyobod, yuk?"
+   ],
+   "cuaca.reda": [
+    "Tos raat hujanna. Tingali, aya katumbiri!",
+    "Hujannya sudah reda. Lihat, ada pelangi!"
+   ],
+   "aa.proyek": [
+    "Kuli bangunan ayeuna, Sép? Halal mah hayu wé.",
+    "Kuli bangunan sekarang, Sep? Yang penting halal."
+   ],
+   "aa.sohor": [
+    "Eh, ieu A Asép téa! Nu sok nulungan téa, nya?",
+    "Eh, ini A Asep itu! Yang suka menolong itu, kan?"
+   ],
+   "aa.goreng": [
+    "Hmm. Ceuk batur mah anjeun téh sok ribut.",
+    "Hmm. Kata orang kamu suka bikin ribut."
+   ],
+   "aa.motor": [
+    "Motorna resik. Bapa anjeun gé baheula apik kitu.",
+    "Motornya bersih. Bapakmu dulu juga rapi begitu."
+   ],
+   "crita.tamat": [
+    "Warungna ramé, Sép! Isukan urang ka ditu deui.",
+    "Warungnya ramai, Sep! Besok aku ke sana lagi."
+   ],
+   "hidup.persib": [
+    "Peuting tadi lalajo Persib teu? Kiperna édan!",
+    "Semalam nonton Persib tidak? Kipernya gila!"
+   ],
+   "hidup.domba": [
+    "Domba kuring kamari meunang kontés. Tandukna sagedé kieu!",
+    "Dombaku kemarin menang kontes. Tanduknya sebesar ini!"
+   ],
+   "hidup.tani": [
+    "Paré tos konéng. Minggu payun panén, insya Allah.",
+    "Padi sudah kuning. Minggu depan panen, insya Allah."
+   ],
+   "hidup.bandung": [
+    "Damel di Bandung capé di jalan. Hoyong uih waé.",
+    "Kerja di Bandung capek di jalan. Inginnya pulang terus."
+   ],
+   "hidup.mancing": [
+    "Tadi mancing ti subuh. Kénging hiji, sagedé ramo.",
+    "Tadi mancing dari subuh. Dapat satu, sebesar jari."
+   ],
+   "hidup.ngopi": [
+    "Ngopi heula, A. Hirup mah ulah rusuh teuing.",
+    "Ngopi dulu, A. Hidup jangan terlalu buru-buru."
+   ],
+   "hidup.mogok": [
+    "Motor mogok deui. Tos tilu balik minggu ieu.",
+    "Motor mogok lagi. Sudah tiga kali minggu ini."
+   ],
+   "tarka.buka": [
+    "Tatarucingan, yu! Sing baleg ngajawabna.",
+    "Tebak-tebakan, yuk! Jawab yang benar."
+   ],
+   "tarka.1": [
+    "Naon, nu dibawa beurat, tapi mun ditinggalkeun leuwih beurat?",
+    "Apa yang dibawa berat, tapi kalau ditinggal lebih berat?"
+   ],
+   "tarka.2": [
+    "Sato naon nu calikna dina sirah?",
+    "Hewan apa yang duduknya di kepala?"
+   ],
+   "tarka.3": [
+    "Naon, nu ditutup katingali, dibuka malah teu katingali?",
+    "Apa yang ditutup kelihatan, dibuka malah tidak kelihatan?"
+   ],
+   "tarka.4": [
+    "Cai naon nu teu bisa diinum, tapi matak lieur?",
+    "Air apa yang tidak bisa diminum, tapi bikin pusing?"
+   ],
+   "tarka.5": [
+    "Naon, beuki dicokot beuki gedé?",
+    "Apa, makin diambil makin besar?"
+   ],
+   "tarka.ya": [
+    "Leres! Pinter ogé si Aa!",
+    "Benar! Pintar juga si Aa!"
+   ],
+   "tarka.salah": [
+    "Salah! Hahaha. Cobian deui isukan.",
+    "Salah! Hahaha. Coba lagi besok."
+   ],
+   "kabar.domba": [
+    "Cenah mah aya domba emas leutik disumputkeun di sabudeureun dieu.",
+    "Katanya ada domba emas kecil disembunyikan di sekitar sini."
+   ],
+   "traktir": [
+    "Ditraktir? Alhamdulillah, rejeki budak soléh!",
+    "Ditraktir? Alhamdulillah, rezeki anak saleh!"
+   ],
+   "pamit": [
+    "Mangga, dipayunkeun. Salam ka Emak, nya!",
+    "Silakan, duluan. Salam ke Emak, ya!"
+   ],
+   "ob.1a": [
+    "Iraha atuh mayar nu kamari?",
+    "Kapan dong bayar yang kemarin?"
+   ],
+   "ob.6a": [
+    "Tadi aya nu ngebut di dieu, ampir nabrak.",
+    "Tadi ada yang ngebut di sini, hampir menabrak."
+   ],
+   "ob.6b": [
+    "Budak ngora jaman ayeuna. Astagfirullah.",
+    "Anak muda zaman sekarang. Astagfirullah."
+   ],
+   "numpang.0": [
+    "A, tos lami narik ojég?",
+    "A, sudah lama narik ojek?"
+   ],
+   "numpang.3": [
+    "Ramah, nya, si Aa téh. Bintang lima, lah!",
+    "Ramah ya, si Aa. Bintang lima, deh!"
+   ],
+   "numpang.4": [
+    "Aduh, ulah ngerem ngadadak atuh!",
+    "Aduh, jangan mengerem mendadak dong!"
+   ],
+   "kiri.0": [
+    "Kiri, kiri! Payun, A!",
+    "Kiri, kiri! Di depan, A!"
+   ],
+   "kiri.lewat": [
+    "Yah, kalangkung! Abdi kedah leumpang deui.",
+    "Yah, kelewatan! Saya harus jalan lagi."
+   ],
+   "naik.0": [
+    "Kadungora, A? Muhun, abdi ngiring.",
+    "Kadungora, A? Iya, saya ikut."
+   ],
+   "nampi": [
+    "Tah, ieu pesenan abdi! Haneut kénéh. Nuhun, A!",
+    "Nah, ini pesananku! Masih hangat. Makasih, A!"
+   ],
+   "nampi.tiis": [
+    "Lami pisan, A. Tos tiis, yeuh.",
+    "Lama sekali, A. Sudah dingin, nih."
+   ],
+   "siap.pesan": [
+    "Pesenan ojol? Antosan sakedap, nuju dibungkus.",
+    "Pesanan ojol? Tunggu sebentar, sedang dibungkus."
+   ],
+   "m3.kuitansi": [
+    "Ieu cicilan kadua. Harita mobil Juragan mogok di hareup bengkel. Urang nu ngadorong! Tah, motorna bawa. Bapa manéh sok ngurilingan Garut maké ieu.",
+    "Ini cicilan kedua. Waktu itu mobil Juragan mogok di depan bengkel. Aku yang mendorong! Nah, bawa motornya. Bapakmu suka keliling Garut pakai ini."
+   ],
+   "k": [
+    "Saha atuh nu ngadorong mobil Juragan? Cangkéng urang nyeri kénéh nepi ka ayeuna!",
+    "Lalu siapa yang mendorong mobil Juragan? Pinggangku masih sakit sampai sekarang!"
+   ],
+   "m3.rem": [
+    "Mesinna alus. Ngan remna rada... percaya diri. Kudu diyakinkeun heula.",
+    "Mesinnya bagus. Cuma remnya agak... percaya diri. Harus diyakinkan dulu."
+   ],
+   "m3.tuluy": [
+    "Balikna nyimpang ka Leles. Mang Odang nu katilu. Sing sabar, dombana leuwih galak ti nu bogana.",
+    "Pulangnya mampir ke Leles. Mang Odang yang ketiga. Yang sabar, dombanya lebih galak dari pemiliknya."
+   ]
+  },
+  "haji": {
+   "warga": [
+    "Waalaikumsalam. Mangga ka lebet, Jang.",
+    "Waalaikumsalam. Silakan masuk, Nak."
+   ],
+   "m12": [
+    "Alhamdulillah. Mugi barokah, warung na.",
+    "Alhamdulillah. Semoga berkah, warungnya."
+   ],
+   "di.masjid": [
+    "Kakara bérés solat. Tiis di jero mah, A.",
+    "Baru selesai salat. Adem di dalam, A."
+   ],
+   "di.tiis": [
+    "Ngaranna gé Leuweung Tiis. Komo mun peuting, euy.",
+    "Namanya juga Leuweung Tiis. Apalagi kalau malam."
+   ],
+   "di.leles": [
+    "Leles mah sohor ku burayot. Tos nyobian teu acan?",
+    "Leles itu terkenal dengan burayot. Sudah coba belum?"
+   ],
+   "jam.pagi": [
+    "Isuk-isuk kieu mah hawana seger. Sok, leumpang.",
+    "Pagi begini udaranya segar. Ayo, jalan kaki."
+   ],
+   "cuaca.reda": [
+    "Tos raat hujanna. Tingali, aya katumbiri!",
+    "Hujannya sudah reda. Lihat, ada pelangi!"
+   ],
+   "crita.iwan": [
+    "Sing ati-ati ka Juragan Iwan mah. Suratna sok aya-aya waé.",
+    "Hati-hati dengan Juragan Iwan. Suratnya suka ada-ada saja."
+   ],
+   "crita.tamat": [
+    "Warungna ramé, Sép! Isukan urang ka ditu deui.",
+    "Warungnya ramai, Sep! Besok aku ke sana lagi."
+   ],
+   "hidup.domba": [
+    "Domba kuring kamari meunang kontés. Tandukna sagedé kieu!",
+    "Dombaku kemarin menang kontes. Tanduknya sebesar ini!"
+   ],
+   "hidup.tani": [
+    "Paré tos konéng. Minggu payun panén, insya Allah.",
+    "Padi sudah kuning. Minggu depan panen, insya Allah."
+   ],
+   "hidup.mancing": [
+    "Tadi mancing ti subuh. Kénging hiji, sagedé ramo.",
+    "Tadi mancing dari subuh. Dapat satu, sebesar jari."
+   ],
+   "hidup.incu": [
+    "Incu kuring geus bisa leumpang. Ayeuna mah kuring nu capé.",
+    "Cucuku sudah bisa jalan. Sekarang aku yang capek."
+   ],
+   "hidup.guntur": [
+    "Gunung Guntur bitu téh taun dalapan welas opat puluhan. Ayeuna mah keur saré.",
+    "Gunung Guntur meletus itu tahun seribu delapan ratus empat puluhan. Sekarang sedang tidur."
+   ],
+   "kabar.domba": [
+    "Cenah mah aya domba emas leutik disumputkeun di sabudeureun dieu.",
+    "Katanya ada domba emas kecil disembunyikan di sekitar sini."
+   ],
+   "puji": [
+    "Ah, Aa mah sok ngabibisani. Jadi isin.",
+    "Ah, Aa suka menghibur. Jadi malu."
+   ],
+   "pamit": [
+    "Mangga, dipayunkeun. Salam ka Emak, nya!",
+    "Silakan, duluan. Salam ke Emak, ya!"
+   ],
+   "ob.4a": [
+    "Suku asa beuki teu kuat naék tangga.",
+    "Kaki rasanya makin tidak kuat naik tangga."
+   ],
+   "ob.4b": [
+    "Sami, Pa. Mun turun mah kuat kénéh.",
+    "Sama, Pak. Kalau turun masih kuat."
+   ],
+   "numpang.1": [
+    "Lalaunan wé, abdi mah sieun gancang.",
+    "Pelan saja, saya takut ngebut."
+   ],
+   "kiri.0": [
+    "Kiri, kiri! Payun, A!",
+    "Kiri, kiri! Di depan, A!"
+   ],
+   "naik.0": [
+    "Kadungora, A? Muhun, abdi ngiring.",
+    "Kadungora, A? Iya, saya ikut."
+   ],
+   "geser": [
+    "Punten, digéséran saeutik. Tujuh, lima!",
+    "Permisi, geser sedikit. Tujuh, lima!"
+   ],
+   "m1": [
+    "Kungsi, Jang. Tapi tos lunas. Lima kali nyicil, saratus lima puluh rébu sakali nyicil.",
+    "Pernah, Nak. Tapi sudah lunas. Lima kali mencicil, seratus lima puluh ribu setiap kali."
+   ],
+   "m1.1": [
+    "Unggal cicilan aya kuitansina. Dititipkeun ka lima sobatna, di lima daérah: alun-alun, Kadungora, Leles, Tarogong, Sukaregang.",
+    "Tiap cicilan ada kuitansinya. Dititipkan ke lima sahabatnya, di lima daerah: alun-alun, Kadungora, Leles, Tarogong, Sukaregang."
+   ],
+   "m1.2": [
+    "Kabéh aya dina buku perjalanan ieu. Can kaburu dieusian ku Bapa anjeun. Kurilingan Garut, Jang. Tuluykeun ku anjeun.",
+    "Semua ada di buku perjalanan ini. Belum sempat diisi Bapakmu. Kelilingi Garut, Nak. Teruskan olehmu."
+   ],
+   "m8": [
+    "Alhamdulillah, lima daérah tos dikurilingan. Sok, ku Bapa disimpen. Ayeuna, carita nu kamari téa. Bapa anjeun téh sabenerna boga...",
+    "Alhamdulillah, lima daerah sudah dikelilingi. Mari, Bapak simpan. Sekarang, cerita yang kemarin itu. Bapakmu sebenarnya punya..."
+   ],
+   "m9.salah": [
+    "Sing sabar, Jang. Émut-émut deui carita sobat Bapa anjeun.",
+    "Yang sabar, Nak. Ingat-ingat lagi cerita sahabat Bapakmu."
+   ],
+   "m10.korsi": [
+    "Korsi di pojok warung teu kungsi aya nu ngeusian, Wan. Ku Énjang sok dilap unggal isuk.",
+    "Kursi di pojok warung tidak pernah ada yang menduduki, Wan. Oleh Enjang dilap setiap pagi."
+   ],
+   "m1.3": [
+    "Nu pangdeukeutna Téh Euis, tukang dodol. Mun lima kuitansina geus kumpul, balik ka dieu. Aya hiji carita deui.",
+    "Yang paling dekat Teh Euis, penjual dodol. Kalau lima kuitansinya sudah terkumpul, balik ke sini. Ada satu cerita lagi."
+   ]
+  },
+  "dedi": {
+   "m5": [
+    "Hé! Saha manéh? Ieu mah urusan aing!",
+    "Hei! Siapa kamu? Ini urusanku!"
+   ],
+   "m5.damai": [
+    "Euh, punten, A. Teu nyaho Aa téh anak Pa Énjang.",
+    "Eh, maaf, A. Tidak tahu Aa anak Pak Enjang."
+   ],
+   "m5.kalah": [
+    "Ampun, ampun! Aing ukur dititah!",
+    "Ampun, ampun! Aku cuma disuruh!"
+   ],
+   "m12": [
+    "Sép, lamun butuh nu ngajaga warung, aing siap.",
+    "Sep, kalau butuh yang jaga warung, aku siap."
+   ],
+   "gelut": [
+    "Hayu, maju!",
+    "Ayo, maju!"
+   ],
+   "m5.ngaku": [
+    "Juragan Iwan nu nitah, Sép. Manéhna sieun pisan ku éta kuitansi. Ati-ati ka si Yayan.",
+    "Juragan Iwan yang menyuruh, Sep. Dia takut sekali dengan kuitansi itu. Hati-hati dengan si Yayan."
+   ],
+   "m9": [
+    "Embung, Juragan. Aing geus kapok.",
+    "Tidak mau, Juragan. Aku sudah kapok."
+   ]
+  },
+  "yayan": {
+   "m5": [
+    "Sikat, Ded!",
+    "Sikat, Ded!"
+   ],
+   "m10": [
+    "Udag lamun bisa!",
+    "Kejar kalau bisa!"
+   ],
+   "m10.kalah": [
+    "Tos, tos! Ieu, opat kuitansi! Nu kalima geus dialungkeun ka mobil Juragan bieu.",
+    "Sudah, sudah! Ini, empat kuitansi! Yang kelima sudah kulempar ke mobil Juragan tadi."
+   ],
+   "m12": [
+    "Punten nya, Sép. Urang nu nyuci piring, lah.",
+    "Maaf ya, Sep. Aku yang cuci piring, deh."
+   ],
+   "m8": [
+    "Punten, Pa Haji! Kuitansina jang urang waé!",
+    "Permisi, Pak Haji! Kuitansinya buat aku saja!"
+   ],
+   "m8.ngaku": [
+    "Urang dijangjian motor anyar. Horéng motor-motoran. Aya batréan.",
+    "Aku dijanjikan motor baru. Ternyata motor mainan. Pakai baterai."
+   ],
+   "m8.saha": [
+    "Jeung lain urang nu ngabéjaan jalan manéh, Sép. Aya batur. Unggal isuk ngobrol jeung Juragan.",
+    "Dan bukan aku yang memberi tahu jalanmu, Sep. Ada orang lain. Tiap pagi mengobrol dengan Juragan."
+   ],
+   "m8.tebak": [
+    "Pikiran wé. Saha nu nyaho kabéh, ka mana-mana, jeung teu bisa jempé?",
+    "Pikir saja. Siapa yang tahu semuanya, ke mana-mana, dan tidak bisa diam?"
+   ],
+   "m8.dedi": [
+    "Dedi? Manéhna mah ngomong gé ngan \"hé\" jeung \"punten\".",
+    "Dedi? Dia bicara saja cuma \"hei\" dan \"maaf\"."
+   ],
+   "m8.rizki": [
+    "Rizki? Unggal isuk gé saré kénéh nepi ka lohor.",
+    "Rizki? Tiap pagi saja dia masih tidur sampai zuhur."
+   ],
+   "m8.maman": [
+    "Tah! Unggal isuk Juragan naék délmanna ka pasar. Tilu puluh menit, teu eureun-eureun ngobrol.",
+    "Nah! Tiap pagi Juragan naik delmannya ke pasar. Tiga puluh menit, tidak berhenti mengobrol."
+   ]
+  },
+  "iwan": {
+   "m11.bayar": [
+    "Tujuh ratus lima puluh. Pas. Tapi... naha urang jadi isin, nya.",
+    "Tujuh ratus lima puluh. Pas. Tapi... kenapa aku jadi malu, ya."
+   ],
+   "m11.kalah": [
+    "Aduh... tos, tos! Aing éléh. Ku budak, ku lima saksi, jeung ku DOMBA.",
+    "Aduh... sudah, sudah! Aku kalah. Sama anak muda, sama lima saksi, dan sama DOMBA."
+   ],
+   "m12": [
+    "Asép. Hatur nuhun, tos méré jalan kanggo urang.",
+    "Asep. Terima kasih, sudah memberi jalan untukku."
+   ],
+   "m1": [
+    "Tujuh poé, Sép. Mun teu bisa mayar, warung Bapa manéh jadi ruko kuring. Hahaha!",
+    "Tujuh hari, Sep. Kalau tidak bisa bayar, warung Bapakmu jadi rukoku. Hahaha!"
+   ],
+   "m4": [
+    "Oh, ieu budakna si Énjang! Hayu, adu. Mun Si Sultan meunang, kuitansi Odang jang kuring. Hahaha!",
+    "Oh, ini anaknya si Enjang! Ayo, adu. Kalau Si Sultan menang, kuitansi Odang buatku. Hahaha!"
+   ],
+   "m4.kalah": [
+    "Ah, curang! Si Sultan mah keur nyeri beuteung!",
+    "Ah, curang! Si Sultan lagi sakit perut!"
+   ],
+   "m6": [
+    "Hé, kuring heula! Cukur nu kasép, jiga budak ngora. Awas mun pitak!",
+    "Hei, aku dulu! Cukur yang ganteng, seperti anak muda. Awas kalau pitak!"
+   ],
+   "m6.ok": [
+    "Hmm. Teu goréng. Lumayan, sepuluh taun leuwih ngora.",
+    "Hmm. Tidak jelek. Lumayan, sepuluh tahun lebih muda."
+   ],
+   "m6.salah": [
+    "Naon ieu? Jiga nu katinggang panci!",
+    "Apa ini? Seperti ketiban panci!"
+   ],
+   "m6.pitak": [
+    "Naha asa tiis ieu sirah tukangeun?!",
+    "Kok kepala bagian belakangku terasa dingin?!"
+   ],
+   "m6.beja": [
+    "Baheula gé kungsi dicukur di dieu, basa si Énjang mayar... éh. Poho. Teu jadi.",
+    "Dulu juga pernah dicukur di sini, waktu si Enjang bayar... eh. Lupa. Tidak jadi."
+   ],
+   "m9": [
+    "Hahaha! Datang ogé. Mana duitna? Mun teu aya, warungna jadi milik kuring!",
+    "Hahaha! Datang juga. Mana uangnya? Kalau tidak ada, warungnya jadi milikku!"
+   ],
+   "m9.pitak": [
+    "Manéh! Pitak ieu gara-gara manéh! Mana duitna? Mun teu aya, warungna milik kuring!",
+    "Kamu! Pitak ini gara-gara kamu! Mana uangnya? Kalau tidak ada, warungnya milikku!"
+   ],
+   "k.euis": [
+    "Bohong! Basa bulan Puasa mah kuring teu ka mamana. Komo jajan dodol!",
+    "Bohong! Waktu bulan Puasa aku tidak ke mana-mana. Apalagi jajan dodol!"
+   ],
+   "k.ujang": [
+    "Mobil kuring mah alus, teu kungsi mogok. Keur naon ka bengkel?",
+    "Mobilku bagus, tidak pernah mogok. Buat apa ke bengkel?"
+   ],
+   "k.kuli": [
+    "Kuring ka pamidangan? Narima duit di dinya? Embung bau domba, ah!",
+    "Aku ke pamidangan? Terima uang di sana? Tidak mau bau domba, ah!"
+   ],
+   "k.jajang": [
+    "Éta mah lain tanda tangan kuring! Saha nu nempo kuring nandatanganan?",
+    "Itu bukan tanda tanganku! Siapa yang melihat aku menandatangani?"
+   ],
+   "k.pardi": [
+    "Nu kalima mah palsu! Kuring teu kungsi narima duitna. Can lunas!",
+    "Yang kelima itu palsu! Aku tidak pernah menerima uangnya. Belum lunas!"
+   ],
+   "m9.bukti": [
+    "Cukup! Ded! Cokot kuitansina!",
+    "Cukup! Ded! Ambil kuitansinya!"
+   ],
+   "m9.gelut": [
+    "Mun kitu mah, ku kuring sorangan!",
+    "Kalau begitu, biar aku sendiri!"
+   ],
+   "m1.halo": [
+    "Halo. Ieu kuring. Iwan.",
+    "Halo. Ini aku. Iwan."
+   ],
+   "m1.kesel": [
+    "Lain galon! JURAGAN Iwan! Nu ngirim surat ancaman téa!",
+    "Bukan galon! JURAGAN Iwan! Yang mengirim surat ancaman itu!"
+   ],
+   "m11.kabur": [
+    "Can réngsé! Kuring rék ka mobil heula, nyokot... pangacara!",
+    "Belum selesai! Aku mau ke mobil dulu, mengambil... pengacara!"
+   ],
+   "m10.surat": [
+    "Lima kali kuring nandatanganan. Lima kali! Teu kungsi sakali gé malikkeun kertasna...",
+    "Lima kali aku menandatangani. Lima kali! Tidak pernah sekali pun kubalik kertasnya..."
+   ],
+   "m10.ceurik": [
+    "Kuring kabur ti warung éta lantaran éra, Jang. Terus nyangka si Énjang geus mopohokeun. Horéng kuring nu poho.",
+    "Aku pergi dari warung itu karena malu, Nak. Lalu mengira si Enjang sudah melupakanku. Ternyata aku yang lupa."
+   ],
+   "m9.laci": [
+    "Lima?! Lain nu kalima mah aya dina laci mob... éh.",
+    "Lima?! Bukannya yang kelima ada di laci mob... eh."
+   ],
+   "telp": [
+    "Naon nelepon? Itung wé duit manéh, Sép. Poéna beuki deukeut! Hahaha!",
+    "Kenapa menelepon? Hitung saja uangmu, Sep. Harinya makin dekat! Hahaha!"
+   ],
+   "telp.tamat": [
+    "Sép! Engké kuring ka warung. Kopi dua, nya. Hiji keur si Énjang.",
+    "Sep! Nanti aku ke warung. Kopi dua, ya. Satu untuk si Enjang."
+   ]
+  },
+  "pardi": {
+   "m12": [
+    "Tah, kieu nu bener mah.",
+    "Nah, begini yang benar."
+   ],
+   "di.masjid": [
+    "Kakara bérés solat. Tiis di jero mah, A.",
+    "Baru selesai salat. Adem di dalam, A."
+   ],
+   "di.tiis": [
+    "Ngaranna gé Leuweung Tiis. Komo mun peuting, euy.",
+    "Namanya juga Leuweung Tiis. Apalagi kalau malam."
+   ],
+   "di.leles": [
+    "Leles mah sohor ku burayot. Tos nyobian teu acan?",
+    "Leles itu terkenal dengan burayot. Sudah coba belum?"
+   ],
+   "jam.pagi": [
+    "Isuk-isuk kieu mah hawana seger. Sok, leumpang.",
+    "Pagi begini udaranya segar. Ayo, jalan kaki."
+   ],
+   "cuaca.reda": [
+    "Tos raat hujanna. Tingali, aya katumbiri!",
+    "Hujannya sudah reda. Lihat, ada pelangi!"
+   ],
+   "crita.iwan": [
+    "Sing ati-ati ka Juragan Iwan mah. Suratna sok aya-aya waé.",
+    "Hati-hati dengan Juragan Iwan. Suratnya suka ada-ada saja."
+   ],
+   "crita.tamat": [
+    "Warungna ramé, Sép! Isukan urang ka ditu deui.",
+    "Warungnya ramai, Sep! Besok aku ke sana lagi."
+   ],
+   "hidup.domba": [
+    "Domba kuring kamari meunang kontés. Tandukna sagedé kieu!",
+    "Dombaku kemarin menang kontes. Tanduknya sebesar ini!"
+   ],
+   "hidup.tani": [
+    "Paré tos konéng. Minggu payun panén, insya Allah.",
+    "Padi sudah kuning. Minggu depan panen, insya Allah."
+   ],
+   "hidup.mancing": [
+    "Tadi mancing ti subuh. Kénging hiji, sagedé ramo.",
+    "Tadi mancing dari subuh. Dapat satu, sebesar jari."
+   ],
+   "hidup.incu": [
+    "Incu kuring geus bisa leumpang. Ayeuna mah kuring nu capé.",
+    "Cucuku sudah bisa jalan. Sekarang aku yang capek."
+   ],
+   "hidup.guntur": [
+    "Gunung Guntur bitu téh taun dalapan welas opat puluhan. Ayeuna mah keur saré.",
+    "Gunung Guntur meletus itu tahun seribu delapan ratus empat puluhan. Sekarang sedang tidur."
+   ],
+   "kabar.domba": [
+    "Cenah mah aya domba emas leutik disumputkeun di sabudeureun dieu.",
+    "Katanya ada domba emas kecil disembunyikan di sekitar sini."
+   ],
+   "puji": [
+    "Ah, Aa mah sok ngabibisani. Jadi isin.",
+    "Ah, Aa suka menghibur. Jadi malu."
+   ],
+   "pamit": [
+    "Mangga, dipayunkeun. Salam ka Emak, nya!",
+    "Silakan, duluan. Salam ke Emak, ya!"
+   ],
+   "ob.4a": [
+    "Suku asa beuki teu kuat naék tangga.",
+    "Kaki rasanya makin tidak kuat naik tangga."
+   ],
+   "ob.4b": [
+    "Sami, Pa. Mun turun mah kuat kénéh.",
+    "Sama, Pak. Kalau turun masih kuat."
+   ],
+   "numpang.1": [
+    "Lalaunan wé, abdi mah sieun gancang.",
+    "Pelan saja, saya takut ngebut."
+   ],
+   "kiri.0": [
+    "Kiri, kiri! Payun, A!",
+    "Kiri, kiri! Di depan, A!"
+   ],
+   "naik.0": [
+    "Kadungora, A? Muhun, abdi ngiring.",
+    "Kadungora, A? Iya, saya ikut."
+   ],
+   "geser": [
+    "Punten, digéséran saeutik. Tujuh, lima!",
+    "Permisi, geser sedikit. Tujuh, lima!"
+   ],
+   "m7": [
+    "Jang Asép! Kuitansi mah gampang. Ieu nu darurat: tilu jakét kedah naék karéta ka Jakarta, sakedap deui angkat!",
+    "Nak Asep! Kuitansi gampang. Ini yang darurat: tiga jaket harus naik kereta ke Jakarta, sebentar lagi berangkat!"
+   ],
+   "m7.kulit": [
+    "Saméméhna, pilih heula. Mana kulit domba asli? Tong nepi ka salah kirim.",
+    "Sebelumnya, pilih dulu. Mana kulit domba asli? Jangan sampai salah kirim."
+   ],
+   "m7.bener": [
+    "Leres! Kulit domba Garut mah lemes, porina teu rata. Hayu, gancang!",
+    "Betul! Kulit domba Garut itu lemas, porinya tidak rata. Ayo, cepat!"
+   ],
+   "m7.salah": [
+    "Sanés, éta mah imitasi. Raba deui, Jang.",
+    "Bukan, itu imitasi. Raba lagi, Nak."
+   ],
+   "m7.telat": [
+    "Karétana tos angkat, Jang. Teu sawios, aya deui nu salajengna.",
+    "Keretanya sudah berangkat, Nak. Tidak apa-apa, masih ada yang berikutnya."
+   ],
+   "m7.kuitansi": [
+    "Éta kuitansina, Jang! Ngahaja disumputkeun dina jakét, sieun dirampas di jalan. Cicilan kalima, lunas! Duitna langsung dipaké meuli jakét ku Juragan.",
+    "Itu kuitansinya, Nak! Sengaja disembunyikan di jaket, takut dirampas di jalan. Cicilan kelima, lunas! Uangnya langsung dibelikan jaket oleh Juragan."
+   ],
+   "k": [
+    "Jakét nu ngagantung dina mobil Juragan téa, dipésérna ku duit cicilan kalima. Émut kénéh?",
+    "Jaket yang tergantung di mobil Juragan itu dibeli dengan uang cicilan kelima. Masih ingat?"
+   ],
+   "m7.tuluy": [
+    "Tos lengkep, Jang. Bawa ka Pa Haji di masjid, titipkeun. Tong dicandak ka mana-mana.",
+    "Sudah lengkap, Nak. Bawa ke Pa Haji di masjid, titipkan. Jangan dibawa ke mana-mana."
+   ]
+  },
+  "wulan": {
+   "m12": [
+    "Abdi siaran langsung, nya, A!",
+    "Saya siaran langsung, ya, A!"
+   ],
+   "di.stasiun": [
+    "Karéta ti Padalarang sakeudeung deui dugi.",
+    "Kereta dari Padalarang sebentar lagi sampai."
+   ],
+   "di.alun": [
+    "Unggal soré budak kuring ménta ka dieu waé.",
+    "Tiap sore anakku minta ke sini terus."
+   ],
+   "di.mal": [
+    "Diskonna gedé, tapi dompétna nu leutik.",
+    "Diskonnya besar, tapi dompetnya yang kecil."
+   ],
+   "jam.malam": [
+    "Geus peuting, A. Kadé di jalan, sok aya domba nyebrang.",
+    "Sudah malam, A. Hati-hati di jalan, suka ada domba menyeberang."
+   ],
+   "cuaca.basah": [
+    "Ya ampun, A, rancucut kitu! Engké salesma.",
+    "Ya ampun, A, basah kuyup begitu! Nanti pilek."
+   ],
+   "aa.gaya": [
+    "Wéy, gaya pisan! Badé ka ondangan, A?",
+    "Wah, gaya sekali! Mau ke undangan, A?"
+   ],
+   "aa.sohor": [
+    "Eh, ieu A Asép téa! Nu sok nulungan téa, nya?",
+    "Eh, ini A Asep itu! Yang suka menolong itu, kan?"
+   ],
+   "aa.motor": [
+    "Motorna resik. Bapa anjeun gé baheula apik kitu.",
+    "Motornya bersih. Bapakmu dulu juga rapi begitu."
+   ],
+   "hidup.online": [
+    "Abdi icalan online ayeuna. Pakétna tos tilu puluh!",
+    "Aku jualan online sekarang. Paketnya sudah tiga puluh!"
+   ],
+   "hidup.bandung": [
+    "Damel di Bandung capé di jalan. Hoyong uih waé.",
+    "Kerja di Bandung capek di jalan. Inginnya pulang terus."
+   ],
+   "hidup.sinyal": [
+    "Sinyalna leungit deui. Abdi nuju néangan sinyal, A.",
+    "Sinyalnya hilang lagi. Aku sedang mencari sinyal, A."
+   ],
+   "kabar.domba2": [
+    "Abdi ningal nu hérang di ditu! Tapi teu wani nyandak.",
+    "Aku lihat yang berkilau di sana! Tapi tidak berani mengambil."
+   ],
+   "poto": [
+    "A, hayu poto bareng! Hiji, dua, tilu!",
+    "A, ayo foto bareng! Satu, dua, tiga!"
+   ],
+   "puji": [
+    "Ah, Aa mah sok ngabibisani. Jadi isin.",
+    "Ah, Aa suka menghibur. Jadi malu."
+   ],
+   "pamit": [
+    "Mangga, dipayunkeun. Salam ka Emak, nya!",
+    "Silakan, duluan. Salam ke Emak, ya!"
+   ],
+   "ob.5a": [
+    "Tos nonton film nu anyar téa?",
+    "Sudah nonton film yang baru itu?"
+   ],
+   "ob.5b": [
+    "Tong nyarios tamatna! Abdi teu acan!",
+    "Jangan cerita akhirnya! Aku belum!"
+   ],
+   "numpang.0": [
+    "A, tos lami narik ojég?",
+    "A, sudah lama narik ojek?"
+   ],
+   "numpang.2": [
+    "Gancang saeutik, A. Abdi tos telat!",
+    "Cepat sedikit, A. Saya sudah telat!"
+   ],
+   "numpang.4": [
+    "Aduh, ulah ngerem ngadadak atuh!",
+    "Aduh, jangan mengerem mendadak dong!"
+   ],
+   "kiri.1": [
+    "Kiri, Mang! Éta tuh, payuneun warung!",
+    "Kiri, Mang! Itu tuh, depan warung!"
+   ],
+   "naik.0": [
+    "Kadungora, A? Muhun, abdi ngiring.",
+    "Kadungora, A? Iya, saya ikut."
+   ],
+   "nampi": [
+    "Tah, ieu pesenan abdi! Haneut kénéh. Nuhun, A!",
+    "Nah, ini pesananku! Masih hangat. Makasih, A!"
+   ],
+   "nampi.tiis": [
+    "Lami pisan, A. Tos tiis, yeuh.",
+    "Lama sekali, A. Sudah dingin, nih."
+   ],
+   "crita.jalu": [
+    "Si Jalu ngéléhkeun Si Sultan? Ramé éta di pasar!",
+    "Si Jalu mengalahkan Si Sultan? Ramai itu di pasar!"
+   ]
+  },
+  "jajang": {
+   "distro": [
+    "Mangga, A, ditingali heula. Nembé dongkap sadayana.",
+    "Silakan, A, dilihat dulu. Baru datang semua."
+   ],
+   "distro.ok": [
+    "Pas pisan, A! Nuhun, nya!",
+    "Pas sekali, A! Makasih, ya!"
+   ],
+   "stasiun": [
+    "Wilujeng sumping di Stasion Garut.",
+    "Selamat datang di Stasiun Garut."
+   ],
+   "di.masjid": [
+    "Kakara bérés solat. Tiis di jero mah, A.",
+    "Baru selesai salat. Adem di dalam, A."
+   ],
+   "di.stasiun": [
+    "Karéta ti Padalarang sakeudeung deui dugi.",
+    "Kereta dari Padalarang sebentar lagi sampai."
+   ],
+   "di.alun2": [
+    "Baheula di dieu mah ngan lapang jukut, ayeuna alus.",
+    "Dulu di sini cuma lapangan rumput, sekarang bagus."
+   ],
+   "di.tarogong": [
+    "Ti Tarogong ka Cipanas téh deukeut. Sok, ngeueum heula.",
+    "Dari Tarogong ke Cipanas itu dekat. Sana, berendam dulu."
+   ],
+   "di.tiis": [
+    "Ngaranna gé Leuweung Tiis. Komo mun peuting, euy.",
+    "Namanya juga Leuweung Tiis. Apalagi kalau malam."
+   ],
+   "di.kadungora": [
+    "Pasar Kadungora mah ramé ti saméméh subuh.",
+    "Pasar Kadungora itu ramai dari sebelum subuh."
+   ],
+   "jam.malam": [
+    "Geus peuting, A. Kadé di jalan, sok aya domba nyebrang.",
+    "Sudah malam, A. Hati-hati di jalan, suka ada domba menyeberang."
+   ],
+   "cuaca.panas": [
+    "Panas banget! És goyobod, yu?",
+    "Panas banget! Es goyobod, yuk?"
+   ],
+   "cuaca.reda": [
+    "Tos raat hujanna. Tingali, aya katumbiri!",
+    "Hujannya sudah reda. Lihat, ada pelangi!"
+   ],
+   "aa.proyek": [
+    "Kuli bangunan ayeuna, Sép? Halal mah hayu wé.",
+    "Kuli bangunan sekarang, Sep? Yang penting halal."
+   ],
+   "aa.sohor": [
+    "Eh, ieu A Asép téa! Nu sok nulungan téa, nya?",
+    "Eh, ini A Asep itu! Yang suka menolong itu, kan?"
+   ],
+   "aa.goreng": [
+    "Hmm. Ceuk batur mah anjeun téh sok ribut.",
+    "Hmm. Kata orang kamu suka bikin ribut."
+   ],
+   "aa.motor": [
+    "Motorna resik. Bapa anjeun gé baheula apik kitu.",
+    "Motornya bersih. Bapakmu dulu juga rapi begitu."
+   ],
+   "crita.tamat": [
+    "Warungna ramé, Sép! Isukan urang ka ditu deui.",
+    "Warungnya ramai, Sep! Besok aku ke sana lagi."
+   ],
+   "hidup.persib": [
+    "Peuting tadi lalajo Persib teu? Kiperna édan!",
+    "Semalam nonton Persib tidak? Kipernya gila!"
+   ],
+   "hidup.domba": [
+    "Domba kuring kamari meunang kontés. Tandukna sagedé kieu!",
+    "Dombaku kemarin menang kontes. Tanduknya sebesar ini!"
+   ],
+   "hidup.tani": [
+    "Paré tos konéng. Minggu payun panén, insya Allah.",
+    "Padi sudah kuning. Minggu depan panen, insya Allah."
+   ],
+   "hidup.bandung": [
+    "Damel di Bandung capé di jalan. Hoyong uih waé.",
+    "Kerja di Bandung capek di jalan. Inginnya pulang terus."
+   ],
+   "hidup.mancing": [
+    "Tadi mancing ti subuh. Kénging hiji, sagedé ramo.",
+    "Tadi mancing dari subuh. Dapat satu, sebesar jari."
+   ],
+   "hidup.ngopi": [
+    "Ngopi heula, A. Hirup mah ulah rusuh teuing.",
+    "Ngopi dulu, A. Hidup jangan terlalu buru-buru."
+   ],
+   "hidup.jaket": [
+    "Jakét kulit Sukaregang mah awét nepi ka incu.",
+    "Jaket kulit Sukaregang itu awet sampai cucu."
+   ],
+   "hidup.mogok": [
+    "Motor mogok deui. Tos tilu balik minggu ieu.",
+    "Motor mogok lagi. Sudah tiga kali minggu ini."
+   ],
+   "tarka.buka": [
+    "Tatarucingan, yu! Sing baleg ngajawabna.",
+    "Tebak-tebakan, yuk! Jawab yang benar."
+   ],
+   "tarka.1": [
+    "Naon, nu dibawa beurat, tapi mun ditinggalkeun leuwih beurat?",
+    "Apa yang dibawa berat, tapi kalau ditinggal lebih berat?"
+   ],
+   "tarka.2": [
+    "Sato naon nu calikna dina sirah?",
+    "Hewan apa yang duduknya di kepala?"
+   ],
+   "tarka.3": [
+    "Naon, nu ditutup katingali, dibuka malah teu katingali?",
+    "Apa yang ditutup kelihatan, dibuka malah tidak kelihatan?"
+   ],
+   "tarka.4": [
+    "Cai naon nu teu bisa diinum, tapi matak lieur?",
+    "Air apa yang tidak bisa diminum, tapi bikin pusing?"
+   ],
+   "tarka.5": [
+    "Naon, beuki dicokot beuki gedé?",
+    "Apa, makin diambil makin besar?"
+   ],
+   "tarka.ya": [
+    "Leres! Pinter ogé si Aa!",
+    "Benar! Pintar juga si Aa!"
+   ],
+   "tarka.salah": [
+    "Salah! Hahaha. Cobian deui isukan.",
+    "Salah! Hahaha. Coba lagi besok."
+   ],
+   "kabar.domba": [
+    "Cenah mah aya domba emas leutik disumputkeun di sabudeureun dieu.",
+    "Katanya ada domba emas kecil disembunyikan di sekitar sini."
+   ],
+   "traktir": [
+    "Ditraktir? Alhamdulillah, rejeki budak soléh!",
+    "Ditraktir? Alhamdulillah, rezeki anak saleh!"
+   ],
+   "pamit": [
+    "Mangga, dipayunkeun. Salam ka Emak, nya!",
+    "Silakan, duluan. Salam ke Emak, ya!"
+   ],
+   "ob.1a": [
+    "Iraha atuh mayar nu kamari?",
+    "Kapan dong bayar yang kemarin?"
+   ],
+   "ob.1b": [
+    "Isukan, lah. Sumpah, isukan.",
+    "Besok, deh. Sumpah, besok."
+   ],
+   "ob.6a": [
+    "Tadi aya nu ngebut di dieu, ampir nabrak.",
+    "Tadi ada yang ngebut di sini, hampir menabrak."
+   ],
+   "ob.6b": [
+    "Budak ngora jaman ayeuna. Astagfirullah.",
+    "Anak muda zaman sekarang. Astagfirullah."
+   ],
+   "numpang.0": [
+    "A, tos lami narik ojég?",
+    "A, sudah lama narik ojek?"
+   ],
+   "numpang.3": [
+    "Ramah, nya, si Aa téh. Bintang lima, lah!",
+    "Ramah ya, si Aa. Bintang lima, deh!"
+   ],
+   "numpang.4": [
+    "Aduh, ulah ngerem ngadadak atuh!",
+    "Aduh, jangan mengerem mendadak dong!"
+   ],
+   "kiri.0": [
+    "Kiri, kiri! Payun, A!",
+    "Kiri, kiri! Di depan, A!"
+   ],
+   "kiri.lewat": [
+    "Yah, kalangkung! Abdi kedah leumpang deui.",
+    "Yah, kelewatan! Saya harus jalan lagi."
+   ],
+   "naik.0": [
+    "Kadungora, A? Muhun, abdi ngiring.",
+    "Kadungora, A? Iya, saya ikut."
+   ],
+   "nampi": [
+    "Tah, ieu pesenan abdi! Haneut kénéh. Nuhun, A!",
+    "Nah, ini pesananku! Masih hangat. Makasih, A!"
+   ],
+   "nampi.tiis": [
+    "Lami pisan, A. Tos tiis, yeuh.",
+    "Lama sekali, A. Sudah dingin, nih."
+   ],
+   "siap.pesan": [
+    "Pesenan ojol? Antosan sakedap, nuju dibungkus.",
+    "Pesanan ojol? Tunggu sebentar, sedang dibungkus."
+   ],
+   "m6": [
+    "Asép! Kuitansi? Aya, engké. Leungeun urang keur nyeri, nu ngantay aya tilu. Pangnyukurkeun, nya!",
+    "Asep! Kuitansi? Ada, nanti. Tanganku lagi sakit, yang antre ada tiga. Tolong cukurkan, ya!"
+   ],
+   "m6.1": [
+    "Tong hariwang, urang Garut mah boga bakat nyukur. Nu penting, regepkeun kahayangna.",
+    "Jangan khawatir, orang Garut punya bakat mencukur. Yang penting, dengarkan maunya."
+   ],
+   "m6.kuitansi": [
+    "Ieu cicilan kaopat. Juragan nandatanganan bari dicukur, hareupeun nu ngantay. Tuh, aya urut busana!",
+    "Ini cicilan keempat. Juragan tanda tangan sambil dicukur, di depan yang antre. Tuh, ada bekas busanya!"
+   ],
+   "k": [
+    "Nu ngantay nempo kabéh, Juragan. Busana gé napel kénéh dina kuitansi!",
+    "Yang antre melihat semua, Juragan. Busanya juga masih menempel di kuitansi!"
+   ],
+   "m12": [
+    "Siap, Sép! Saméméh datang, tamu dicukur heula. Gratis!",
+    "Siap, Sep! Sebelum datang, tamu dicukur dulu. Gratis!"
+   ],
+   "m6.kode": [
+    "Nu katilu mah Juragan Iwan. Tenang, mun dicukur manéhna sok peureum. Tukangna... tong dihabiskeun nya. *ngiceup*",
+    "Yang ketiga itu Juragan Iwan. Tenang, kalau dicukur dia suka merem. Belakangnya... jangan dihabiskan ya. *mengedip*"
+   ],
+   "m6.tuluy": [
+    "Kari hiji, Sép. Pa Pardi, di Sukaregang. Ngan mun geus ngomongkeun kulit, manéhna sok poho waktu.",
+    "Tinggal satu, Sep. Pa Pardi, di Sukaregang. Tapi kalau sudah bicara soal kulit, dia suka lupa waktu."
+   ]
+  },
+  "emak": {
+   "toko": [
+    "Badé mésér naon, Jang? Béas, endog, mi, aya sadayana.",
+    "Mau beli apa, Nak? Beras, telur, mi, ada semua."
+   ],
+   "toko.ok": [
+    "Nuhun nya, Jang.",
+    "Makasih ya, Nak."
+   ],
+   "warga": [
+    "Éh, sok ka lebet, Jang. Hapunten pabalatak.",
+    "Eh, silakan masuk, Nak. Maaf berantakan."
+   ],
+   "telp": [
+    "Asép! Kumaha damang? Tos tuang? Émak sono.",
+    "Asep! Apa kabar? Sudah makan? Emak kangen."
+   ],
+   "di.masjid": [
+    "Kakara bérés solat. Tiis di jero mah, A.",
+    "Baru selesai salat. Adem di dalam, A."
+   ],
+   "di.tiis": [
+    "Ngaranna gé Leuweung Tiis. Komo mun peuting, euy.",
+    "Namanya juga Leuweung Tiis. Apalagi kalau malam."
+   ],
+   "di.leles": [
+    "Leles mah sohor ku burayot. Tos nyobian teu acan?",
+    "Leles itu terkenal dengan burayot. Sudah coba belum?"
+   ],
+   "di.pasar": [
+    "Harga céngék naék deui. Sambel jadi barang méwah.",
+    "Harga cabai rawit naik lagi. Sambal jadi barang mewah."
+   ],
+   "jam.pagi": [
+    "Isuk-isuk kieu mah hawana seger. Sok, leumpang.",
+    "Pagi begini udaranya segar. Ayo, jalan kaki."
+   ],
+   "cuaca.reda": [
+    "Tos raat hujanna. Tingali, aya katumbiri!",
+    "Hujannya sudah reda. Lihat, ada pelangi!"
+   ],
+   "crita.iwan": [
+    "Sing ati-ati ka Juragan Iwan mah. Suratna sok aya-aya waé.",
+    "Hati-hati dengan Juragan Iwan. Suratnya suka ada-ada saja."
+   ],
+   "crita.tamat": [
+    "Warungna ramé, Sép! Isukan urang ka ditu deui.",
+    "Warungnya ramai, Sep! Besok aku ke sana lagi."
+   ],
+   "hidup.domba": [
+    "Domba kuring kamari meunang kontés. Tandukna sagedé kieu!",
+    "Dombaku kemarin menang kontes. Tanduknya sebesar ini!"
+   ],
+   "hidup.tani": [
+    "Paré tos konéng. Minggu payun panén, insya Allah.",
+    "Padi sudah kuning. Minggu depan panen, insya Allah."
+   ],
+   "hidup.hajat": [
+    "Minggu ieu tilu ondangan. Amplopna nu lieur!",
+    "Minggu ini tiga undangan. Amplopnya yang bikin pusing!"
+   ],
+   "hidup.mancing": [
+    "Tadi mancing ti subuh. Kénging hiji, sagedé ramo.",
+    "Tadi mancing dari subuh. Dapat satu, sebesar jari."
+   ],
+   "hidup.incu": [
+    "Incu kuring geus bisa leumpang. Ayeuna mah kuring nu capé.",
+    "Cucuku sudah bisa jalan. Sekarang aku yang capek."
+   ],
+   "hidup.guntur": [
+    "Gunung Guntur bitu téh taun dalapan welas opat puluhan. Ayeuna mah keur saré.",
+    "Gunung Guntur meletus itu tahun seribu delapan ratus empat puluhan. Sekarang sedang tidur."
+   ],
+   "kabar.domba": [
+    "Cenah mah aya domba emas leutik disumputkeun di sabudeureun dieu.",
+    "Katanya ada domba emas kecil disembunyikan di sekitar sini."
+   ],
+   "puji": [
+    "Ah, Aa mah sok ngabibisani. Jadi isin.",
+    "Ah, Aa suka menghibur. Jadi malu."
+   ],
+   "pamit": [
+    "Mangga, dipayunkeun. Salam ka Emak, nya!",
+    "Silakan, duluan. Salam ke Emak, ya!"
+   ],
+   "ob.4a": [
+    "Suku asa beuki teu kuat naék tangga.",
+    "Kaki rasanya makin tidak kuat naik tangga."
+   ],
+   "ob.4b": [
+    "Sami, Pa. Mun turun mah kuat kénéh.",
+    "Sama, Pak. Kalau turun masih kuat."
+   ],
+   "numpang.1": [
+    "Lalaunan wé, abdi mah sieun gancang.",
+    "Pelan saja, saya takut ngebut."
+   ],
+   "kiri.0": [
+    "Kiri, kiri! Payun, A!",
+    "Kiri, kiri! Di depan, A!"
+   ],
+   "naik.0": [
+    "Kadungora, A? Muhun, abdi ngiring.",
+    "Kadungora, A? Iya, saya ikut."
+   ],
+   "geser": [
+    "Punten, digéséran saeutik. Tujuh, lima!",
+    "Permisi, geser sedikit. Tujuh, lima!"
+   ],
+   "n": [
+    "SÉÉÉP! GEUS DAHAR CAN?!",
+    "SEEEP! SUDAH MAKAN BELUM?!"
+   ],
+   "n.b": [
+    "NAHA NGAHARÉWOS?! OLAHRAGA NAON PEUTING-PEUTING?! PAKÉ JAKÉT! TIRIS!",
+    "KENAPA BISIK-BISIK?! OLAHRAGA APA MALAM-MALAM?! PAKAI JAKET! DINGIN!"
+   ],
+   "m1.sono": [
+    "Asép! Geuning kurus kieu! Engké Emak masak. Ayeuna mah... baca ieu heula.",
+    "Asep! Kok kurus begini! Nanti Emak masak. Sekarang... baca ini dulu."
+   ],
+   "m1.haji": [
+    "Tanya ka Pa Haji, Sép. Bapa mah sagala rupa dicaritakeun ka manéhna.",
+    "Tanya Pa Haji, Sep. Bapak menceritakan segalanya ke beliau."
+   ],
+   "m5.telp": [
+    "Sép! Tadi dua preman ngancam Téh Euis. Cenah soré ieu rék balik deui. Geuwat ka alun-alun!",
+    "Sep! Tadi dua preman mengancam Teh Euis. Katanya sore ini mau balik lagi. Cepat ke alun-alun!"
+   ],
+   "m5.telp2": [
+    "Nya ku Emak diajaran. Dikira baheula Bapa éléhna ku saha?",
+    "Ya Emak ajari. Kamu kira dulu Bapak kalahnya sama siapa?"
+   ],
+   "m11.telp": [
+    "Sép, korsi di pojok geus dilap ku Emak. Ajak manéhna ogé, nya. Bapa pasti hayang kitu.",
+    "Sep, kursi di pojok sudah Emak lap. Ajak dia juga, ya. Bapak pasti maunya begitu."
+   ],
+   "m11.telp3": [
+    "Sép, korsi di pojok geus dilap ku Emak. Dikosongkeun heula. Engké gé aya nu balik.",
+    "Sep, kursi di pojok sudah Emak lap. Dikosongkan dulu. Nanti juga ada yang pulang."
+   ]
+  },
+  "rina": {
+   "toko": [
+    "Badé mésér naon, A? Mangga dipilih.",
+    "Mau beli apa, A? Silakan dipilih."
+   ],
+   "toko.ok": [
+    "Hatur nuhun, A. Ka dieu deui, nya!",
+    "Terima kasih, A. Ke sini lagi, ya!"
+   ],
+   "warga": [
+    "Mangga ka lebet, A.",
+    "Silakan masuk, A."
+   ],
+   "kasir": [
+    "Totalna janten sakitu, A. Badé nganggo kantong?",
+    "Totalnya jadi segini, A. Mau pakai kantong?"
+   ],
+   "di.alun": [
+    "Unggal soré budak kuring ménta ka dieu waé.",
+    "Tiap sore anakku minta ke sini terus."
+   ],
+   "di.tarogong": [
+    "Ti Tarogong ka Cipanas téh deukeut. Sok, ngeueum heula.",
+    "Dari Tarogong ke Cipanas itu dekat. Sana, berendam dulu."
+   ],
+   "di.leles": [
+    "Leles mah sohor ku burayot. Tos nyobian teu acan?",
+    "Leles itu terkenal dengan burayot. Sudah coba belum?"
+   ],
+   "di.kadungora": [
+    "Pasar Kadungora mah ramé ti saméméh subuh.",
+    "Pasar Kadungora itu ramai dari sebelum subuh."
+   ],
+   "di.pasar": [
+    "Harga céngék naék deui. Sambel jadi barang méwah.",
+    "Harga cabai rawit naik lagi. Sambal jadi barang mewah."
+   ],
+   "jam.pagi": [
+    "Isuk-isuk kieu mah hawana seger. Sok, leumpang.",
+    "Pagi begini udaranya segar. Ayo, jalan kaki."
+   ],
+   "cuaca.basah": [
+    "Ya ampun, A, rancucut kitu! Engké salesma.",
+    "Ya ampun, A, basah kuyup begitu! Nanti pilek."
+   ],
+   "aa.gaya": [
+    "Wéy, gaya pisan! Badé ka ondangan, A?",
+    "Wah, gaya sekali! Mau ke undangan, A?"
+   ],
+   "aa.bau": [
+    "Ih, bau késang. Mandi atuh, A!",
+    "Ih, bau keringat. Mandi dong, A!"
+   ],
+   "aa.sohor": [
+    "Eh, ieu A Asép téa! Nu sok nulungan téa, nya?",
+    "Eh, ini A Asep itu! Yang suka menolong itu, kan?"
+   ],
+   "aa.goreng": [
+    "Hmm. Ceuk batur mah anjeun téh sok ribut.",
+    "Hmm. Kata orang kamu suka bikin ribut."
+   ],
+   "crita.preman": [
+    "Lebah lapak dodol sok aya nu maksa ménta duit. Sieun, ah.",
+    "Di dekat lapak dodol suka ada yang memaksa minta uang. Takut, ah."
+   ],
+   "crita.iwan": [
+    "Sing ati-ati ka Juragan Iwan mah. Suratna sok aya-aya waé.",
+    "Hati-hati dengan Juragan Iwan. Suratnya suka ada-ada saja."
+   ],
+   "crita.tamat": [
+    "Warungna ramé, Sép! Isukan urang ka ditu deui.",
+    "Warungnya ramai, Sep! Besok aku ke sana lagi."
+   ],
+   "hidup.online": [
+    "Abdi icalan online ayeuna. Pakétna tos tilu puluh!",
+    "Aku jualan online sekarang. Paketnya sudah tiga puluh!"
+   ],
+   "hidup.hajat": [
+    "Minggu ieu tilu ondangan. Amplopna nu lieur!",
+    "Minggu ini tiga undangan. Amplopnya yang bikin pusing!"
+   ],
+   "hidup.jaket": [
+    "Jakét kulit Sukaregang mah awét nepi ka incu.",
+    "Jaket kulit Sukaregang itu awet sampai cucu."
+   ],
+   "tarka.buka": [
+    "Tatarucingan, yu! Sing baleg ngajawabna.",
+    "Tebak-tebakan, yuk! Jawab yang benar."
+   ],
+   "tarka.1": [
+    "Naon, nu dibawa beurat, tapi mun ditinggalkeun leuwih beurat?",
+    "Apa yang dibawa berat, tapi kalau ditinggal lebih berat?"
+   ],
+   "tarka.2": [
+    "Sato naon nu calikna dina sirah?",
+    "Hewan apa yang duduknya di kepala?"
+   ],
+   "tarka.3": [
+    "Naon, nu ditutup katingali, dibuka malah teu katingali?",
+    "Apa yang ditutup kelihatan, dibuka malah tidak kelihatan?"
+   ],
+   "tarka.4": [
+    "Cai naon nu teu bisa diinum, tapi matak lieur?",
+    "Air apa yang tidak bisa diminum, tapi bikin pusing?"
+   ],
+   "tarka.5": [
+    "Naon, beuki dicokot beuki gedé?",
+    "Apa, makin diambil makin besar?"
+   ],
+   "tarka.ya": [
+    "Leres! Pinter ogé si Aa!",
+    "Benar! Pintar juga si Aa!"
+   ],
+   "tarka.salah": [
+    "Salah! Hahaha. Cobian deui isukan.",
+    "Salah! Hahaha. Coba lagi besok."
+   ],
+   "kabar.domba": [
+    "Cenah mah aya domba emas leutik disumputkeun di sabudeureun dieu.",
+    "Katanya ada domba emas kecil disembunyikan di sekitar sini."
+   ],
+   "traktir": [
+    "Ditraktir? Alhamdulillah, rejeki budak soléh!",
+    "Ditraktir? Alhamdulillah, rezeki anak saleh!"
+   ],
+   "puji": [
+    "Ah, Aa mah sok ngabibisani. Jadi isin.",
+    "Ah, Aa suka menghibur. Jadi malu."
+   ],
+   "pamit": [
+    "Mangga, dipayunkeun. Salam ka Emak, nya!",
+    "Silakan, duluan. Salam ke Emak, ya!"
+   ],
+   "ob.2a": [
+    "Ceuk saha si Neng rék kawin?",
+    "Kata siapa si Neng mau nikah?"
+   ],
+   "ob.2b": [
+    "Éh, ulah tarik teuing, bisi kadéngé!",
+    "Eh, jangan keras-keras, nanti kedengaran!"
+   ],
+   "ob.5b": [
+    "Tong nyarios tamatna! Abdi teu acan!",
+    "Jangan cerita akhirnya! Aku belum!"
+   ],
+   "ob.6b": [
+    "Budak ngora jaman ayeuna. Astagfirullah.",
+    "Anak muda zaman sekarang. Astagfirullah."
+   ],
+   "numpang.0": [
+    "A, tos lami narik ojég?",
+    "A, sudah lama narik ojek?"
+   ],
+   "numpang.1": [
+    "Lalaunan wé, abdi mah sieun gancang.",
+    "Pelan saja, saya takut ngebut."
+   ],
+   "numpang.3": [
+    "Ramah, nya, si Aa téh. Bintang lima, lah!",
+    "Ramah ya, si Aa. Bintang lima, deh!"
+   ],
+   "numpang.4": [
+    "Aduh, ulah ngerem ngadadak atuh!",
+    "Aduh, jangan mengerem mendadak dong!"
+   ],
+   "kiri.0": [
+    "Kiri, kiri! Payun, A!",
+    "Kiri, kiri! Di depan, A!"
+   ],
+   "kiri.lewat": [
+    "Yah, kalangkung! Abdi kedah leumpang deui.",
+    "Yah, kelewatan! Saya harus jalan lagi."
+   ],
+   "naik.0": [
+    "Kadungora, A? Muhun, abdi ngiring.",
+    "Kadungora, A? Iya, saya ikut."
+   ],
+   "geser": [
+    "Punten, digéséran saeutik. Tujuh, lima!",
+    "Permisi, geser sedikit. Tujuh, lima!"
+   ],
+   "nampi": [
+    "Tah, ieu pesenan abdi! Haneut kénéh. Nuhun, A!",
+    "Nah, ini pesananku! Masih hangat. Makasih, A!"
+   ],
+   "nampi.tiis": [
+    "Lami pisan, A. Tos tiis, yeuh.",
+    "Lama sekali, A. Sudah dingin, nih."
+   ],
+   "siap.pesan": [
+    "Pesenan ojol? Antosan sakedap, nuju dibungkus.",
+    "Pesanan ojol? Tunggu sebentar, sedang dibungkus."
+   ]
+  },
+  "dadang": {
+   "warga": [
+    "Punten? Oh, mangga ka lebet, A. Ngopi heula.",
+    "Permisi? Oh, silakan masuk, A. Ngopi dulu."
+   ],
+   "di.masjid": [
+    "Kakara bérés solat. Tiis di jero mah, A.",
+    "Baru selesai salat. Adem di dalam, A."
+   ],
+   "di.stasiun": [
+    "Karéta ti Padalarang sakeudeung deui dugi.",
+    "Kereta dari Padalarang sebentar lagi sampai."
+   ],
+   "di.alun2": [
+    "Baheula di dieu mah ngan lapang jukut, ayeuna alus.",
+    "Dulu di sini cuma lapangan rumput, sekarang bagus."
+   ],
+   "di.tarogong": [
+    "Ti Tarogong ka Cipanas téh deukeut. Sok, ngeueum heula.",
+    "Dari Tarogong ke Cipanas itu dekat. Sana, berendam dulu."
+   ],
+   "di.tiis": [
+    "Ngaranna gé Leuweung Tiis. Komo mun peuting, euy.",
+    "Namanya juga Leuweung Tiis. Apalagi kalau malam."
+   ],
+   "di.kadungora": [
+    "Pasar Kadungora mah ramé ti saméméh subuh.",
+    "Pasar Kadungora itu ramai dari sebelum subuh."
+   ],
+   "jam.malam": [
+    "Geus peuting, A. Kadé di jalan, sok aya domba nyebrang.",
+    "Sudah malam, A. Hati-hati di jalan, suka ada domba menyeberang."
+   ],
+   "cuaca.panas": [
+    "Panas banget! És goyobod, yu?",
+    "Panas banget! Es goyobod, yuk?"
+   ],
+   "cuaca.reda": [
+    "Tos raat hujanna. Tingali, aya katumbiri!",
+    "Hujannya sudah reda. Lihat, ada pelangi!"
+   ],
+   "aa.proyek": [
+    "Kuli bangunan ayeuna, Sép? Halal mah hayu wé.",
+    "Kuli bangunan sekarang, Sep? Yang penting halal."
+   ],
+   "aa.sohor": [
+    "Eh, ieu A Asép téa! Nu sok nulungan téa, nya?",
+    "Eh, ini A Asep itu! Yang suka menolong itu, kan?"
+   ],
+   "aa.goreng": [
+    "Hmm. Ceuk batur mah anjeun téh sok ribut.",
+    "Hmm. Kata orang kamu suka bikin ribut."
+   ],
+   "aa.motor": [
+    "Motorna resik. Bapa anjeun gé baheula apik kitu.",
+    "Motornya bersih. Bapakmu dulu juga rapi begitu."
+   ],
+   "crita.preman": [
+    "Lebah lapak dodol sok aya nu maksa ménta duit. Sieun, ah.",
+    "Di dekat lapak dodol suka ada yang memaksa minta uang. Takut, ah."
+   ],
+   "crita.tamat": [
+    "Warungna ramé, Sép! Isukan urang ka ditu deui.",
+    "Warungnya ramai, Sep! Besok aku ke sana lagi."
+   ],
+   "hidup.persib": [
+    "Peuting tadi lalajo Persib teu? Kiperna édan!",
+    "Semalam nonton Persib tidak? Kipernya gila!"
+   ],
+   "hidup.domba": [
+    "Domba kuring kamari meunang kontés. Tandukna sagedé kieu!",
+    "Dombaku kemarin menang kontes. Tanduknya sebesar ini!"
+   ],
+   "hidup.tani": [
+    "Paré tos konéng. Minggu payun panén, insya Allah.",
+    "Padi sudah kuning. Minggu depan panen, insya Allah."
+   ],
+   "hidup.bandung": [
+    "Damel di Bandung capé di jalan. Hoyong uih waé.",
+    "Kerja di Bandung capek di jalan. Inginnya pulang terus."
+   ],
+   "hidup.mancing": [
+    "Tadi mancing ti subuh. Kénging hiji, sagedé ramo.",
+    "Tadi mancing dari subuh. Dapat satu, sebesar jari."
+   ],
+   "hidup.ngopi": [
+    "Ngopi heula, A. Hirup mah ulah rusuh teuing.",
+    "Ngopi dulu, A. Hidup jangan terlalu buru-buru."
+   ],
+   "hidup.jaket": [
+    "Jakét kulit Sukaregang mah awét nepi ka incu.",
+    "Jaket kulit Sukaregang itu awet sampai cucu."
+   ],
+   "hidup.mogok": [
+    "Motor mogok deui. Tos tilu balik minggu ieu.",
+    "Motor mogok lagi. Sudah tiga kali minggu ini."
+   ],
+   "tarka.buka": [
+    "Tatarucingan, yu! Sing baleg ngajawabna.",
+    "Tebak-tebakan, yuk! Jawab yang benar."
+   ],
+   "tarka.1": [
+    "Naon, nu dibawa beurat, tapi mun ditinggalkeun leuwih beurat?",
+    "Apa yang dibawa berat, tapi kalau ditinggal lebih berat?"
+   ],
+   "tarka.2": [
+    "Sato naon nu calikna dina sirah?",
+    "Hewan apa yang duduknya di kepala?"
+   ],
+   "tarka.3": [
+    "Naon, nu ditutup katingali, dibuka malah teu katingali?",
+    "Apa yang ditutup kelihatan, dibuka malah tidak kelihatan?"
+   ],
+   "tarka.4": [
+    "Cai naon nu teu bisa diinum, tapi matak lieur?",
+    "Air apa yang tidak bisa diminum, tapi bikin pusing?"
+   ],
+   "tarka.5": [
+    "Naon, beuki dicokot beuki gedé?",
+    "Apa, makin diambil makin besar?"
+   ],
+   "tarka.ya": [
+    "Leres! Pinter ogé si Aa!",
+    "Benar! Pintar juga si Aa!"
+   ],
+   "tarka.salah": [
+    "Salah! Hahaha. Cobian deui isukan.",
+    "Salah! Hahaha. Coba lagi besok."
+   ],
+   "kabar.domba": [
+    "Cenah mah aya domba emas leutik disumputkeun di sabudeureun dieu.",
+    "Katanya ada domba emas kecil disembunyikan di sekitar sini."
+   ],
+   "traktir": [
+    "Ditraktir? Alhamdulillah, rejeki budak soléh!",
+    "Ditraktir? Alhamdulillah, rezeki anak saleh!"
+   ],
+   "pamit": [
+    "Mangga, dipayunkeun. Salam ka Emak, nya!",
+    "Silakan, duluan. Salam ke Emak, ya!"
+   ],
+   "ob.1a": [
+    "Iraha atuh mayar nu kamari?",
+    "Kapan dong bayar yang kemarin?"
+   ],
+   "ob.1b": [
+    "Isukan, lah. Sumpah, isukan.",
+    "Besok, deh. Sumpah, besok."
+   ],
+   "ob.6a": [
+    "Tadi aya nu ngebut di dieu, ampir nabrak.",
+    "Tadi ada yang ngebut di sini, hampir menabrak."
+   ],
+   "ob.6b": [
+    "Budak ngora jaman ayeuna. Astagfirullah.",
+    "Anak muda zaman sekarang. Astagfirullah."
+   ],
+   "numpang.0": [
+    "A, tos lami narik ojég?",
+    "A, sudah lama narik ojek?"
+   ],
+   "numpang.3": [
+    "Ramah, nya, si Aa téh. Bintang lima, lah!",
+    "Ramah ya, si Aa. Bintang lima, deh!"
+   ],
+   "numpang.4": [
+    "Aduh, ulah ngerem ngadadak atuh!",
+    "Aduh, jangan mengerem mendadak dong!"
+   ],
+   "kiri.0": [
+    "Kiri, kiri! Payun, A!",
+    "Kiri, kiri! Di depan, A!"
+   ],
+   "kiri.lewat": [
+    "Yah, kalangkung! Abdi kedah leumpang deui.",
+    "Yah, kelewatan! Saya harus jalan lagi."
+   ],
+   "naik.0": [
+    "Kadungora, A? Muhun, abdi ngiring.",
+    "Kadungora, A? Iya, saya ikut."
+   ],
+   "nampi": [
+    "Tah, ieu pesenan abdi! Haneut kénéh. Nuhun, A!",
+    "Nah, ini pesananku! Masih hangat. Makasih, A!"
+   ],
+   "nampi.tiis": [
+    "Lami pisan, A. Tos tiis, yeuh.",
+    "Lama sekali, A. Sudah dingin, nih."
+   ],
+   "siap.pesan": [
+    "Pesenan ojol? Antosan sakedap, nuju dibungkus.",
+    "Pesanan ojol? Tunggu sebentar, sedang dibungkus."
+   ],
+   "m7": [
+    "Pas pisan, Sép! Pluitna geus disada. Eh, dina saku jakét ieu aya amplop. Aya ngaran manéh.",
+    "Pas sekali, Sep! Peluitnya sudah berbunyi. Eh, di saku jaket ini ada amplop. Ada namamu."
+   ]
+  },
+  "lia": {
+   "spg": [
+    "Mangga, Ka, nembé aya diskon lima puluh persén!",
+    "Silakan, Kak, sedang ada diskon lima puluh persen!"
+   ],
+   "spg.ok": [
+    "Hatur nuhun, Ka! Kasép pisan!",
+    "Terima kasih, Kak! Ganteng sekali!"
+   ],
+   "di.stasiun": [
+    "Karéta ti Padalarang sakeudeung deui dugi.",
+    "Kereta dari Padalarang sebentar lagi sampai."
+   ],
+   "di.alun": [
+    "Unggal soré budak kuring ménta ka dieu waé.",
+    "Tiap sore anakku minta ke sini terus."
+   ],
+   "di.mal": [
+    "Diskonna gedé, tapi dompétna nu leutik.",
+    "Diskonnya besar, tapi dompetnya yang kecil."
+   ],
+   "jam.malam": [
+    "Geus peuting, A. Kadé di jalan, sok aya domba nyebrang.",
+    "Sudah malam, A. Hati-hati di jalan, suka ada domba menyeberang."
+   ],
+   "cuaca.basah": [
+    "Ya ampun, A, rancucut kitu! Engké salesma.",
+    "Ya ampun, A, basah kuyup begitu! Nanti pilek."
+   ],
+   "aa.gaya": [
+    "Wéy, gaya pisan! Badé ka ondangan, A?",
+    "Wah, gaya sekali! Mau ke undangan, A?"
+   ],
+   "aa.sohor": [
+    "Eh, ieu A Asép téa! Nu sok nulungan téa, nya?",
+    "Eh, ini A Asep itu! Yang suka menolong itu, kan?"
+   ],
+   "aa.motor": [
+    "Motorna resik. Bapa anjeun gé baheula apik kitu.",
+    "Motornya bersih. Bapakmu dulu juga rapi begitu."
+   ],
+   "hidup.online": [
+    "Abdi icalan online ayeuna. Pakétna tos tilu puluh!",
+    "Aku jualan online sekarang. Paketnya sudah tiga puluh!"
+   ],
+   "hidup.bandung": [
+    "Damel di Bandung capé di jalan. Hoyong uih waé.",
+    "Kerja di Bandung capek di jalan. Inginnya pulang terus."
+   ],
+   "hidup.sinyal": [
+    "Sinyalna leungit deui. Abdi nuju néangan sinyal, A.",
+    "Sinyalnya hilang lagi. Aku sedang mencari sinyal, A."
+   ],
+   "kabar.domba2": [
+    "Abdi ningal nu hérang di ditu! Tapi teu wani nyandak.",
+    "Aku lihat yang berkilau di sana! Tapi tidak berani mengambil."
+   ],
+   "poto": [
+    "A, hayu poto bareng! Hiji, dua, tilu!",
+    "A, ayo foto bareng! Satu, dua, tiga!"
+   ],
+   "puji": [
+    "Ah, Aa mah sok ngabibisani. Jadi isin.",
+    "Ah, Aa suka menghibur. Jadi malu."
+   ],
+   "pamit": [
+    "Mangga, dipayunkeun. Salam ka Emak, nya!",
+    "Silakan, duluan. Salam ke Emak, ya!"
+   ],
+   "ob.5a": [
+    "Tos nonton film nu anyar téa?",
+    "Sudah nonton film yang baru itu?"
+   ],
+   "ob.5b": [
+    "Tong nyarios tamatna! Abdi teu acan!",
+    "Jangan cerita akhirnya! Aku belum!"
+   ],
+   "numpang.0": [
+    "A, tos lami narik ojég?",
+    "A, sudah lama narik ojek?"
+   ],
+   "numpang.2": [
+    "Gancang saeutik, A. Abdi tos telat!",
+    "Cepat sedikit, A. Saya sudah telat!"
+   ],
+   "numpang.4": [
+    "Aduh, ulah ngerem ngadadak atuh!",
+    "Aduh, jangan mengerem mendadak dong!"
+   ],
+   "kiri.1": [
+    "Kiri, Mang! Éta tuh, payuneun warung!",
+    "Kiri, Mang! Itu tuh, depan warung!"
+   ],
+   "naik.0": [
+    "Kadungora, A? Muhun, abdi ngiring.",
+    "Kadungora, A? Iya, saya ikut."
+   ],
+   "nampi": [
+    "Tah, ieu pesenan abdi! Haneut kénéh. Nuhun, A!",
+    "Nah, ini pesananku! Masih hangat. Makasih, A!"
+   ],
+   "nampi.tiis": [
+    "Lami pisan, A. Tos tiis, yeuh.",
+    "Lama sekali, A. Sudah dingin, nih."
+   ],
+   "crita.jalu": [
+    "Si Jalu ngéléhkeun Si Sultan? Ramé éta di pasar!",
+    "Si Jalu mengalahkan Si Sultan? Ramai itu di pasar!"
+   ]
+  },
+  "santi": {
+   "kasir": [
+    "Wilujeng sumping di Robinson. Badé balanja naon?",
+    "Selamat datang di Robinson. Mau belanja apa?"
+   ],
+   "kasir.ok": [
+    "Hatur nuhun. Mangga, kantong na.",
+    "Terima kasih. Silakan, kantongnya."
+   ],
+   "di.alun": [
+    "Unggal soré budak kuring ménta ka dieu waé.",
+    "Tiap sore anakku minta ke sini terus."
+   ],
+   "di.tarogong": [
+    "Ti Tarogong ka Cipanas téh deukeut. Sok, ngeueum heula.",
+    "Dari Tarogong ke Cipanas itu dekat. Sana, berendam dulu."
+   ],
+   "di.leles": [
+    "Leles mah sohor ku burayot. Tos nyobian teu acan?",
+    "Leles itu terkenal dengan burayot. Sudah coba belum?"
+   ],
+   "di.kadungora": [
+    "Pasar Kadungora mah ramé ti saméméh subuh.",
+    "Pasar Kadungora itu ramai dari sebelum subuh."
+   ],
+   "di.pasar": [
+    "Harga céngék naék deui. Sambel jadi barang méwah.",
+    "Harga cabai rawit naik lagi. Sambal jadi barang mewah."
+   ],
+   "jam.pagi": [
+    "Isuk-isuk kieu mah hawana seger. Sok, leumpang.",
+    "Pagi begini udaranya segar. Ayo, jalan kaki."
+   ],
+   "cuaca.basah": [
+    "Ya ampun, A, rancucut kitu! Engké salesma.",
+    "Ya ampun, A, basah kuyup begitu! Nanti pilek."
+   ],
+   "aa.gaya": [
+    "Wéy, gaya pisan! Badé ka ondangan, A?",
+    "Wah, gaya sekali! Mau ke undangan, A?"
+   ],
+   "aa.bau": [
+    "Ih, bau késang. Mandi atuh, A!",
+    "Ih, bau keringat. Mandi dong, A!"
+   ],
+   "aa.sohor": [
+    "Eh, ieu A Asép téa! Nu sok nulungan téa, nya?",
+    "Eh, ini A Asep itu! Yang suka menolong itu, kan?"
+   ],
+   "aa.goreng": [
+    "Hmm. Ceuk batur mah anjeun téh sok ribut.",
+    "Hmm. Kata orang kamu suka bikin ribut."
+   ],
+   "crita.preman": [
+    "Lebah lapak dodol sok aya nu maksa ménta duit. Sieun, ah.",
+    "Di dekat lapak dodol suka ada yang memaksa minta uang. Takut, ah."
+   ],
+   "crita.iwan": [
+    "Sing ati-ati ka Juragan Iwan mah. Suratna sok aya-aya waé.",
+    "Hati-hati dengan Juragan Iwan. Suratnya suka ada-ada saja."
+   ],
+   "crita.tamat": [
+    "Warungna ramé, Sép! Isukan urang ka ditu deui.",
+    "Warungnya ramai, Sep! Besok aku ke sana lagi."
+   ],
+   "hidup.online": [
+    "Abdi icalan online ayeuna. Pakétna tos tilu puluh!",
+    "Aku jualan online sekarang. Paketnya sudah tiga puluh!"
+   ],
+   "hidup.hajat": [
+    "Minggu ieu tilu ondangan. Amplopna nu lieur!",
+    "Minggu ini tiga undangan. Amplopnya yang bikin pusing!"
+   ],
+   "tarka.buka": [
+    "Tatarucingan, yu! Sing baleg ngajawabna.",
+    "Tebak-tebakan, yuk! Jawab yang benar."
+   ],
+   "tarka.1": [
+    "Naon, nu dibawa beurat, tapi mun ditinggalkeun leuwih beurat?",
+    "Apa yang dibawa berat, tapi kalau ditinggal lebih berat?"
+   ],
+   "tarka.2": [
+    "Sato naon nu calikna dina sirah?",
+    "Hewan apa yang duduknya di kepala?"
+   ],
+   "tarka.3": [
+    "Naon, nu ditutup katingali, dibuka malah teu katingali?",
+    "Apa yang ditutup kelihatan, dibuka malah tidak kelihatan?"
+   ],
+   "tarka.4": [
+    "Cai naon nu teu bisa diinum, tapi matak lieur?",
+    "Air apa yang tidak bisa diminum, tapi bikin pusing?"
+   ],
+   "tarka.5": [
+    "Naon, beuki dicokot beuki gedé?",
+    "Apa, makin diambil makin besar?"
+   ],
+   "tarka.ya": [
+    "Leres! Pinter ogé si Aa!",
+    "Benar! Pintar juga si Aa!"
+   ],
+   "tarka.salah": [
+    "Salah! Hahaha. Cobian deui isukan.",
+    "Salah! Hahaha. Coba lagi besok."
+   ],
+   "kabar.domba": [
+    "Cenah mah aya domba emas leutik disumputkeun di sabudeureun dieu.",
+    "Katanya ada domba emas kecil disembunyikan di sekitar sini."
+   ],
+   "traktir": [
+    "Ditraktir? Alhamdulillah, rejeki budak soléh!",
+    "Ditraktir? Alhamdulillah, rezeki anak saleh!"
+   ],
+   "puji": [
+    "Ah, Aa mah sok ngabibisani. Jadi isin.",
+    "Ah, Aa suka menghibur. Jadi malu."
+   ],
+   "pamit": [
+    "Mangga, dipayunkeun. Salam ka Emak, nya!",
+    "Silakan, duluan. Salam ke Emak, ya!"
+   ],
+   "ob.2a": [
+    "Ceuk saha si Neng rék kawin?",
+    "Kata siapa si Neng mau nikah?"
+   ],
+   "ob.2b": [
+    "Éh, ulah tarik teuing, bisi kadéngé!",
+    "Eh, jangan keras-keras, nanti kedengaran!"
+   ],
+   "ob.6b": [
+    "Budak ngora jaman ayeuna. Astagfirullah.",
+    "Anak muda zaman sekarang. Astagfirullah."
+   ],
+   "numpang.0": [
+    "A, tos lami narik ojég?",
+    "A, sudah lama narik ojek?"
+   ],
+   "numpang.1": [
+    "Lalaunan wé, abdi mah sieun gancang.",
+    "Pelan saja, saya takut ngebut."
+   ],
+   "numpang.3": [
+    "Ramah, nya, si Aa téh. Bintang lima, lah!",
+    "Ramah ya, si Aa. Bintang lima, deh!"
+   ],
+   "numpang.4": [
+    "Aduh, ulah ngerem ngadadak atuh!",
+    "Aduh, jangan mengerem mendadak dong!"
+   ],
+   "kiri.0": [
+    "Kiri, kiri! Payun, A!",
+    "Kiri, kiri! Di depan, A!"
+   ],
+   "kiri.lewat": [
+    "Yah, kalangkung! Abdi kedah leumpang deui.",
+    "Yah, kelewatan! Saya harus jalan lagi."
+   ],
+   "naik.0": [
+    "Kadungora, A? Muhun, abdi ngiring.",
+    "Kadungora, A? Iya, saya ikut."
+   ],
+   "geser": [
+    "Punten, digéséran saeutik. Tujuh, lima!",
+    "Permisi, geser sedikit. Tujuh, lima!"
+   ],
+   "nampi": [
+    "Tah, ieu pesenan abdi! Haneut kénéh. Nuhun, A!",
+    "Nah, ini pesananku! Masih hangat. Makasih, A!"
+   ],
+   "nampi.tiis": [
+    "Lami pisan, A. Tos tiis, yeuh.",
+    "Lama sekali, A. Sudah dingin, nih."
+   ],
+   "siap.pesan": [
+    "Pesenan ojol? Antosan sakedap, nuju dibungkus.",
+    "Pesanan ojol? Tunggu sebentar, sedang dibungkus."
+   ]
+  },
+  "satpam": {
+   "mal": [
+    "Wilujeng sumping di Ciplaz. Mangga ka lebet.",
+    "Selamat datang di Ciplaz. Silakan masuk."
+   ],
+   "lerai": [
+    "Hé, eureun! Ulah garelut di dieu!",
+    "Hei, berhenti! Jangan berkelahi di sini!"
+   ],
+   "tangkap": [
+    "Hayu, milu ka pos heula.",
+    "Ayo, ikut ke pos dulu."
+   ]
+  },
+  "rizki": {
+   "hai": [
+    "Wéy, A Asép! Kumaha, ngabengkél?",
+    "Woi, A Asep! Gimana, ngebengkel?"
+   ],
+   "di.stasiun": [
+    "Karéta ti Padalarang sakeudeung deui dugi.",
+    "Kereta dari Padalarang sebentar lagi sampai."
+   ],
+   "di.alun": [
+    "Unggal soré budak kuring ménta ka dieu waé.",
+    "Tiap sore anakku minta ke sini terus."
+   ],
+   "di.mal": [
+    "Diskonna gedé, tapi dompétna nu leutik.",
+    "Diskonnya besar, tapi dompetnya yang kecil."
+   ],
+   "jam.malam": [
+    "Geus peuting, A. Kadé di jalan, sok aya domba nyebrang.",
+    "Sudah malam, A. Hati-hati di jalan, suka ada domba menyeberang."
+   ],
+   "cuaca.basah": [
+    "Ya ampun, A, rancucut kitu! Engké salesma.",
+    "Ya ampun, A, basah kuyup begitu! Nanti pilek."
+   ],
+   "aa.gaya": [
+    "Wéy, gaya pisan! Badé ka ondangan, A?",
+    "Wah, gaya sekali! Mau ke undangan, A?"
+   ],
+   "aa.sohor": [
+    "Eh, ieu A Asép téa! Nu sok nulungan téa, nya?",
+    "Eh, ini A Asep itu! Yang suka menolong itu, kan?"
+   ],
+   "aa.motor": [
+    "Motorna resik. Bapa anjeun gé baheula apik kitu.",
+    "Motornya bersih. Bapakmu dulu juga rapi begitu."
+   ],
+   "hidup.persib": [
+    "Peuting tadi lalajo Persib teu? Kiperna édan!",
+    "Semalam nonton Persib tidak? Kipernya gila!"
+   ],
+   "hidup.online": [
+    "Abdi icalan online ayeuna. Pakétna tos tilu puluh!",
+    "Aku jualan online sekarang. Paketnya sudah tiga puluh!"
+   ],
+   "hidup.bandung": [
+    "Damel di Bandung capé di jalan. Hoyong uih waé.",
+    "Kerja di Bandung capek di jalan. Inginnya pulang terus."
+   ],
+   "hidup.sinyal": [
+    "Sinyalna leungit deui. Abdi nuju néangan sinyal, A.",
+    "Sinyalnya hilang lagi. Aku sedang mencari sinyal, A."
+   ],
+   "hidup.ngopi": [
+    "Ngopi heula, A. Hirup mah ulah rusuh teuing.",
+    "Ngopi dulu, A. Hidup jangan terlalu buru-buru."
+   ],
+   "hidup.capit": [
+    "Aa kantos meunang bonéka di mesin capit? Abdi mah tara!",
+    "Aa pernah dapat boneka di mesin capit? Aku tidak pernah!"
+   ],
+   "kabar.domba2": [
+    "Abdi ningal nu hérang di ditu! Tapi teu wani nyandak.",
+    "Aku lihat yang berkilau di sana! Tapi tidak berani mengambil."
+   ],
+   "poto": [
+    "A, hayu poto bareng! Hiji, dua, tilu!",
+    "A, ayo foto bareng! Satu, dua, tiga!"
+   ],
+   "puji": [
+    "Ah, Aa mah sok ngabibisani. Jadi isin.",
+    "Ah, Aa suka menghibur. Jadi malu."
+   ],
+   "pamit": [
+    "Mangga, dipayunkeun. Salam ka Emak, nya!",
+    "Silakan, duluan. Salam ke Emak, ya!"
+   ],
+   "ob.1b": [
+    "Isukan, lah. Sumpah, isukan.",
+    "Besok, deh. Sumpah, besok."
+   ],
+   "ob.5a": [
+    "Tos nonton film nu anyar téa?",
+    "Sudah nonton film yang baru itu?"
+   ],
+   "ob.5b": [
+    "Tong nyarios tamatna! Abdi teu acan!",
+    "Jangan cerita akhirnya! Aku belum!"
+   ],
+   "ob.6a": [
+    "Tadi aya nu ngebut di dieu, ampir nabrak.",
+    "Tadi ada yang ngebut di sini, hampir menabrak."
+   ],
+   "numpang.0": [
+    "A, tos lami narik ojég?",
+    "A, sudah lama narik ojek?"
+   ],
+   "numpang.2": [
+    "Gancang saeutik, A. Abdi tos telat!",
+    "Cepat sedikit, A. Saya sudah telat!"
+   ],
+   "numpang.4": [
+    "Aduh, ulah ngerem ngadadak atuh!",
+    "Aduh, jangan mengerem mendadak dong!"
+   ],
+   "kiri.1": [
+    "Kiri, Mang! Éta tuh, payuneun warung!",
+    "Kiri, Mang! Itu tuh, depan warung!"
+   ],
+   "naik.0": [
+    "Kadungora, A? Muhun, abdi ngiring.",
+    "Kadungora, A? Iya, saya ikut."
+   ],
+   "nampi": [
+    "Tah, ieu pesenan abdi! Haneut kénéh. Nuhun, A!",
+    "Nah, ini pesananku! Masih hangat. Makasih, A!"
+   ],
+   "nampi.tiis": [
+    "Lami pisan, A. Tos tiis, yeuh.",
+    "Lama sekali, A. Sudah dingin, nih."
+   ],
+   "crita.jalu": [
+    "Si Jalu ngéléhkeun Si Sultan? Ramé éta di pasar!",
+    "Si Jalu mengalahkan Si Sultan? Ramai itu di pasar!"
+   ]
+  },
+  "imas": {
+   "hai": [
+    "Asép! Geus gedé kieu, nya. Baheula mah leutik kénéh.",
+    "Asep! Sudah besar begini, ya. Dulu masih kecil."
+   ],
+   "di.alun": [
+    "Unggal soré budak kuring ménta ka dieu waé.",
+    "Tiap sore anakku minta ke sini terus."
+   ],
+   "di.tarogong": [
+    "Ti Tarogong ka Cipanas téh deukeut. Sok, ngeueum heula.",
+    "Dari Tarogong ke Cipanas itu dekat. Sana, berendam dulu."
+   ],
+   "di.leles": [
+    "Leles mah sohor ku burayot. Tos nyobian teu acan?",
+    "Leles itu terkenal dengan burayot. Sudah coba belum?"
+   ],
+   "di.kadungora": [
+    "Pasar Kadungora mah ramé ti saméméh subuh.",
+    "Pasar Kadungora itu ramai dari sebelum subuh."
+   ],
+   "di.pasar": [
+    "Harga céngék naék deui. Sambel jadi barang méwah.",
+    "Harga cabai rawit naik lagi. Sambal jadi barang mewah."
+   ],
+   "jam.pagi": [
+    "Isuk-isuk kieu mah hawana seger. Sok, leumpang.",
+    "Pagi begini udaranya segar. Ayo, jalan kaki."
+   ],
+   "cuaca.basah": [
+    "Ya ampun, A, rancucut kitu! Engké salesma.",
+    "Ya ampun, A, basah kuyup begitu! Nanti pilek."
+   ],
+   "aa.gaya": [
+    "Wéy, gaya pisan! Badé ka ondangan, A?",
+    "Wah, gaya sekali! Mau ke undangan, A?"
+   ],
+   "aa.bau": [
+    "Ih, bau késang. Mandi atuh, A!",
+    "Ih, bau keringat. Mandi dong, A!"
+   ],
+   "aa.sohor": [
+    "Eh, ieu A Asép téa! Nu sok nulungan téa, nya?",
+    "Eh, ini A Asep itu! Yang suka menolong itu, kan?"
+   ],
+   "aa.goreng": [
+    "Hmm. Ceuk batur mah anjeun téh sok ribut.",
+    "Hmm. Kata orang kamu suka bikin ribut."
+   ],
+   "crita.preman": [
+    "Lebah lapak dodol sok aya nu maksa ménta duit. Sieun, ah.",
+    "Di dekat lapak dodol suka ada yang memaksa minta uang. Takut, ah."
+   ],
+   "crita.iwan": [
+    "Sing ati-ati ka Juragan Iwan mah. Suratna sok aya-aya waé.",
+    "Hati-hati dengan Juragan Iwan. Suratnya suka ada-ada saja."
+   ],
+   "crita.tamat": [
+    "Warungna ramé, Sép! Isukan urang ka ditu deui.",
+    "Warungnya ramai, Sep! Besok aku ke sana lagi."
+   ],
+   "hidup.online": [
+    "Abdi icalan online ayeuna. Pakétna tos tilu puluh!",
+    "Aku jualan online sekarang. Paketnya sudah tiga puluh!"
+   ],
+   "hidup.hajat": [
+    "Minggu ieu tilu ondangan. Amplopna nu lieur!",
+    "Minggu ini tiga undangan. Amplopnya yang bikin pusing!"
+   ],
+   "hidup.incu": [
+    "Incu kuring geus bisa leumpang. Ayeuna mah kuring nu capé.",
+    "Cucuku sudah bisa jalan. Sekarang aku yang capek."
+   ],
+   "tarka.buka": [
+    "Tatarucingan, yu! Sing baleg ngajawabna.",
+    "Tebak-tebakan, yuk! Jawab yang benar."
+   ],
+   "tarka.1": [
+    "Naon, nu dibawa beurat, tapi mun ditinggalkeun leuwih beurat?",
+    "Apa yang dibawa berat, tapi kalau ditinggal lebih berat?"
+   ],
+   "tarka.2": [
+    "Sato naon nu calikna dina sirah?",
+    "Hewan apa yang duduknya di kepala?"
+   ],
+   "tarka.3": [
+    "Naon, nu ditutup katingali, dibuka malah teu katingali?",
+    "Apa yang ditutup kelihatan, dibuka malah tidak kelihatan?"
+   ],
+   "tarka.4": [
+    "Cai naon nu teu bisa diinum, tapi matak lieur?",
+    "Air apa yang tidak bisa diminum, tapi bikin pusing?"
+   ],
+   "tarka.5": [
+    "Naon, beuki dicokot beuki gedé?",
+    "Apa, makin diambil makin besar?"
+   ],
+   "tarka.ya": [
+    "Leres! Pinter ogé si Aa!",
+    "Benar! Pintar juga si Aa!"
+   ],
+   "tarka.salah": [
+    "Salah! Hahaha. Cobian deui isukan.",
+    "Salah! Hahaha. Coba lagi besok."
+   ],
+   "kabar.domba": [
+    "Cenah mah aya domba emas leutik disumputkeun di sabudeureun dieu.",
+    "Katanya ada domba emas kecil disembunyikan di sekitar sini."
+   ],
+   "traktir": [
+    "Ditraktir? Alhamdulillah, rejeki budak soléh!",
+    "Ditraktir? Alhamdulillah, rezeki anak saleh!"
+   ],
+   "puji": [
+    "Ah, Aa mah sok ngabibisani. Jadi isin.",
+    "Ah, Aa suka menghibur. Jadi malu."
+   ],
+   "pamit": [
+    "Mangga, dipayunkeun. Salam ka Emak, nya!",
+    "Silakan, duluan. Salam ke Emak, ya!"
+   ],
+   "ob.2a": [
+    "Ceuk saha si Neng rék kawin?",
+    "Kata siapa si Neng mau nikah?"
+   ],
+   "ob.2b": [
+    "Éh, ulah tarik teuing, bisi kadéngé!",
+    "Eh, jangan keras-keras, nanti kedengaran!"
+   ],
+   "ob.6b": [
+    "Budak ngora jaman ayeuna. Astagfirullah.",
+    "Anak muda zaman sekarang. Astagfirullah."
+   ],
+   "numpang.0": [
+    "A, tos lami narik ojég?",
+    "A, sudah lama narik ojek?"
+   ],
+   "numpang.1": [
+    "Lalaunan wé, abdi mah sieun gancang.",
+    "Pelan saja, saya takut ngebut."
+   ],
+   "numpang.3": [
+    "Ramah, nya, si Aa téh. Bintang lima, lah!",
+    "Ramah ya, si Aa. Bintang lima, deh!"
+   ],
+   "numpang.4": [
+    "Aduh, ulah ngerem ngadadak atuh!",
+    "Aduh, jangan mengerem mendadak dong!"
+   ],
+   "kiri.0": [
+    "Kiri, kiri! Payun, A!",
+    "Kiri, kiri! Di depan, A!"
+   ],
+   "kiri.lewat": [
+    "Yah, kalangkung! Abdi kedah leumpang deui.",
+    "Yah, kelewatan! Saya harus jalan lagi."
+   ],
+   "naik.0": [
+    "Kadungora, A? Muhun, abdi ngiring.",
+    "Kadungora, A? Iya, saya ikut."
+   ],
+   "geser": [
+    "Punten, digéséran saeutik. Tujuh, lima!",
+    "Permisi, geser sedikit. Tujuh, lima!"
+   ],
+   "nampi": [
+    "Tah, ieu pesenan abdi! Haneut kénéh. Nuhun, A!",
+    "Nah, ini pesananku! Masih hangat. Makasih, A!"
+   ],
+   "nampi.tiis": [
+    "Lami pisan, A. Tos tiis, yeuh.",
+    "Lama sekali, A. Sudah dingin, nih."
+   ],
+   "siap.pesan": [
+    "Pesenan ojol? Antosan sakedap, nuju dibungkus.",
+    "Pesanan ojol? Tunggu sebentar, sedang dibungkus."
+   ]
+  },
+  "neng": {
+   "di.stasiun": [
+    "Karéta ti Padalarang sakeudeung deui dugi.",
+    "Kereta dari Padalarang sebentar lagi sampai."
+   ],
+   "di.alun": [
+    "Unggal soré budak kuring ménta ka dieu waé.",
+    "Tiap sore anakku minta ke sini terus."
+   ],
+   "di.mal": [
+    "Diskonna gedé, tapi dompétna nu leutik.",
+    "Diskonnya besar, tapi dompetnya yang kecil."
+   ],
+   "jam.malam": [
+    "Geus peuting, A. Kadé di jalan, sok aya domba nyebrang.",
+    "Sudah malam, A. Hati-hati di jalan, suka ada domba menyeberang."
+   ],
+   "cuaca.basah": [
+    "Ya ampun, A, rancucut kitu! Engké salesma.",
+    "Ya ampun, A, basah kuyup begitu! Nanti pilek."
+   ],
+   "aa.gaya": [
+    "Wéy, gaya pisan! Badé ka ondangan, A?",
+    "Wah, gaya sekali! Mau ke undangan, A?"
+   ],
+   "aa.sohor": [
+    "Eh, ieu A Asép téa! Nu sok nulungan téa, nya?",
+    "Eh, ini A Asep itu! Yang suka menolong itu, kan?"
+   ],
+   "aa.motor": [
+    "Motorna resik. Bapa anjeun gé baheula apik kitu.",
+    "Motornya bersih. Bapakmu dulu juga rapi begitu."
+   ],
+   "hidup.online": [
+    "Abdi icalan online ayeuna. Pakétna tos tilu puluh!",
+    "Aku jualan online sekarang. Paketnya sudah tiga puluh!"
+   ],
+   "hidup.bandung": [
+    "Damel di Bandung capé di jalan. Hoyong uih waé.",
+    "Kerja di Bandung capek di jalan. Inginnya pulang terus."
+   ],
+   "hidup.sinyal": [
+    "Sinyalna leungit deui. Abdi nuju néangan sinyal, A.",
+    "Sinyalnya hilang lagi. Aku sedang mencari sinyal, A."
+   ],
+   "hidup.jaket": [
+    "Jakét kulit Sukaregang mah awét nepi ka incu.",
+    "Jaket kulit Sukaregang itu awet sampai cucu."
+   ],
+   "kabar.domba2": [
+    "Abdi ningal nu hérang di ditu! Tapi teu wani nyandak.",
+    "Aku lihat yang berkilau di sana! Tapi tidak berani mengambil."
+   ],
+   "poto": [
+    "A, hayu poto bareng! Hiji, dua, tilu!",
+    "A, ayo foto bareng! Satu, dua, tiga!"
+   ],
+   "puji": [
+    "Ah, Aa mah sok ngabibisani. Jadi isin.",
+    "Ah, Aa suka menghibur. Jadi malu."
+   ],
+   "pamit": [
+    "Mangga, dipayunkeun. Salam ka Emak, nya!",
+    "Silakan, duluan. Salam ke Emak, ya!"
+   ],
+   "ob.2b": [
+    "Éh, ulah tarik teuing, bisi kadéngé!",
+    "Eh, jangan keras-keras, nanti kedengaran!"
+   ],
+   "ob.5a": [
+    "Tos nonton film nu anyar téa?",
+    "Sudah nonton film yang baru itu?"
+   ],
+   "ob.5b": [
+    "Tong nyarios tamatna! Abdi teu acan!",
+    "Jangan cerita akhirnya! Aku belum!"
+   ],
+   "numpang.0": [
+    "A, tos lami narik ojég?",
+    "A, sudah lama narik ojek?"
+   ],
+   "numpang.2": [
+    "Gancang saeutik, A. Abdi tos telat!",
+    "Cepat sedikit, A. Saya sudah telat!"
+   ],
+   "numpang.4": [
+    "Aduh, ulah ngerem ngadadak atuh!",
+    "Aduh, jangan mengerem mendadak dong!"
+   ],
+   "kiri.1": [
+    "Kiri, Mang! Éta tuh, payuneun warung!",
+    "Kiri, Mang! Itu tuh, depan warung!"
+   ],
+   "naik.0": [
+    "Kadungora, A? Muhun, abdi ngiring.",
+    "Kadungora, A? Iya, saya ikut."
+   ],
+   "nampi": [
+    "Tah, ieu pesenan abdi! Haneut kénéh. Nuhun, A!",
+    "Nah, ini pesananku! Masih hangat. Makasih, A!"
+   ],
+   "nampi.tiis": [
+    "Lami pisan, A. Tos tiis, yeuh.",
+    "Lama sekali, A. Sudah dingin, nih."
+   ],
+   "crita.jalu": [
+    "Si Jalu ngéléhkeun Si Sultan? Ramé éta di pasar!",
+    "Si Jalu mengalahkan Si Sultan? Ramai itu di pasar!"
+   ]
+  },
+  "cecep": {
+   "di.alun2": [
+    "Baheula di dieu mah ngan lapang jukut, ayeuna alus.",
+    "Dulu di sini cuma lapangan rumput, sekarang bagus."
+   ],
+   "di.mal": [
+    "Diskonna gedé, tapi dompétna nu leutik.",
+    "Diskonnya besar, tapi dompetnya yang kecil."
+   ],
+   "cuaca.panas": [
+    "Panas banget! És goyobod, yu?",
+    "Panas banget! Es goyobod, yuk?"
+   ],
+   "aa.bau": [
+    "Ih, bau késang. Mandi atuh, A!",
+    "Ih, bau keringat. Mandi dong, A!"
+   ],
+   "hidup.sakola": [
+    "Ulangan matématika poé ieu. Teu bisa hiji-hiji acan!",
+    "Ulangan matematika hari ini. Tidak bisa satu pun!"
+   ],
+   "hidup.bal": [
+    "Kurang hiji jalma pikeun maén bal. Aa milu?",
+    "Kurang satu orang untuk main bola. Aa ikut?"
+   ],
+   "hidup.sinyal": [
+    "Sinyalna leungit deui. Abdi nuju néangan sinyal, A.",
+    "Sinyalnya hilang lagi. Aku sedang mencari sinyal, A."
+   ],
+   "hidup.capit": [
+    "Aa kantos meunang bonéka di mesin capit? Abdi mah tara!",
+    "Aa pernah dapat boneka di mesin capit? Aku tidak pernah!"
+   ],
+   "tarka.buka": [
+    "Tatarucingan, yu! Sing baleg ngajawabna.",
+    "Tebak-tebakan, yuk! Jawab yang benar."
+   ],
+   "tarka.1": [
+    "Naon, nu dibawa beurat, tapi mun ditinggalkeun leuwih beurat?",
+    "Apa yang dibawa berat, tapi kalau ditinggal lebih berat?"
+   ],
+   "tarka.2": [
+    "Sato naon nu calikna dina sirah?",
+    "Hewan apa yang duduknya di kepala?"
+   ],
+   "tarka.3": [
+    "Naon, nu ditutup katingali, dibuka malah teu katingali?",
+    "Apa yang ditutup kelihatan, dibuka malah tidak kelihatan?"
+   ],
+   "tarka.4": [
+    "Cai naon nu teu bisa diinum, tapi matak lieur?",
+    "Air apa yang tidak bisa diminum, tapi bikin pusing?"
+   ],
+   "tarka.5": [
+    "Naon, beuki dicokot beuki gedé?",
+    "Apa, makin diambil makin besar?"
+   ],
+   "tarka.ya": [
+    "Leres! Pinter ogé si Aa!",
+    "Benar! Pintar juga si Aa!"
+   ],
+   "tarka.salah": [
+    "Salah! Hahaha. Cobian deui isukan.",
+    "Salah! Hahaha. Coba lagi besok."
+   ],
+   "kabar.domba2": [
+    "Abdi ningal nu hérang di ditu! Tapi teu wani nyandak.",
+    "Aku lihat yang berkilau di sana! Tapi tidak berani mengambil."
+   ],
+   "poto": [
+    "A, hayu poto bareng! Hiji, dua, tilu!",
+    "A, ayo foto bareng! Satu, dua, tiga!"
+   ],
+   "traktir": [
+    "Ditraktir? Alhamdulillah, rejeki budak soléh!",
+    "Ditraktir? Alhamdulillah, rezeki anak saleh!"
+   ],
+   "ob.3a": [
+    "Balik sakola urang ka Play Zone, yu!",
+    "Pulang sekolah kita ke Play Zone, yuk!"
+   ],
+   "ob.3b": [
+    "Duitna ti mana? Tinggal dua rébu!",
+    "Uangnya dari mana? Tinggal dua ribu!"
+   ],
+   "kiri.1": [
+    "Kiri, Mang! Éta tuh, payuneun warung!",
+    "Kiri, Mang! Itu tuh, depan warung!"
+   ],
+   "m6": [
+    "A, hoyong jiga pamaén bal! Sisina ipis, luhurna panjang.",
+    "A, mau seperti pemain bola! Sampingnya tipis, atasnya panjang."
+   ],
+   "m6.ok": [
+    "Kasép! Nuhun, A! Isuk rék dipamérkeun di sakola.",
+    "Ganteng! Makasih, A! Besok mau dipamerkan di sekolah."
+   ],
+   "m6.salah": [
+    "Éh, naha jadi jiga batok kalapa?",
+    "Eh, kok jadi seperti batok kelapa?"
+   ],
+   "crita.jalu": [
+    "Si Jalu ngéléhkeun Si Sultan? Ramé éta di pasar!",
+    "Si Jalu mengalahkan Si Sultan? Ramai itu di pasar!"
+   ]
+  },
+  "siti": {
+   "di.alun2": [
+    "Baheula di dieu mah ngan lapang jukut, ayeuna alus.",
+    "Dulu di sini cuma lapangan rumput, sekarang bagus."
+   ],
+   "di.mal": [
+    "Diskonna gedé, tapi dompétna nu leutik.",
+    "Diskonnya besar, tapi dompetnya yang kecil."
+   ],
+   "cuaca.panas": [
+    "Panas banget! És goyobod, yu?",
+    "Panas banget! Es goyobod, yuk?"
+   ],
+   "aa.bau": [
+    "Ih, bau késang. Mandi atuh, A!",
+    "Ih, bau keringat. Mandi dong, A!"
+   ],
+   "hidup.sakola": [
+    "Ulangan matématika poé ieu. Teu bisa hiji-hiji acan!",
+    "Ulangan matematika hari ini. Tidak bisa satu pun!"
+   ],
+   "hidup.bal": [
+    "Kurang hiji jalma pikeun maén bal. Aa milu?",
+    "Kurang satu orang untuk main bola. Aa ikut?"
+   ],
+   "hidup.sinyal": [
+    "Sinyalna leungit deui. Abdi nuju néangan sinyal, A.",
+    "Sinyalnya hilang lagi. Aku sedang mencari sinyal, A."
+   ],
+   "hidup.capit": [
+    "Aa kantos meunang bonéka di mesin capit? Abdi mah tara!",
+    "Aa pernah dapat boneka di mesin capit? Aku tidak pernah!"
+   ],
+   "tarka.buka": [
+    "Tatarucingan, yu! Sing baleg ngajawabna.",
+    "Tebak-tebakan, yuk! Jawab yang benar."
+   ],
+   "tarka.1": [
+    "Naon, nu dibawa beurat, tapi mun ditinggalkeun leuwih beurat?",
+    "Apa yang dibawa berat, tapi kalau ditinggal lebih berat?"
+   ],
+   "tarka.2": [
+    "Sato naon nu calikna dina sirah?",
+    "Hewan apa yang duduknya di kepala?"
+   ],
+   "tarka.3": [
+    "Naon, nu ditutup katingali, dibuka malah teu katingali?",
+    "Apa yang ditutup kelihatan, dibuka malah tidak kelihatan?"
+   ],
+   "tarka.4": [
+    "Cai naon nu teu bisa diinum, tapi matak lieur?",
+    "Air apa yang tidak bisa diminum, tapi bikin pusing?"
+   ],
+   "tarka.5": [
+    "Naon, beuki dicokot beuki gedé?",
+    "Apa, makin diambil makin besar?"
+   ],
+   "tarka.ya": [
+    "Leres! Pinter ogé si Aa!",
+    "Benar! Pintar juga si Aa!"
+   ],
+   "tarka.salah": [
+    "Salah! Hahaha. Cobian deui isukan.",
+    "Salah! Hahaha. Coba lagi besok."
+   ],
+   "kabar.domba2": [
+    "Abdi ningal nu hérang di ditu! Tapi teu wani nyandak.",
+    "Aku lihat yang berkilau di sana! Tapi tidak berani mengambil."
+   ],
+   "poto": [
+    "A, hayu poto bareng! Hiji, dua, tilu!",
+    "A, ayo foto bareng! Satu, dua, tiga!"
+   ],
+   "traktir": [
+    "Ditraktir? Alhamdulillah, rejeki budak soléh!",
+    "Ditraktir? Alhamdulillah, rezeki anak saleh!"
+   ],
+   "ob.3a": [
+    "Balik sakola urang ka Play Zone, yu!",
+    "Pulang sekolah kita ke Play Zone, yuk!"
+   ],
+   "ob.3b": [
+    "Duitna ti mana? Tinggal dua rébu!",
+    "Uangnya dari mana? Tinggal dua ribu!"
+   ],
+   "kiri.1": [
+    "Kiri, Mang! Éta tuh, payuneun warung!",
+    "Kiri, Mang! Itu tuh, depan warung!"
+   ],
+   "crita.jalu": [
+    "Si Jalu ngéléhkeun Si Sultan? Ramé éta di pasar!",
+    "Si Jalu mengalahkan Si Sultan? Ramai itu di pasar!"
+   ]
+  },
+  "agus": {
+   "di.alun2": [
+    "Baheula di dieu mah ngan lapang jukut, ayeuna alus.",
+    "Dulu di sini cuma lapangan rumput, sekarang bagus."
+   ],
+   "di.mal": [
+    "Diskonna gedé, tapi dompétna nu leutik.",
+    "Diskonnya besar, tapi dompetnya yang kecil."
+   ],
+   "cuaca.panas": [
+    "Panas banget! És goyobod, yu?",
+    "Panas banget! Es goyobod, yuk?"
+   ],
+   "aa.bau": [
+    "Ih, bau késang. Mandi atuh, A!",
+    "Ih, bau keringat. Mandi dong, A!"
+   ],
+   "hidup.persib": [
+    "Peuting tadi lalajo Persib teu? Kiperna édan!",
+    "Semalam nonton Persib tidak? Kipernya gila!"
+   ],
+   "hidup.sakola": [
+    "Ulangan matématika poé ieu. Teu bisa hiji-hiji acan!",
+    "Ulangan matematika hari ini. Tidak bisa satu pun!"
+   ],
+   "hidup.bal": [
+    "Kurang hiji jalma pikeun maén bal. Aa milu?",
+    "Kurang satu orang untuk main bola. Aa ikut?"
+   ],
+   "hidup.sinyal": [
+    "Sinyalna leungit deui. Abdi nuju néangan sinyal, A.",
+    "Sinyalnya hilang lagi. Aku sedang mencari sinyal, A."
+   ],
+   "hidup.capit": [
+    "Aa kantos meunang bonéka di mesin capit? Abdi mah tara!",
+    "Aa pernah dapat boneka di mesin capit? Aku tidak pernah!"
+   ],
+   "tarka.buka": [
+    "Tatarucingan, yu! Sing baleg ngajawabna.",
+    "Tebak-tebakan, yuk! Jawab yang benar."
+   ],
+   "tarka.1": [
+    "Naon, nu dibawa beurat, tapi mun ditinggalkeun leuwih beurat?",
+    "Apa yang dibawa berat, tapi kalau ditinggal lebih berat?"
+   ],
+   "tarka.2": [
+    "Sato naon nu calikna dina sirah?",
+    "Hewan apa yang duduknya di kepala?"
+   ],
+   "tarka.3": [
+    "Naon, nu ditutup katingali, dibuka malah teu katingali?",
+    "Apa yang ditutup kelihatan, dibuka malah tidak kelihatan?"
+   ],
+   "tarka.4": [
+    "Cai naon nu teu bisa diinum, tapi matak lieur?",
+    "Air apa yang tidak bisa diminum, tapi bikin pusing?"
+   ],
+   "tarka.5": [
+    "Naon, beuki dicokot beuki gedé?",
+    "Apa, makin diambil makin besar?"
+   ],
+   "tarka.ya": [
+    "Leres! Pinter ogé si Aa!",
+    "Benar! Pintar juga si Aa!"
+   ],
+   "tarka.salah": [
+    "Salah! Hahaha. Cobian deui isukan.",
+    "Salah! Hahaha. Coba lagi besok."
+   ],
+   "kabar.domba2": [
+    "Abdi ningal nu hérang di ditu! Tapi teu wani nyandak.",
+    "Aku lihat yang berkilau di sana! Tapi tidak berani mengambil."
+   ],
+   "poto": [
+    "A, hayu poto bareng! Hiji, dua, tilu!",
+    "A, ayo foto bareng! Satu, dua, tiga!"
+   ],
+   "traktir": [
+    "Ditraktir? Alhamdulillah, rejeki budak soléh!",
+    "Ditraktir? Alhamdulillah, rezeki anak saleh!"
+   ],
+   "ob.3a": [
+    "Balik sakola urang ka Play Zone, yu!",
+    "Pulang sekolah kita ke Play Zone, yuk!"
+   ],
+   "ob.3b": [
+    "Duitna ti mana? Tinggal dua rébu!",
+    "Uangnya dari mana? Tinggal dua ribu!"
+   ],
+   "kiri.1": [
+    "Kiri, Mang! Éta tuh, payuneun warung!",
+    "Kiri, Mang! Itu tuh, depan warung!"
+   ],
+   "crita.jalu": [
+    "Si Jalu ngéléhkeun Si Sultan? Ramé éta di pasar!",
+    "Si Jalu mengalahkan Si Sultan? Ramai itu di pasar!"
+   ]
+  },
+  "lilis": {
+   "di.alun2": [
+    "Baheula di dieu mah ngan lapang jukut, ayeuna alus.",
+    "Dulu di sini cuma lapangan rumput, sekarang bagus."
+   ],
+   "di.mal": [
+    "Diskonna gedé, tapi dompétna nu leutik.",
+    "Diskonnya besar, tapi dompetnya yang kecil."
+   ],
+   "cuaca.panas": [
+    "Panas banget! És goyobod, yu?",
+    "Panas banget! Es goyobod, yuk?"
+   ],
+   "aa.bau": [
+    "Ih, bau késang. Mandi atuh, A!",
+    "Ih, bau keringat. Mandi dong, A!"
+   ],
+   "hidup.sakola": [
+    "Ulangan matématika poé ieu. Teu bisa hiji-hiji acan!",
+    "Ulangan matematika hari ini. Tidak bisa satu pun!"
+   ],
+   "hidup.bal": [
+    "Kurang hiji jalma pikeun maén bal. Aa milu?",
+    "Kurang satu orang untuk main bola. Aa ikut?"
+   ],
+   "hidup.sinyal": [
+    "Sinyalna leungit deui. Abdi nuju néangan sinyal, A.",
+    "Sinyalnya hilang lagi. Aku sedang mencari sinyal, A."
+   ],
+   "hidup.capit": [
+    "Aa kantos meunang bonéka di mesin capit? Abdi mah tara!",
+    "Aa pernah dapat boneka di mesin capit? Aku tidak pernah!"
+   ],
+   "tarka.buka": [
+    "Tatarucingan, yu! Sing baleg ngajawabna.",
+    "Tebak-tebakan, yuk! Jawab yang benar."
+   ],
+   "tarka.1": [
+    "Naon, nu dibawa beurat, tapi mun ditinggalkeun leuwih beurat?",
+    "Apa yang dibawa berat, tapi kalau ditinggal lebih berat?"
+   ],
+   "tarka.2": [
+    "Sato naon nu calikna dina sirah?",
+    "Hewan apa yang duduknya di kepala?"
+   ],
+   "tarka.3": [
+    "Naon, nu ditutup katingali, dibuka malah teu katingali?",
+    "Apa yang ditutup kelihatan, dibuka malah tidak kelihatan?"
+   ],
+   "tarka.4": [
+    "Cai naon nu teu bisa diinum, tapi matak lieur?",
+    "Air apa yang tidak bisa diminum, tapi bikin pusing?"
+   ],
+   "tarka.5": [
+    "Naon, beuki dicokot beuki gedé?",
+    "Apa, makin diambil makin besar?"
+   ],
+   "tarka.ya": [
+    "Leres! Pinter ogé si Aa!",
+    "Benar! Pintar juga si Aa!"
+   ],
+   "tarka.salah": [
+    "Salah! Hahaha. Cobian deui isukan.",
+    "Salah! Hahaha. Coba lagi besok."
+   ],
+   "kabar.domba2": [
+    "Abdi ningal nu hérang di ditu! Tapi teu wani nyandak.",
+    "Aku lihat yang berkilau di sana! Tapi tidak berani mengambil."
+   ],
+   "poto": [
+    "A, hayu poto bareng! Hiji, dua, tilu!",
+    "A, ayo foto bareng! Satu, dua, tiga!"
+   ],
+   "traktir": [
+    "Ditraktir? Alhamdulillah, rejeki budak soléh!",
+    "Ditraktir? Alhamdulillah, rezeki anak saleh!"
+   ],
+   "ob.3a": [
+    "Balik sakola urang ka Play Zone, yu!",
+    "Pulang sekolah kita ke Play Zone, yuk!"
+   ],
+   "ob.3b": [
+    "Duitna ti mana? Tinggal dua rébu!",
+    "Uangnya dari mana? Tinggal dua ribu!"
+   ],
+   "kiri.1": [
+    "Kiri, Mang! Éta tuh, payuneun warung!",
+    "Kiri, Mang! Itu tuh, depan warung!"
+   ],
+   "crita.jalu": [
+    "Si Jalu ngéléhkeun Si Sultan? Ramé éta di pasar!",
+    "Si Jalu mengalahkan Si Sultan? Ramai itu di pasar!"
+   ]
+  },
+  "kuli": {
+   "m4": [
+    "Sép! Kuitansi mah engké! Si Jalu, domba jawara Emang, leupas tina kandang!",
+    "Sep! Kuitansi nanti dulu! Si Jalu, domba jawara Mamang, lepas dari kandang!"
+   ],
+   "m4.1": [
+    "Tong diudag bari lumpat, sok reuwaseun. Deukeutan lalaunan, béré jukut.",
+    "Jangan dikejar sambil lari, dia gampang kaget. Dekati pelan-pelan, beri rumput."
+   ],
+   "m4.ok": [
+    "Alhamdulillah, balik! Tapi tuh, Juragan Iwan geus nungguan jeung Si Sultan. Ngajak taruhan, cenah.",
+    "Alhamdulillah, pulang! Tapi itu, Juragan Iwan sudah menunggu dengan Si Sultan. Katanya mengajak taruhan."
+   ],
+   "m4.main": [
+    "Ayeuna Jalu nurut ka manéh, Sép. Tong nyeruduk waé, kudu pinter kelit jeung nahan.",
+    "Sekarang Jalu menurut padamu, Sep. Jangan menyeruduk terus, harus pintar berkelit dan menahan."
+   ],
+   "m4.menang": [
+    "Si Jalu meunang! Adeg-adegna gagah, téknikna alus, kawanina punjul!",
+    "Si Jalu menang! Adeg-adegnya gagah, tekniknya bagus, keberaniannya unggul!"
+   ],
+   "m4.kalah": [
+    "Can rejekina. Reureuh heula sakeudeung, tuluy ulang deui.",
+    "Belum rezekinya. Istirahat dulu sebentar, lalu ulang lagi."
+   ],
+   "m4.kuitansi": [
+    "Ieu cicilan katilu. Bapa manéh ngajual dombana keur mayar, di pamidangan ieu pisan.",
+    "Ini cicilan ketiga. Bapakmu menjual dombanya untuk membayar, persis di pamidangan ini."
+   ],
+   "k": [
+    "Si Sultan gé jadi saksi, Juragan! Domba mah tara ngabohong.",
+    "Si Sultan juga jadi saksi, Juragan! Domba tidak pernah bohong."
+   ],
+   "m12": [
+    "Siap! Si Jalu dibawa ogé, geus dimandian.",
+    "Siap! Si Jalu dibawa juga, sudah dimandikan."
+   ],
+   "m4.gigit": [
+    "Punten, juruna rompang. Didahar Si Jalu. Manéhna resep kana dokumén.",
+    "Maaf, pojoknya sompal. Dimakan Si Jalu. Dia suka dokumen."
+   ],
+   "n": [
+    "Sssst! Juraganna keur ngopi. Nu jaga satpam dua: senterna gedé, haténa leutik.",
+    "Sssst! Juragannya lagi ngopi. Yang jaga satpam dua: senternya besar, nyalinya kecil."
+   ],
+   "n.ucing": [
+    "Mun kapanggih, ngéong wé. Éféktif. Urang geus nyoba basa maling jambu.",
+    "Kalau ketahuan, mengeong saja. Efektif. Aku sudah coba waktu mencuri jambu."
+   ],
+   "n.poto": [
+    "Heueuh. Baheula mah sobat dalit. Warung éta ngaran asalna Warung Dua Sobat.",
+    "Iya. Dulu mereka sahabat karib. Warung itu nama aslinya Warung Dua Sobat."
+   ],
+   "n.genep": [
+    "Sobat Bapa manéh lain lima, Sép. Genep. Nu kagenep téh... Iwan. Éta nu rék dicaritakeun ku Pa Haji, kaburu aya Yayan.",
+    "Sahabat Bapakmu bukan lima, Sep. Enam. Yang keenam itu... Iwan. Itu yang mau diceritakan Pa Haji, keburu ada Yayan."
+   ],
+   "m4.tuluy": [
+    "Juragan moal cicing, Sép. Nu kaopat mah Kang Jajang, di Tarogong. Sing gancang.",
+    "Juragan tidak akan diam, Sep. Yang keempat Kang Jajang, di Tarogong. Cepat, ya."
+   ]
+  },
+  "pns": {
+   "m6": [
+    "Cukur nu rapih, nya. Énjing aya apel. Tapi ulah pondok teuing.",
+    "Cukur yang rapi, ya. Besok ada apel. Tapi jangan terlalu pendek."
+   ],
+   "m6.ok": [
+    "Rapih pisan. Énjing siap apel!",
+    "Rapi sekali. Besok siap apel!"
+   ],
+   "m6.salah": [
+    "Waduh. Énjing kedah nganggo peci, yeuh.",
+    "Waduh. Besok harus pakai peci, nih."
+   ]
+  }
+ },
+ "dagang": {
+  "oleh": [
+   "emak",
+   "dadang",
+   "euis",
+   "ujang",
+   "jajang",
+   "yayan",
+   "imas",
+   "santi"
+  ],
+  "burayot": [
+   "Burayot, A! Haneut kénéh, nembé diangkat.",
+   "Burayot, A! Masih hangat, baru diangkat."
+  ],
+  "basoaci": [
+   "Baso aci, A. Badé lada atanapi henteu?",
+   "Baso aci, A. Mau pedas atau tidak?"
+  ],
+  "goyobod": [
+   "És goyobod, A! Seger pisan.",
+   "Es goyobod, A! Segar sekali."
+  ],
+  "sate": [
+   "Saté domba, A. Asli Garut, hipu pisan!",
+   "Sate domba, A. Asli Garut, empuk sekali!"
+  ],
+  "liwet": [
+   "Sangu liwet, mangga. Lengkep sareng lalab na.",
+   "Nasi liwet, silakan. Lengkap dengan lalapnya."
+  ],
+  "dorokdok": [
+   "Dorokdok, A. Kurupuk kulit, garing pisan.",
+   "Dorokdok, A. Kerupuk kulit, renyah sekali."
+  ],
+  "cuanki": [
+   "Cuanki haneut, A. Cocog keur tiris kieu.",
+   "Cuanki hangat, A. Cocok untuk dingin begini."
+  ],
+  "dodol": [
+   "Dodol na legit, A. Badé nyobian?",
+   "Dodolnya legit, A. Mau coba?"
+  ],
+  "siap": [
+   "Siap, antosan sakedap.",
+   "Siap, tunggu sebentar."
+  ]
+ }
+}
