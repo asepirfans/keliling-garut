@@ -217,7 +217,8 @@ export class Hud {
     if (!this.labels.hidden) for (const { at, el } of this.peaks) set(el, at);
     for (const [id, el] of this.tags) if (!this.markers.has(id) || (this.only && !this.only.test(id))) { el.remove(); this.tags.delete(id); }
     const at = new Vector3();
-    for (const [id, m] of this.markers) {
+    const taruh: [number, number][] = [];
+    for (const [id, m] of [...this.markers].sort(([a], [b]) => Number(b === this.aim) - Number(a === this.aim))) {
       if (this.only && !this.only.test(id)) continue;
       if (m.area) continue;
       let el = this.tags.get(id);
@@ -229,6 +230,10 @@ export class Hud {
         const x = ((this.v.x + 1) / 2) * innerWidth, y = ((1 - this.v.y) / 2) * innerHeight;
         if (x < 260 && y < 206) { if (main) el.style.transform = `translate(${Math.max(x, 70).toFixed(0)}px, 232px) translate(-50%, -100%)`; else el.style.visibility = 'hidden'; }
         else if (y < 74 || (y < 168 && x > innerWidth - 205)) el.style.transform = `translate(${Math.min(x, innerWidth - 205).toFixed(0)}px, ${Math.max(y, 92).toFixed(0)}px) translate(-50%, -100%)`;
+      }
+      { // Label yang bertumpuk tidak terbaca: yang bukan tujuan mengalah.
+        const q = /translate\((-?[\d.]+)px, (-?[\d.]+)px/.exec(el.style.transform), x = Number(q?.[1]), y = Number(q?.[2]);
+        if (!main && taruh.some(([a, b]) => Math.abs(a - x) < 120 && Math.abs(b - y) < 26)) el.style.visibility = 'hidden'; else if (el.style.visibility !== 'hidden') taruh.push([x, y]);
       }
       if (main) { // tujuan utama di luar layar: tempel di tepi dengan panah
         const x = ((this.v.x + 1) / 2) * innerWidth, behind = at.applyMatrix4(camera.matrixWorldInverse).z >= 0, right = behind ? at.x > 0 : x > innerWidth / 2, out = behind || x < 70 || x > innerWidth - 70;
@@ -280,7 +285,7 @@ export class Hud {
   /** Panel misi. `steps` = jumlah langkah (0 = tanpa titik kemajuan), `now` = langkah sekarang. */
   mission(title: string, detail = '', steps = 0, now = 0, reward = '', papers: { have: boolean[]; lost: boolean; left: string } | null = null): void {
     const box = byId('misi-kuitansi'); box.hidden = !papers;
-    if (papers) box.replaceChildren(...papers.have.map((q) => Object.assign(document.createElement('i'), { className: papers.lost ? 'hilang' : q ? 'ada' : '' })), Object.assign(document.createElement('span'), { textContent: papers.lost ? 'Kuitansi direbut!' : `Kuitansi Bapa ${papers.have.filter(Boolean).length}/5` }), ...(papers.left ? [Object.assign(document.createElement('b'), { textContent: `Disita ${papers.left}` })] : []));
+    if (papers) box.replaceChildren(...papers.have.map((q) => Object.assign(document.createElement('i'), { className: papers.lost ? 'hilang' : q ? 'ada' : '' })), Object.assign(document.createElement('span'), { textContent: papers.lost ? 'Kuitansi direbut!' : `Kuitansi Bapa ${papers.have.filter(Boolean).length}/5` }), ...(papers.left ? [Object.assign(document.createElement('b'), { textContent: `Digusur ${papers.left}` })] : []));
     byId('misi').hidden = !title;
     if (this.touch && `${title}|${detail}` !== this.misiKini) { this.misiKini = `${title}|${detail}`; this.lipat(6); }
     byId('misi-langkah').replaceChildren(...Array.from({ length: steps > 1 ? steps : 0 }, (_, i) => Object.assign(document.createElement('i'), { className: i < now ? 'beres' : i === now ? 'kini' : '' })));

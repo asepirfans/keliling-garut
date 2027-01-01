@@ -10,5 +10,5 @@ wait
 $O iwan=om-gun pardi=kakek-darmo dedi=preman-jalanan satpam=pak-hansip parkir=tukang-parkir ojol=pengemudi-ojol &
 $O neng=mbak-hijab:wanita euis=bu-tini:wanita emak=ibu:wanita rina=karyawati:wanita siti=anak-sd-bob:wanita lilis=anak-sd-kuncir:wanita &
 $O imas=ibu-belanja:wanita wulan=mbak-bergo:wanita lia=mbak-rambut-panjang:wanita santi=mbak-mustard:wanita jamu=mbak-jamu:wanita kopi=penjaga-kopi:wanita &
-$O polisi=polisi-lalu-lintas pns=pegawai-negeri kuli=bapak-kuli jek=bang-jek &
+$O udin=dodi polisi=polisi-lalu-lintas pns=pegawai-negeri kuli=bapak-kuli jek=bang-jek &
 wait

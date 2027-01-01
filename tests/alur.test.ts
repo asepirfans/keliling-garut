@@ -1,4 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
+import { BAGIAN, IDE } from '../src/game/kampung.ts';
+import { pilihan } from '../src/game/pesan.ts';
 import { textOf } from '../src/core/voice.ts';
 import { LEFT, MAIL, MISSIONS } from '../src/game/cerita.ts';
 import { FILM } from '../src/game/film.ts';
@@ -21,4 +24,16 @@ it('yang sudah insaf tidak muncul lagi di pihak Juragan Iwan', () => {
 it('hitungan hari di pesan Juragan sama dengan sisa waktu di layar', () => {
   const angka: Record<string, string> = { Tujuh: '7', Genep: '6', Lima: '5', Opat: '4', Tilu: '3', Dua: '2' };
   MAIL.forEach((q, i) => { const w = q?.[1].match(/(\w+) poé deui/); if (w) expect(LEFT[i + 1], q![1]).toContain(angka[w[1]]); });
+});
+it('antaran dodol dan kampung punya urutan: rahasia Udin terbongkar sebelum sidang, kampung baru sesudah tamat', () => {
+  const src = readFileSync('src/game/cerita.ts', 'utf8');
+  expect(src.indexOf("say('udin', 'u.2')")).toBeGreaterThan(src.indexOf("title: 'Peuting di Pamidangan'"));
+  expect(src.indexOf("say('udin', 'u.2')")).toBeLessThan(src.indexOf("title: 'Sidang Babancong'"));
+  expect(BAGIAN).toHaveLength(5); expect(BAGIAN.reduce((a, b) => a + b.harga, 0)).toBeLessThan(1_000_000);
+  for (const q of IDE) { expect(q.langkah.length).toBeGreaterThan(1); expect(q.uang).toBeGreaterThan(0); for (const l of q.langkah) expect(['alun', 'masjid', 'pendopo', 'stasiun', 'babancong']).toContain(l.di); }
+});
+it('pilihan pesan di HP selalu punya jawaban, dan jawabannya bergilir', () => {
+  const g = { cerita: { headline: () => ['3. Ngaduk Dodol', 'Kembali ke Teh Euis'], over: false, s: { m: 2 } } } as never;
+  for (const m of ['udin', 'emak', 'euis', 'maman', 'haji', 'iwan', 'ujang', 'kuli', 'dedi', 'jajang', 'wulan', 'rizki', 'pardi', 'yayan']) { const p = pilihan(g, m, {}); expect(p.length, m).toBeGreaterThan(2); for (const q of p) { expect(q.tanya.length).toBeGreaterThan(3); expect(q.jawab.length, `${m} ${q.id}`).toBeGreaterThan(3); } }
+  expect(pilihan(g, 'udin', { kabar: 1 })[0].jawab).not.toBe(pilihan(g, 'udin', {})[0].jawab);
 });

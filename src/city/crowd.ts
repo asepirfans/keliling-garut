@@ -26,13 +26,14 @@ export const PEOPLE: PersonInfo[] = [
   who('yayan', 'Yayan', 'm', 0.94), who('rizki', 'Rizki', 'm', 0.95), who('iwan', 'Juragan Iwan', 'm', 0.94), who('pardi', 'Pa Pardi', 'm', 0.93, { old: true }), who('dedi', 'Dedi', 'm', 0.96), who('satpam', 'Pak Satpam', 'm', 0.95),
   who('imas', 'Bu Imas', 'f', 0.96), who('wulan', 'Wulan', 'f', 0.94), who('lia', 'Lia', 'f', 0.96), who('santi', 'Santi', 'f', 0.95), who('agus', 'Agus', 'm', 1, { child: true }),
   who('parkir', 'Kang Parkir', 'm', 0.94), who('ojol', 'Aa Ojol', 'm', 0.94), who('jek', 'Bang Jek', 'm', 0.93), who('jamu', 'Mbak Jamu', 'f', 0.97), who('kopi', 'Teh Kopi', 'f', 0.95), who('pns', 'Pa Dinas', 'm', 0.94), who('kuli', 'Mang Odang', 'm', 0.93), who('polisi', 'Petugas patroli', 'm', 0.96),
+  who('udin', 'Udin', 'm', 0.935), // tambahan selalu di ujung: nomor orang dipakai di penempatan
 ];
 /** Nomor orang menurut nama modelnya. */
 export const by = (model: string): number => PEOPLE.findIndex((p) => p.model === model);
 /** Tokoh cerita tidak berkeliaran sebagai pejalan kaki biasa. */
 const STARS = new Set(['iwan', 'dedi', 'satpam', 'yayan', 'polisi', 'ojol', 'jek']);
 /** Tokoh cerita yang wajahnya gampang dikenali tidak boleh punya kembaran yang jalan-jalan di kota. */
-const TOKOH = new Set(['euis', 'emak', 'haji', 'maman', 'jajang', 'pardi', 'kuli']);
+const TOKOH = new Set(['udin', 'euis', 'emak', 'haji', 'maman', 'jajang', 'pardi', 'kuli']);
 const FOLK = PEOPLE.flatMap((p, i) => (STARS.has(p.model) || TOKOH.has(p.model) ? [] : [i]));
 const FIRST = ['dadang', 'ujang', 'neng', 'euis', 'maman', 'rina', 'rizki', 'cecep', 'imas', 'pns'];
 export const ADULTS = PEOPLE.flatMap((p, i) => (p.child || ['polisi', 'ojol', 'jek'].includes(p.model) ? [] : [i]));
@@ -148,6 +149,8 @@ export class Crowd {
     const p = this.add(by(model), x, z, { mode: 'stay', role, home: { x, z, yaw, pose, lift: 0 }, brolly: true });
     p.actor.yaw = yaw;
     if (pose) p.actor.play(pose, false, 0.01);
+    // Badannya belum selesai diunduh: pakai badan warga lain dulu, lalu ganti begitu datang.
+    const i = by(model); if (!this.known(i)) { const t = setInterval(() => { if (!this.people.includes(p)) { clearInterval(t); return; } const m = this.models[i]; if (!m) return; clearInterval(t); p.actor.dress(m); p.actor.root.scale.setScalar(m.scale); }, 150); }
     return p;
   }
   drop(p: Person): void { if (this.people.includes(p)) this.remove(p); }

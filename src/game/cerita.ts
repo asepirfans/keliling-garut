@@ -14,7 +14,7 @@ import { DAERAH, kunci } from './daerah.ts';
 import { rupiah } from './state.ts';
 
 export const GOLD = '#ffcf4a';
-/** Uang yang ditagih Juragan Iwan. */
+/** Gadai surat rumah Udin ke Juragan Iwan. */
 export const DEBT = 750000;
 type Spot = { x: number; z: number; label: string };
 interface Step {
@@ -49,33 +49,36 @@ const say = (model: string, key: string): [string, string] => [model, key];
 /** Lima sahabat Bapa: tiap orang memegang satu kuitansi cicilan. `clue` = petunjuk untuk sidang. */
 export const FRIENDS: { model: string; name: string; craft: string; clue: string; lie: string; /** Tulisan Bapa di balik kuitansinya. */ back: string }[] = [
   { model: 'euis', name: 'Teh Euis', craft: 'Dodol', clue: 'Dibayar di lapak dodol, bulan Puasa. Juragan mengambil dodol sekantong dan belum membayarnya.', lie: 'k.euis', back: 'Wan, modal manéh geus dibalikeun...' },
-  { model: 'ujang', name: 'Mang Ujang', craft: 'Bengkel motor', clue: 'Dibayar di bengkel, waktu mobil Juragan mogok dan harus didorong.', lie: 'k.ujang', back: '...tapi warung ieu mah duaan nu ngadegkeun.' },
+  { model: 'ujang', name: 'Mang Ujang', craft: 'Bengkel motor', clue: 'Dibayar di bengkel, waktu mobil Juragan mogok dan harus didorong.', lie: 'k.ujang', back: '...tapi warung di téras mah duaan nu ngadegkeun.' },
   { model: 'kuli', name: 'Mang Odang', craft: 'Domba Garut', clue: 'Dibayar di pamidangan, dari hasil menjual domba Bapa.', lie: 'k.kuli', back: 'Korsi di pojok teu dibéré ka sasaha...' },
   { model: 'jajang', name: 'Kang Jajang', craft: 'Cukur Asgar', clue: 'Ditandatangani sambil dicukur, di depan semua yang mengantre. Ada bekas busanya.', lie: 'k.jajang', back: '...éta mah korsi manéh.' },
   { model: 'pardi', name: 'Pa Pardi', craft: 'Jaket kulit Sukaregang', clue: 'Cicilan kelima, lunas. Uangnya langsung dibelikan jaket kulit, yang sekarang tergantung di mobil Juragan.', lie: 'k.pardi', back: 'Geura balik, sobat.' },
 ];
 /** Arti tulisan itu, dibaca berurutan. */
-const LETTER = ['Wan, modalmu sudah kukembalikan...', '...tapi warung ini kita berdua yang mendirikan.', 'Kursi di pojok tidak kuberikan ke siapa pun...', '...itu kursimu.', 'Pulanglah, sobat.'];
-/** Sisa waktu sebelum warung disita, menurut jalannya cerita. */
+const LETTER = ['Wan, modalmu sudah kukembalikan...', '...tapi warung di teras itu kita berdua yang mendirikan.', 'Kursi di pojok tidak kuberikan ke siapa pun...', '...itu kursimu.', 'Pulanglah, sobat.'];
+/** Sisa waktu sebelum rumah Udin digusur, menurut jalannya cerita. */
 export const LEFT = ['', '7 hari lagi', '6 hari lagi', '5 hari lagi', '4 hari lagi', '4 hari lagi', '3 hari lagi', '2 hari lagi', 'besok', 'besok pagi', 'HARI INI'];
 const ACTS = ['Babak 1: Pulang', 'Babak 2: Lima Sahabat Bapa', 'Babak 3: Sahabat Keenam'];
 export const actOf = (m: number): string => ACTS[m < 2 ? 0 : m < 8 ? 1 : 2];
+/** Di depan rumah Udin, persis di sebelah rumah Asep. */
+const depan = (side: number, front: number) => (c: Cerita) => { const q = c.d.spots.kos; return c.near({ x: q.x, z: q.z, yaw: q.yaw ?? 0 }, side, front); };
+const UDIN = at('Udin', depan(-12.9, 7));
 const ODANG = at('Mang Odang', (c) => c.k.keeper), JAJANG = at('Kang Jajang', (c) => c.k.barber), PARDI = at('Pa Pardi', (c) => c.k.at.jaket);
 
 export const MISSIONS: Mission[] = [
   {
-    title: 'Balik ka Lembur', goal: 'Asep pulang ke Garut setelah lima tahun merantau. Naik delman ke alun-alun dan cari tahu kabar warung peninggalan Bapa.', money: 25000, rep: 10,
+    title: 'Balik ka Lembur', goal: 'Udin, sobat Asep dari kecil, kirim pesan: rumahnya mau digusur. Asep pulang setelah lima tahun merantau. Naik delman ke alun-alun, Udin menunggu di sana.', money: 25000, rep: 10,
     steps: [
       { text: () => 'Temui Mang Maman, kusir delman di depan stasiun', spot: at('Mang Maman', (c) => c.cartAt()), enter: (c) => c.waitCart(), act: { text: 'Bicara dengan Mang Maman', reach: 4.2, run: (c) => c.chat([say('maman', 'm0'), say('maman', 'm0.kuda')], () => c.next()) } },
       { text: () => 'Naik delman ke alun-alun sambil mendengar kabar kota', enter: (c) => c.rideCart(), done: (c) => !c.g.ride.on, spot: at('Alun-alun', (c) => c.d.spots.dodol) },
-      { text: () => 'Sapa Teh Euis di lapak dodol', spot: EUIS, act: { text: 'Sapa Teh Euis', run: (c) => c.chat([say('euis', 'm0'), say('euis', 'm0.1')], () => c.next()) } },
+      { text: () => 'Temui Udin di dekat lapak dodol Teh Euis', spot: (c) => ({ ...c.near(c.d.spots.dodol, 1.5, 2.1), label: 'Udin' }), enter: (c) => c.extra('udin', c.near(c.d.spots.dodol, 1.5, 2.1), 'wave'), act: { text: 'Sapa Udin', run: (c) => c.chat([say('udin', 'm0'), say('asep', 'm0.martabak'), say('udin', 'm0.1'), say('euis', 'm0'), say('euis', 'm0.1'), say('udin', 'm0.2')], () => c.next()) } },
     ],
   },
   {
-    title: 'Surat ti Juragan', goal: 'Tujuh hari lagi Juragan Iwan menyita warung Bapa. Temui Emak dan baca suratnya, lalu tanya Pa Haji: benarkah Bapa punya utang?', money: 50000, rep: 15, gift: 'Buku Bapa',
+    title: 'Imah Udin', goal: 'Tujuh hari lagi Juragan Iwan meratakan rumah Udin jadi kolam renang. Baca suratnya, lalu tanya Pa Haji: benarkah tanahnya dulu dibayar Bapa?', money: 50000, rep: 15, gift: 'Buku Bapa',
     steps: [
-      { text: () => 'Pulang ke rumah, temui Emak, dan baca surat Juragan Iwan', spot: at('Emak', (c) => c.d.spots.kos), enter: (c) => { const q = c.d.spots.kos, y = q.yaw ?? 0; c.extra('emak', { x: q.x + Math.cos(y) * 0.9 + Math.sin(y) * 0.5, z: q.z - Math.sin(y) * 0.9 + Math.cos(y) * 0.5, yaw: y }); }, act: { text: 'Peluk Emak', run: (c) => c.chat([say('emak', 'm1.sono'), say('asep', 'surat')], () => { c.d.sound.ring(); c.pause(1.6, () => c.chat([say('iwan', 'm1.halo'), say('asep', 'm1.saha'), say('iwan', 'm1.kesel'), say('iwan', 'm1'), say('asep', 'm1.jawab'), say('emak', 'm1.haji')], () => c.next())); }) } },
-      { text: () => 'Tanya Pa Haji di depan Masjid Agung: benarkah Bapa punya utang?', spot: at('Pa Haji', (c) => c.place('masjid')), enter: (c) => c.extra('haji', c.place('masjid')), act: { text: 'Bicara dengan Pa Haji', run: (c) => c.chat([say('asep', 'm1.leres'), say('haji', 'm1'), say('haji', 'm1.1'), say('asep', 'm1.tanya'), say('haji', 'm1.2'), say('haji', 'm1.3')], () => c.next()) } },
+      { text: () => 'Pulang, lihat rumah Udin di sebelah, dan baca surat Juragan Iwan', spot: at('Emak', (c) => c.d.spots.kos), enter: (c) => { const q = c.d.spots.kos, y = q.yaw ?? 0; c.extra('emak', { x: q.x + Math.cos(y) * 0.9 + Math.sin(y) * 0.5, z: q.z - Math.sin(y) * 0.9 + Math.cos(y) * 0.5, yaw: y }); c.extra('udin', depan(2.4, 1.3)(c)); }, act: { text: 'Peluk Emak', run: (c) => c.chat([say('emak', 'm1.sono'), say('asep', 'surat'), say('udin', 'm1')], () => { c.d.sound.ring(); c.pause(1.6, () => c.chat([say('iwan', 'm1.halo'), say('asep', 'm1.saha'), say('iwan', 'm1.kesel'), say('iwan', 'm1'), say('asep', 'm1.jawab'), say('emak', 'm1.haji'), say('udin', 'm1.nuhun')], () => c.next())); }) } },
+      { text: () => 'Tanya Pa Haji di depan Masjid Agung: benarkah Bapa yang membayar tanah itu?', spot: at('Pa Haji', (c) => c.place('masjid')), enter: (c) => c.extra('haji', c.place('masjid')), act: { text: 'Bicara dengan Pa Haji', run: (c) => c.chat([say('asep', 'm1.leres'), say('haji', 'm1'), say('haji', 'm1.1'), say('asep', 'm1.tanya'), say('haji', 'm1.2'), say('haji', 'm1.3')], () => c.next()) } },
     ],
   },
   {
@@ -143,16 +146,17 @@ export const MISSIONS: Mission[] = [
     ],
   },
   {
-    title: 'Peuting di Pamidangan', goal: 'Kuitansi kelima ada di laci mobil Juragan Iwan, dijaga dua satpam dan satu domba galak. Besok pagi warungnya disita. Harus malam ini.', money: 0, rep: 60, gift: 'Kuitansi kelima, dan foto lama',
+    title: 'Peuting di Pamidangan', goal: 'Kuitansi kelima ada di laci mobil Juragan Iwan, dijaga dua satpam dan satu domba galak. Besok pagi rumah Udin digusur. Harus malam ini.', money: 0, rep: 60, gift: 'Kuitansi kelima, dan satu rahasia Udin',
     steps: [
       { text: () => 'Temui Mang Odang di kandang, tunggu gelap', spot: ODANG, enter: (c) => c.malam.stop(), act: { text: 'Tunggu malam bersama Mang Odang', reach: 4, run: (c) => void c.dusk() } },
       { text: () => 'Menyelinap ke mobil Juragan di gelanggang dan buka lacinya. Hindari cahaya senter, jangan lari', spot: (c) => ({ ...c.malam.drawer, label: 'Laci mobil' }), tick: (c) => c.stray(), act: { text: 'Buka laci mobil', reach: 1.5, run: (c) => c.steal() } },
       { text: () => 'KETAHUAN! Lari ke kandang Mang Odang!', spot: ODANG, tick: (c) => c.stray(), done: (c) => Math.hypot(c.d.player.position.x - c.k.keeper.x, c.d.player.position.z - c.k.keeper.z) < 3.4 },
       { text: () => 'Tunjukkan foto itu ke Mang Odang', spot: ODANG, enter: (c) => { c.malam.stop(); c.d.sound.done(); c.d.hud.toast('Lolos! Para penjaga malah mengejar kucing sungguhan.', 4); }, act: { text: 'Tunjukkan foto lama', reach: 4, run: (c) => c.chat([say('asep', 'n.poto'), say('kuli', 'n.poto'), say('asep', 'n.naha'), say('kuli', 'n.genep'), say('asep', 'n.asep')], () => c.next()) } },
+      { text: () => 'Surat gadai itu ada cap jempol Udin. Datangi dia di depan rumahnya', spot: UDIN, enter: (c) => { c.extra('udin', depan(-12.9, 7)(c), 'wait'); c.extra('emak', depan(-14.4, 7.3)(c), 'listen'); }, act: { text: 'Tanya Udin soal gadai', reach: 3.6, run: (c) => c.chat([say('asep', 'u.tanya'), say('udin', 'u.1'), say('asep', 'u.din'), say('udin', 'u.2'), say('udin', 'u.3'), say('emak', 'u'), say('asep', 'u.hampura'), say('udin', 'u.4')], () => c.next()) } },
     ],
   },
   {
-    title: 'Sidang Babancong', goal: 'Hari penyitaan. Hadapi Juragan Iwan di depan warga, bongkar kebohongannya, dan cari tahu kenapa ia memusuhi sahabatnya sendiri.', money: 0, rep: 100, gift: 'Warung Bapa kembali', pagi: true,
+    title: 'Sidang Babancong', goal: 'Hari gusur. Hadapi Juragan Iwan di depan warga, bongkar kebohongannya, dan cari tahu kenapa ia memusuhi sahabatnya sendiri.', money: 0, rep: 100, gift: 'Rumah Udin selamat, warung Bapa buka lagi', pagi: true,
     steps: [
       { text: () => 'Temui Juragan Iwan di depan Babancong. Baca lagi petunjuknya di HP, aplikasi Misi', spot: STAGE, enter: (c) => c.trial(), act: { text: 'Hadapi Juragan Iwan', reach: 3.4, run: (c) => c.chat([say('iwan', c.flag('pitak') ? 'm9.pitak' : 'm9'), say('asep', 'iwan.1')], () => c.verdict()) } },
       { text: () => 'Kalahkan Juragan Iwan', spot: STAGE, enter: (c) => c.duel(), tick: (c) => { if (c.beaten && !c.flag('beres')) c.back(); }, done: (c) => c.flag('beres') },
@@ -162,28 +166,28 @@ export const MISSIONS: Mission[] = [
     onDone: (c) => { c.g.save.usaha.lv = 2; c.d.openStall(2); },
   },
   {
-    title: 'Warung Asep', goal: 'Warung Bapa buka lagi malam ini. Undang sahabat-sahabatnya dan Pa Haji, lalu rayakan di alun-alun.', money: 300000, rep: 120, film: 1, telepon: (c) => [say('emak', c.count('akhir') === 3 ? 'm11.telp3' : 'm11.telp')], gift: 'Kota Garut, bebas dijelajahi',
+    title: 'Hajat Imah Udin', goal: 'Rumah Udin selamat. Malam ini syukuran, di alun-alun karena terasnya tidak muat. Undang Udin, para sahabat Bapa, dan Pa Haji.', money: 300000, rep: 120, film: 1, telepon: (c) => [say('emak', c.count('akhir') === 3 ? 'm11.telp3' : 'm11.telp')], gift: 'Kota Garut, bebas dijelajahi',
     steps: [
-      { text: (c) => { const l = c.guests.filter(([m]) => !c.flag(`undang.${m}`)).map(([, n]) => n); return l.length ? `Undang mereka, langsung atau lewat telepon di HP: ${l.join(', ')}` : 'Semua sudah diundang'; }, spot: (c) => { const g = c.guests.find(([m]) => !c.flag(`undang.${m}`)); return g ? { ...g[2](c), label: g[1] } : null; }, enter: (c) => { c.extra('haji', c.place('masjid')); if (c.count('akhir') !== 3) c.extra('iwan', { x: 54.6, z: 77.6, yaw: 0 }, 'wait'); }, act: { text: 'Undang ke pembukaan warung', reach: 4, run: (c) => { const g = c.guests.find(([m]) => !c.flag(`undang.${m}`)); if (g) c.invite(g[0]); } }, done: (c) => c.guests.every(([m]) => c.flag(`undang.${m}`)) },
-      { text: () => 'Datang ke alun-alun. Acara mulai jam 19.00', spot: at('Pembukaan warung', () => PARTY), act: { text: 'Mulai acara', reach: 5, run: (c) => void c.finale() } },
+      { text: (c) => { const l = c.guests.filter(([m]) => !c.flag(`undang.${m}`)).map(([, n]) => n); return l.length ? `Undang mereka, langsung atau lewat telepon di HP: ${l.join(', ')}` : 'Semua sudah diundang'; }, spot: (c) => { const g = c.guests.find(([m]) => !c.flag(`undang.${m}`)); return g ? { ...g[2](c), label: g[1] } : null; }, enter: (c) => { c.extra('haji', c.place('masjid')); if (c.count('akhir') !== 3) c.extra('iwan', { x: 54.6, z: 77.6, yaw: 0 }, 'wait'); }, act: { text: 'Undang ke syukuran', reach: 4, run: (c) => { const g = c.guests.find(([m]) => !c.flag(`undang.${m}`)); if (g) c.invite(g[0]); } }, done: (c) => c.guests.every(([m]) => c.flag(`undang.${m}`)) },
+      { text: () => 'Datang ke alun-alun. Acara mulai jam 19.00', spot: at('Syukuran', () => PARTY), act: { text: 'Mulai acara', reach: 5, run: (c) => void c.finale() } },
     ],
   },
 ];
 /** Pesan yang masuk setelah misi ke-i selesai. */
 export const MAIL: ([string, string] | null)[] = [
-  ['emak', 'Sép, warung téh ulah nepi ka leungit nya. Éta kanyaah Bapa.'], ['haji', 'Buku Bapa tong dugi ka kosong, Jang. Pencét Buku, lima daérah kedah dicap sadayana.'], ['iwan', 'Cenah ngaduk dodol, Sép? Hahaha. Lima poé deui!'], ['iwan', 'Geus nepi ka Kadungora? Ati-ati remna, Sép. Hahaha. (Kuring nyaho kabéh.)'],
+  ['udin', 'Sép, panto geus aman di imah manéh. Kloset aya di kamar manéh. Ulah kaget.'], ['haji', 'Buku Bapa tong dugi ka kosong, Jang. Pencét Buku, lima daérah kedah dicap sadayana.'], ['iwan', 'Cenah ngaduk dodol, Sép? Hahaha. Lima poé deui!'], ['iwan', 'Geus nepi ka Kadungora? Ati-ati remna, Sép. Hahaha. (Kuring nyaho kabéh.)'],
   ['iwan', 'Si Sultan keur nyeri beuteung. NYERI BEUTEUNG. Jeung kuring nyaho manéh rék ka mana isuk.'], ['dedi', 'Punten soal tadi, Sép. Urang geus kapok digawé ka Juragan.'], ['wulan', 'A Asép, abdi ningali Juragan Iwan dicukur ku Aa. Fotona viral!'], ['dedi', 'Sép, ati-ati. Yayan nuturkeun manéh ti tadi.'],
-  ['maman', 'Sép, urang geus sumpah moal ngobrol deui. Eh, geus nyaho can? Si Rizki mah...'], ['rizki', 'Bro, cenah tadi peuting aya ucing gedé maké jakét di pamidangan. Viral!'], ['haji', 'Alhamdulillah. Bapamu pasti bangga, Jang.'], ['emak', 'Emak nangis lihat fotonya, Sép. Warung Bapa hirup deui.'],
+  ['maman', 'Sép, urang geus sumpah moal ngobrol deui. Eh, geus nyaho can? Si Rizki mah...'], ['rizki', 'Bro, cenah tadi peuting aya ucing gedé maké jakét di pamidangan. Viral!'], ['haji', 'Alhamdulillah. Bapamu pasti bangga, Jang.'], ['emak', 'Emak nangis lihat fotonya, Sép. Imah Udin salamet, warung Bapa hirup deui.'],
 ];
 /** Kalimat yang diucapkan lewat telepon, walau orangnya kebetulan ada di dekat sini. */
 const TELEPON = new Set(['iwan m1.halo', 'iwan m1.kesel', 'iwan m1', 'emak m5.telp', 'emak m5.telp2', 'emak n', 'emak n.b', 'emak m11.telp', 'emak m11.telp3', 'pardi m7.kuitansi', 'pardi m7.tuluy', 'pardi m7.telat']);
 const PARTY = { x: 62, z: 18 };
 type Tamu = [string, string, (c: Cerita) => { x: number; z: number }];
-export const GUESTS: Tamu[] = [['euis', 'Teh Euis', (c) => c.d.spots.dodol], ['ujang', 'Mang Ujang', (c) => c.d.workshop], ['kuli', 'Mang Odang', (c) => c.k.keeper], ['jajang', 'Kang Jajang', (c) => c.k.barber], ['haji', 'Pa Haji', (c) => c.place('masjid')], ['pardi', 'Pa Pardi', (c) => c.k.at.jaket]];
+export const GUESTS: Tamu[] = [['udin', 'Udin', depan(-12.9, 7)], ['euis', 'Teh Euis', (c) => c.d.spots.dodol], ['ujang', 'Mang Ujang', (c) => c.d.workshop], ['kuli', 'Mang Odang', (c) => c.k.keeper], ['jajang', 'Kang Jajang', (c) => c.k.barber], ['haji', 'Pa Haji', (c) => c.place('masjid')], ['pardi', 'Pa Pardi', (c) => c.k.at.jaket]];
 /** Sahabat keenam, diundang juga kalau sudah berdamai. */
 const KAGENEP: Tamu = ['iwan', 'Juragan Iwan', () => ({ x: 54.6, z: 77.6 })];
 
-/** Mesin cerita: dua belas misi dalam tiga babak, dari turun kereta sampai warung Bapa buka lagi. */
+/** Mesin cerita: dua belas misi dalam tiga babak, dari turun kereta sampai rumah Udin selamat. */
 export class Cerita {
   readonly d: LifeDeps;
   readonly g: Game;
@@ -225,9 +229,9 @@ export class Cerita {
   // --- Alur
   start(): void {
     // Adegan kejar dan berkelahi tidak bisa dilanjutkan di tengah: ulang dari awal misinya.
-    if (['Si Jalu Leupas', 'Preman Pasar', 'Jakét Sukaregang', 'Udag Yayan!', 'Peuting di Pamidangan', 'Sidang Babancong'].includes(this.mission?.title ?? '') && !(this.mission!.title === 'Si Jalu Leupas' && this.s.s > 2)) this.s.s = 0;
+    if (['Si Jalu Leupas', 'Preman Pasar', 'Jakét Sukaregang', 'Udag Yayan!', 'Peuting di Pamidangan', 'Sidang Babancong'].includes(this.mission?.title ?? '') && !(this.mission!.title === 'Si Jalu Leupas' && this.s.s > 2) && !(this.mission!.title === 'Peuting di Pamidangan' && this.s.s > 3)) this.s.s = 0;
     this.enterStep(); this.show(); }
-  private enterStep(): void { this.step?.enter?.(this); this.shown = ''; }
+  private enterStep(): void { if (!this.flag(`film.${this.s.m}`)) this.film.siapkan(this.s.m); this.step?.enter?.(this); this.shown = ''; }
   next(): void {
     const m = this.mission;
     if (!m) return;
@@ -272,7 +276,7 @@ export class Cerita {
     const n = this.s.m, m = this.mission, key = `film.${n}`;
     if (!m || (m.film ?? 0) !== this.s.s || this.flag(key) || !this.film.free) { then(); return; }
     this.busy = true; this.set(key, 1);
-    void this.film.play(n, actOf(n), `Misi ${n + 1} dari ${MISSIONS.length}`, m.title, LEFT[n] ? `Warung disita ${LEFT[n]}` : m.gift ?? '').catch((e: unknown) => console.warn('Film gagal', e)).then(() => { this.busy = false; then(); });
+    void this.film.play(n, actOf(n), `Misi ${n + 1} dari ${MISSIONS.length}`, m.title, LEFT[n] ? `Digusur ${LEFT[n]}` : m.gift ?? '').catch((e: unknown) => console.warn('Film gagal', e)).then(() => { this.busy = false; then(); });
   }
   /** Isi hati Asep: ke mana sekarang, dan kenapa. */
   private mull(): void { const key = `m${this.s.m}`; this.d.hud.subtitle('Asep', spokenOf('asep', key), 7, textOf('asep', key)); }
@@ -283,18 +287,20 @@ export class Cerita {
     if (hud.talking || player.cine || this.g.indoor.busy || this.g.laku.on) { setTimeout(() => { if (this.mission === m) this.bridge(); }, 600); return; }
     const call = (): void => { const lines = m.telepon?.(this); if (!lines) { go(); return; } this.busy = true; sound.ring(); setTimeout(() => this.chat(lines, go), 1700); };
     if (!m.pagi) { call(); return; }
-    void this.veil(() => { if (atmosphere.hour > 9) this.g.save.hari++; atmosphere.hour = 6.6; atmosphere.raining = false; hud.toast('Besok paginya. Hari penyitaan.', 5); }).then(call);
+    void this.veil(() => { if (atmosphere.hour > 9) this.g.save.hari++; atmosphere.hour = 6.6; atmosphere.raining = false; hud.toast('Besok paginya. Hari gusur.', 5); }).then(call);
   }
 
   /** Pengingat singkat saat melanjutkan simpanan: sudah sampai mana, dan harus apa. */
   recap(): void {
     const m = this.mission;
     if (!m) return;
-    this.d.hud.chapter(`${actOf(this.s.m)}, misi ${this.s.m + 1} dari ${MISSIONS.length}`, m.title, `${this.s.m < 2 ? 'Juragan Iwan mengincar warung peninggalan Bapa.' : this.s.m < 8 ? `Bapa sudah melunasi utangnya dalam lima cicilan. Kuitansinya dipegang lima sahabatnya, dan kamu sudah punya ${this.receipts}.` : this.s.m < 10 ? this.s.m === 8 ? 'Kelima kuitansinya sudah lengkap, tapi Juragan Iwan selalu selangkah di depanmu.' : 'Kuitansi kelima direbut Yayan dan sekarang ada di laci mobil Juragan Iwan.' : 'Juragan Iwan ternyata sahabat keenam Bapa. Lima kuitansi membuktikan utangnya sudah lunas.'} Sekarang: ${this.step?.text(this) ?? ''}`);
+    this.d.hud.chapter(`${actOf(this.s.m)}, misi ${this.s.m + 1} dari ${MISSIONS.length}`, m.title, `${this.s.m < 2 ? 'Juragan Iwan mau meratakan rumah Udin jadi kolam renang.' : this.s.m < 8 ? `Tanah rumah Udin dulu dicicil Bapa sampai lunas, lima kali. Kuitansinya dipegang lima sahabatnya, dan kamu sudah punya ${this.receipts}.` : this.s.m < 10 ? this.s.m === 8 ? 'Kelima kuitansinya sudah lengkap, tapi Juragan Iwan selalu selangkah di depanmu.' : 'Kuitansi kelima direbut Yayan dan sekarang ada di laci mobil Juragan Iwan.' : 'Juragan Iwan ternyata sahabat keenam Bapa. Lima kuitansi membuktikan tanahnya lunas, tapi surat rumahnya digadaikan Udin demi Emak.'} Sekarang: ${this.step?.text(this) ?? ''}`);
   }
 
+  /** Tujuan sesudah tamat, diisi kampung.ts. */
+  sesudah: () => string = () => 'Kota tetap terbuka.';
   rewardText(m: Mission): string { return `Hadiah: ${[m.money ? rupiah(m.money) : '', `${m.rep} nama baik`, m.gift ?? ''].filter(Boolean).join(', ')}`; }
-  headline(): [string, string] { const m = this.mission; return m ? [`${this.s.m + 1}. ${m.title}`, this.step?.text(this) ?? ''] : ['Tamat, dan bebas', 'Kota tetap terbuka: kerja, usaha, foto, jajanan, dan warga selalu ada.']; }
+  headline(): [string, string] { const m = this.mission; return m ? [`${this.s.m + 1}. ${m.title}`, this.step?.text(this) ?? ''] : ['Kampung Udin', this.sesudah()]; }
   /** Segarkan panel misi. */
   show(): void {
     const { hud } = this.d, m = this.mission, spot = this.step?.spot?.(this) ?? null;
@@ -387,11 +393,17 @@ export class Cerita {
   // --- Tokoh di jalan
   extra(model: string, q: { x: number; z: number; yaw?: number }, pose: ClipName | null = null): Extra {
     const old = this.extras.find((e) => e.model === model);
-    if (old) return old;
+    if (old) {
+      // Tokoh yang sama dipanggil ke tempat lain: pindahkan, jangan biarkan tertinggal di tempat lama.
+      if (Math.hypot(old.x - q.x, old.z - q.z) > 2.5) { if (old.p && old.own) this.d.crowd.drop(old.p); Object.assign(old, { x: q.x, z: q.z, yaw: q.yaw ?? 0, pose, p: null, own: true }); }
+      return old;
+    }
     const e: Extra = { model, x: q.x, z: q.z, yaw: q.yaw ?? 0, pose, p: null, own: true };
     this.extras.push(e);
     return e;
   }
+  /** Tokoh ini selesai bertugas di jalan. */
+  usir(model: string): void { const i = this.extras.findIndex((e) => e.model === model); if (i < 0) return; const [e] = this.extras.splice(i, 1); if (e.p && e.own) { e.p.puppet = null; this.d.crowd.drop(e.p); } }
   private clear(): void { for (const e of this.extras) if (e.p) { e.p.puppet = null; if (e.own) this.d.crowd.drop(e.p); } this.extras = []; }
 
   // --- Misi 1: delman
@@ -504,10 +516,13 @@ export class Cerita {
     player.actor.play('work', false, 0.2);
     this.chat([say('asep', 'n.laci')], () => {
       this.busy = true; player.actor.play(null); this.set('k5', 1); sound.done();
-      hud.paper({ label: 'FOTO LAMA', title: 'Dua pemuda di depan warung', image: url('foto/duasobat.webp'), text: ['Di papan namanya tertulis “Warung Dua Sobat”. Yang kiri Bapa. Yang kanan... Juragan Iwan, dengan baju yang masih ia pakai sampai sekarang.'], button: 'Masukkan ke saku' }, () => {
-        sound.ring();
-        this.pause(1.6, () => this.chat([say('emak', 'n'), say('asep', 'n.emak'), say('emak', 'n.b')], () => { this.malam.wake(); this.next(); }));
-      });
+      hud.paper({ label: 'FOTO LAMA', title: 'Dua pemuda di depan rumah Udin', image: url('foto/duasobat.webp'), text: ['Teras rumah Udin, dulu sekali. Di papan namanya tertulis “Warung Dua Sobat”. Yang kiri Bapa. Yang kanan... Juragan Iwan, dengan baju yang masih ia pakai sampai sekarang.'], button: 'Masukkan ke saku' }, () => this.chat([say('asep', 'n.gadai')], () => {
+        this.busy = true;
+        hud.paper({ label: 'SURAT GADAI', title: `Surat rumah, ${rupiah(DEBT)}`, text: ['Dua tahun lalu. Digadaikan oleh: Udin. Keperluan: “berobat Emak Asép”.', 'Di bawahnya cap jempol, dan bekas minyak gorengan.'], button: 'Lipat, simpan' }, () => {
+          sound.ring();
+          this.pause(1.6, () => this.chat([say('emak', 'n'), say('asep', 'n.emak'), say('emak', 'n.b')], () => { this.malam.wake(); this.next(); }));
+        });
+      }));
     });
   }
   /** Terlalu jauh dari gelanggang: ulang dari kandang. */
@@ -524,6 +539,7 @@ export class Cerita {
   trial(): void {
     for (const k of ['beres', 'bayar']) this.set(k, 0);
     this.extra('iwan', { x: 54.6, z: 77.6, yaw: 0 }); this.extra('dedi', { x: 57.2, z: 77.0, yaw: -0.5 }, 'listen'); this.extra('haji', { x: 51.6, z: 80.4, yaw: 1.6 });
+    this.extra('udin', { x: 51.9, z: 78.2, yaw: 1.3 }, 'listen');
     (['euis', 'imas', 'kuli', 'rizki', 'wulan', 'jajang', 'ujang', 'pardi', 'rina'] as const).forEach((m, i) => { const a = -1.32 + i * 0.33; this.extra(m, { x: 54.6 + Math.sin(a) * 6.6, z: 78.4 + Math.cos(a) * 6.6, yaw: a + Math.PI }, m === 'wulan' ? 'text' : i % 2 ? 'listen' : null); });
   }
   verdict(): void {
@@ -531,7 +547,7 @@ export class Cerita {
     const rich = this.g.save.uang >= DEBT;
     this.g.talk(null, 'Asep', ['Kumaha nya...', 'Pakai cara apa, ya?'], [
       { text: 'Tunjukkan lima kuitansi', run: () => this.chat([say('asep', 'iwan.2'), say('iwan', 'm9.laci')], () => this.lies([...FRIENDS.keys()].sort(() => Math.random() - 0.5), 3)) },
-      { text: rich ? `Bayar saja ${rupiah(DEBT)}` : `Bayar saja ${rupiah(DEBT)} (uangmu kurang)`, run: () => {
+      { text: rich ? `Tebus gadainya ${rupiah(DEBT)}` : `Tebus gadainya ${rupiah(DEBT)} (uangmu kurang)`, run: () => {
         if (!rich) { this.busy = false; this.d.hud.toast('Uangmu belum cukup.'); return; }
         this.g.pay(DEBT);
         this.chat([say('iwan', 'm11.bayar')], () => { this.set('bayar', 1); this.set('akhir', 1); this.set('beres', 1); this.cheer(); this.s.s++; this.next(); });
@@ -541,7 +557,7 @@ export class Cerita {
   /** Adu bukti: Juragan Iwan berbohong lima kali, pemain menunjuk sahabat yang bisa membantahnya. */
   private lies(left: number[], trust: number): void {
     const [now, ...rest] = left, { hud, sound } = this.d;
-    if (now === undefined) { this.cheer(); this.chat([say('iwan', 'm9.bukti'), say('dedi', 'm9'), say('iwan', 'm9.gelut')], () => this.next()); return; }
+    if (now === undefined) { this.cheer(); this.chat([say('iwan', 'm9.gadai'), say('udin', 'm9.ngaku'), say('asep', 'm9.hutang'), say('iwan', 'm9.bukti'), say('dedi', 'm9'), say('iwan', 'm9.gelut')], () => this.next()); return; }
     this.busy = true;
     const f = FRIENDS[now], others = FRIENDS.filter((q) => q !== f).sort(() => Math.random() - 0.5).slice(0, 2);
     this.line('iwan', f.lie, [f, ...others].sort(() => Math.random() - 0.5).map((q) => ({ text: `Panggil ${q.name} (${q.craft})`, run: () => {
@@ -567,7 +583,7 @@ export class Cerita {
     this.d.player.actor.play('work', false, 0.2);
     this.chat([say('asep', 'm10.tukang')], () => {
       this.busy = true; this.d.player.actor.play(null); this.d.sound.music.sting('logo');
-      this.d.hud.paper({ label: 'DI BALIK LIMA KUITANSI', title: 'Untuk Iwan, dari Énjang', text: LETTER, letter: true, button: 'Berikan ke Juragan Iwan' }, () => this.chat([say('iwan', 'm10.surat'), say('haji', 'm10.korsi'), say('iwan', 'm10.ceurik'), say('euis', 'm10.dodol')], () => this.next()));
+      this.d.hud.paper({ label: 'DI BALIK LIMA KUITANSI', title: 'Untuk Iwan, dari Énjang', text: LETTER, letter: true, button: 'Berikan ke Juragan Iwan' }, () => this.chat([say('iwan', 'm10.surat'), say('haji', 'm10.korsi'), say('iwan', 'm10.ceurik'), say('iwan', 'm10.sowek'), say('euis', 'm10.dodol')], () => this.next()));
     });
   }
   private cheer(): void { for (const e of this.extras) if (e.p && !e.p.puppet && e.model !== 'iwan') e.p.actor.play(pick(['tepuk', 'sorak', 'tepuk'] as const), false, 0.3); }
@@ -594,7 +610,7 @@ export class Cerita {
     this.clear();
     const c = PARTY, y = this.d.terrain.height(c.x, c.z), stall = this.d.party(c);
     player.place(c.x, c.z + 1.7, 0);
-    const ring: [string, ClipName][] = [['euis', 'tepuk'], ['haji', 'laugh'], ['ujang', 'sorak'], ['kuli', 'tepuk'], ['maman', 'tepuk'], ['pardi', 'listen'], ['wulan', 'text'], ['dedi', 'tepuk'], ['yayan', 'laugh'], ...(this.count('akhir') === 3 ? [] : [['iwan', 'tepuk'] as [string, ClipName]]), ['imas', 'talk'], ['emak', 'tepuk'], ['neng', 'laugh'], ['cecep', 'sorak'], ['siti', 'sorak'], ['agus', 'tepuk'], ['dadang', 'talk3'], ['rina', 'tepuk'], ['rizki', 'sorak'], ['jajang', 'tepuk']];
+    const ring: [string, ClipName][] = [['udin', 'sorak'], ['euis', 'tepuk'], ['haji', 'laugh'], ['ujang', 'sorak'], ['kuli', 'tepuk'], ['maman', 'tepuk'], ['pardi', 'listen'], ['wulan', 'text'], ['dedi', 'tepuk'], ['yayan', 'laugh'], ...(this.count('akhir') === 3 ? [] : [['iwan', 'tepuk'] as [string, ClipName]]), ['imas', 'talk'], ['emak', 'tepuk'], ['neng', 'laugh'], ['cecep', 'sorak'], ['siti', 'sorak'], ['agus', 'tepuk'], ['dadang', 'talk3'], ['rina', 'tepuk'], ['rizki', 'sorak'], ['jajang', 'tepuk']];
     ring.forEach(([m, pose], i) => { const row = i % 2, a = -1.25 + (i / (ring.length - 1)) * 2.5; const e = this.extra(m, { x: c.x + Math.sin(a) * (4.4 + row * 1.1), z: c.z + 1.2 + Math.cos(a) * (4.4 + row * 1.1), yaw: a + Math.PI }, pose); e.p ??= this.d.crowd.cast(m, e.x, e.z, e.yaw, 'tokoh', pose); });
     player.actor.yaw = 0;
     document.body.classList.add('sinema');
@@ -617,10 +633,11 @@ export class Cerita {
     shot = 3; t = 0;
     const end = this.count('akhir');
     await this.credits([
-      end === 1 ? 'Asep membayar utang yang sebenarnya sudah lunas. Besoknya Juragan Iwan mengembalikan semuanya, ditambah lima ribu untuk dodol sekantong.' : end === 3 ? 'Juragan Iwan mempertanggungjawabkan perbuatannya. Belasan pedagang lain mendapatkan surat utang mereka kembali.' : 'Juragan Iwan akhirnya membayar dodol sekantong itu. Teh Euis minta bunganya juga.',
+      end === 1 ? 'Asep menebus surat rumah Udin. Besoknya Juragan Iwan mengembalikan uangnya, ditambah lima ribu untuk dodol sekantong.' : end === 3 ? 'Juragan Iwan mempertanggungjawabkan perbuatannya. Belasan warga lain mendapatkan surat rumah mereka kembali.' : 'Juragan Iwan akhirnya membayar dodol sekantong itu. Teh Euis minta bunganya juga.',
+      'Rumah Udin berdiri lagi, kloset dulu baru pintunya. Martabaknya datang seminggu kemudian. Dingin.',
       this.flag('pitak') ? 'Pitaknya tumbuh lagi setelah tiga minggu. Kang Jajang menyebutnya model “Pintu Air”.' : 'Kang Jajang masih mengaku semua cukuran itu hasil tangannya sendiri.',
       'Mang Maman sudah berhenti bergosip. Rekornya empat puluh menit.',
-      'Dedi menjaga warung. Yayan mencuci piring. Si Jalu memakan daftar menunya.',
+      'Dedi menjaga warung di teras. Yayan mencuci piring. Si Jalu memakan daftar menunya.',
       end === 3 ? 'Kursi di pojok tetap dikosongkan. Menunggu seseorang selesai menebus salahnya.' : 'Kursi di pojok tidak kosong lagi. Tiap pagi Juragan Iwan duduk di sana dan memesan dua kopi: satu untuknya, satu untuk Pa Énjang.',
     ]);
     await fade(true);

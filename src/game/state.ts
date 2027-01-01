@@ -1,3 +1,4 @@
+import type { KampungSave } from './kampung.ts';
 import type { AksiSave } from './aksi.ts';
 import type { Tanda } from './harian.ts';
 import type { Modif } from './bengkel.ts';
@@ -12,7 +13,7 @@ export interface Save { v: 1; uang: number; lapar: number; haus: number; energi:
   boneka: number;
   /** Seberapa akrab dengan tiap warga, domba emas yang sudah ditemukan, dan catatan kerja ojol. */
   harian?: { hari: number; tugas: Tanda[]; isi: Partial<Record<Tanda, number>> };
-  aksi?: AksiSave;
+  aksi?: AksiSave; kampung?: KampungSave;
   /** Jam terjaga sejak tidur terakhir, sakit 0-1, dan berapa kali ketiduran di jalan. */
   melek?: number; sakit?: number; tepar?: number;
   /** Obat yang disimpan, jam minum terakhir, dan vitamin; luka Si Jalu; modifikasi tiap kendaraan. */
@@ -26,14 +27,17 @@ export interface Save { v: 1; uang: number; lapar: number; haus: number; energi:
   /** Isi HP: obrolan, pesan belum dibaca, unggahan, dan rekor permainan kecil. */
   hp: { chat: Record<string, { me: boolean; text: string }[]>; belum: Record<string, number>; post: { src: string; title: string; hari: number; like: number }[]; rekor: number } }
 const KEY = 'garut-3d-simpan';
-export const fresh = (): Save => ({ v: 1, uang: 35000, lapar: 0.85, haus: 0.85, energi: 0.95, jam: 7.4, hari: 1, nama: 0, tempat: [], misi: { dodol: 0, ojek: 0, angkot: 0 }, x: 70, z: 20, rep: 0, bab: 0, jajan: [], foto: [], bantu: 0, kurir: { n: 0, best: 0 }, usaha: { lv: 0, kas: 0 }, motor: { warna: 0, mesin: 0 }, segar: 0.8, baju: 'asep', lemari: ['asep', 'kaos'], bahan: 2, masakan: 0, boneka: 0, kenal: {}, domba: [], ojol: { n: 0, nilai: [], hari: 0, tanggal: 0 }, cerita: { m: 0, s: 0, f: { v: 3 } }, hp: { chat: { emak: [{ me: false, text: 'Sép, geus nepi ka Garut? Kabari Emak nya. Ulah poho dahar.' }], euis: [{ me: false, text: 'A, cenah uih dinten ieu? Mampir ka lapak nya!' }] }, belum: { emak: 1, euis: 1 }, post: [], rekor: 0 }, mulai: false });
+export const fresh = (): Save => ({ v: 1, uang: 35000, lapar: 0.85, haus: 0.85, energi: 0.95, jam: 7.4, hari: 1, nama: 0, tempat: [], misi: { dodol: 0, ojek: 0, angkot: 0 }, x: 70, z: 20, rep: 0, bab: 0, jajan: [], foto: [], bantu: 0, kurir: { n: 0, best: 0 }, usaha: { lv: 0, kas: 0 }, motor: { warna: 0, mesin: 0 }, segar: 0.8, baju: 'asep', lemari: ['asep', 'kaos'], bahan: 2, masakan: 0, boneka: 0, kenal: {}, domba: [], ojol: { n: 0, nilai: [], hari: 0, tanggal: 0 }, cerita: { m: 0, s: 0, f: { v: 4 } }, hp: { chat: { emak: [{ me: false, text: 'Sép, geus nepi ka Garut? Kabari Emak nya. Ulah poho dahar.' }], euis: [{ me: false, text: 'A, cenah uih dinten ieu? Mampir ka lapak nya!' }] }, belum: { emak: 1, euis: 1 }, post: [], rekor: 0 }, mulai: false });
 
 /**
  * Simpanan dari cerita versi lama. v1 (13 misi) yang belum tamat mulai lagi dari surat Juragan Iwan. v2 (11 misi) lanjut di
  * tempatnya; misi malam di pamidangan disisipkan sebelum sidang. Uang dan barang tidak berubah.
  */
 export function renew(c: Save['cerita']): Save['cerita'] {
-  const r = lama(c), f = { ...r.f };
+  let r = lama(c);
+  // Naskah v4: taruhannya rumah Udin, bukan warung lagi. Yang belum tamat mulai dari stasiun supaya kenal Udin dulu; uang, barang, dan rekor tetap.
+  if ((r.f.v ?? 0) < 4) r = r.m >= 12 ? { ...r, f: { ...r.f, v: 4 } } : { m: 0, s: 0, f: { v: 4 } };
+  const f = { ...r.f };
   // Buku Bapa: cap daerah diisi dari kuitansi yang sudah pernah didapat.
   if (!f.buku) { f.buku = 1; for (const [id, m] of [['alun', 2], ['kadungora', 3], ['leles', 4], ['tarogong', 6], ['sukaregang', 7]] as const) if (r.m > m) f[`cap.${id}`] = 1; }
   return { ...r, f };

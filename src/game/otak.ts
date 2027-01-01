@@ -9,6 +9,7 @@ export const wake = (): void => { void brain(); };
 export const smart = async (): Promise<boolean> => !!(await Promise.race([brain(), new Promise<null>((r) => setTimeout(() => r(null), 2500))]));
 
 const WHO: Record<string, string> = {
+  udin: 'Udin, 25 tahun, sobat Asep dari kecil dan tetangga sebelah rumah. Mulut besar, panikan, setia, selalu lapar.',
   euis: 'Teh Euis, 34 tahun, penjual dodol di alun-alun Garut. Hangat, cerewet, sayang pada Asep seperti kakak.', ujang: 'Mang Ujang, 45 tahun, montir bengkel motor, sahabat almarhum bapaknya Asep. Suka bercanda soal mesin.',
   maman: 'Mang Maman, 50 tahun, kusir delman. Kenal semua sudut kota dan sejarahnya, bicaranya santai.', haji: 'Pa Haji, 63 tahun, pengurus masjid. Tenang, bijak, menjawab pendek dengan nasihat.', emak: 'Emak, ibunya Asep, 62 tahun, tinggal serumah dengan Asep dan melatih penca di alun-alun. Selalu tanya sudah makan atau belum.',
   wulan: 'Wulan, 26 tahun, admin akun media sosial Garut Kita. Bersemangat, gaul, suka foto.', rizki: 'Rizki, 23 tahun, barista di mal Ciplaz, teman nongkrong Asep. Gaul dan iseng.', pardi: 'Pa Pardi, 66 tahun, pembuat jaket kulit di Sukaregang, sahabat almarhum bapaknya Asep. Ingatannya tajam, bangga pada kulit domba Garut.',

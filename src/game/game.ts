@@ -38,6 +38,7 @@ import type { Cerita } from './cerita.ts';
 import type { Borrow } from './borrow.ts';
 import { lounging, type Seats } from './seats.ts';
 import type { Apotek } from './obat.ts';
+import type { Kampung } from './kampung.ts';
 import type { Bengkel } from './bengkel.ts';
 import type { Courier, Life } from './life.ts';
 import { direction, line as spoken, pick, type Line } from './lines.ts';
@@ -77,6 +78,7 @@ export class Game {
   life!: Life;
   bengkel!: Bengkel;
   apotek!: Apotek;
+  kampung!: Kampung;
   /** Setelan pemain: darah saat domba bertarung. */
   berdarah = true;
   indoor!: Indoor;
@@ -214,7 +216,7 @@ export class Game {
     const cat = this.satwa?.cat(x, z);
     if (cat) return { text: 'Elus kucing', run: () => this.petCat(cat) };
     const master = this.usil.target() ?? this.silat.target(x, z) ?? this.jawara.target(x, z); if (master) return master;
-    const extra = this.bengkel.target(x, z) ?? this.apotek.target(x, z) ?? this.life.target(x, z) ?? this.indoor.target(x, z) ?? this.ride.target(x, z);
+    const extra = this.bengkel.target(x, z) ?? this.apotek.target(x, z) ?? this.kampung.target(x, z) ?? this.life.target(x, z) ?? this.indoor.target(x, z) ?? this.ride.target(x, z);
     if (extra) return extra;
     const cart = this.life.cart(x, z);
     if (cart) return { text: `Beli ${cart.dish.name}`, run: () => this.buy(crowd.people.find((q) => q.role === 'penjual' && Math.hypot(q.x - cart.x, q.z - cart.z) < 2.2) ?? null, cart.dish) };
@@ -445,7 +447,7 @@ export class Game {
     this.aksi.update(dt, input, inside);
     this.ojol.update(dt);
     this.angkot.fade(dt);
-    if (!inside) { this.domba.update(dt); if (!this.laku.on) this.obrolan.update(dt); this.kriya.update(dt); this.cerita.malam.update(dt); }
+    if (!inside) { this.domba.update(dt); if (!this.laku.on) this.obrolan.update(dt); this.kriya.update(dt); this.cerita.malam.update(dt); this.kampung.update(dt); }
     this.life.update(dt); this.kantuk.update(dt); this.tabrak.update(dt); this.kejadian.update(dt); this.silat.update(dt); this.jawara.update(dt); this.jadwal.update(dt); this.usil.update(dt, input); this.jalan.offer(); if (input.take('jalan')) this.jalan.go();
     this.cerita.update(dt);
     player.carrying = this.job?.kind === 'dodol' ? 1 : inside && this.indoor.id === 'rumah' ? 0 : player.carrying === 1 ? 0 : player.carrying;

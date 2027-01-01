@@ -108,3 +108,5 @@ Tata ruang di dalam bangunan adalah rekaan, termasuk masjid, stasiun, dan pendop
 ## Tekstur padat (KTX2)
 
 Semua tekstur model dan permukaan kota disimpan sebagai KTX2 (Basis Universal ETC1S) supaya tetap padat di memori GPU; dibuat oleh `tools/ktx.ts` dengan `ktx2-encoder` (MIT). Bahan kota sebelum dipadatkan ada di `tools/tekstur/`. Pembukanya, `basis_transcoder` dari Basis Universal (Binomial LLC, Apache-2.0), ikut lewat paket three.js. Setelah menjalankan ulang `tools/optimize.ts`, `tools/chalidade/orang.ts`, atau `benda.ts`, jalankan `node tools/ktx.ts public`.
+
+Rumah Udin, ekskavator, pagar, warung teras, kandang, dan pos ronda (`src/world/imah.ts`) karangan untuk cerita, di tanah kosong sebelah rumah Asep; bukan data OpenStreetMap. Tokoh Udin: model `dodi` dari pustaka chalidade.

@@ -35,7 +35,7 @@ const PI = Math.PI, KINI = -1;
 const road = (id: string) => (c: Cerita): Place => c.place(id), face = (q: { x: number; z: number; yaw?: number }): Place => ({ x: q.x, z: q.z, yaw: q.yaw ?? 0 });
 const kandang = (c: Cerita) => face(c.k.at.kandang), ring = (c: Cerita) => face(c.k.at.pamidangan), kawah = (c: Cerita) => face(c.k.at.kawah), cukur = (c: Cerita) => face(c.k.at.cukur), jaket = (c: Cerita) => face(c.k.at.jaket);
 const plaza = (): Place => ({ x: 62, z: 14, yaw: 0 }), stage = (): Place => ({ x: 54.6, z: 77.4, yaw: 0 });
-const lapak = (c: Cerita): Place => c.d.roadside(c.d.spots.dodol.x, c.d.spots.dodol.z), bengkel = (c: Cerita): Place => face(c.d.workshop), rumah = (c: Cerita): Place => face(c.d.spots.kos);
+const lapak = (c: Cerita): Place => c.d.roadside(c.d.spots.dodol.x, c.d.spots.dodol.z), bengkel = (c: Cerita): Place => face(c.d.workshop), rumah = (c: Cerita): Place => { const q = c.d.spots.kos, y = q.yaw ?? 0; return { x: q.x + Math.cos(y) * -13 + Math.sin(y) * 6.4, z: q.z - Math.sin(y) * -13 + Math.cos(y) * 6.4, yaw: y }; };
 
 /**
  * Film pembuka tiap misi, dua sampai tiga adegan pendek; yang terakhir membawa judul misinya.
@@ -44,14 +44,14 @@ const lapak = (c: Cerita): Place => c.d.roadside(c.d.spots.dodol.x, c.d.spots.do
  */
 export const FILM: Shot[][] = [
   [ // Balik ka Lembur: di stasiun, pemain memang mulai di sini
-    { t: 3.4, at: road('stasiun'), hour: 6.4, asep: [0, 0, 0, null], walk: { asep: 1.1 }, cam: [[2.4, 0.5, 6.5], [1.6, 0.7, 5.2]], aim: [[0, 0.5, 0], [0, 1.2, 2]], lens: [34, 32], teks: 'Lima tahun merantau.' },
-    { t: 3.4, asep: [0, 2, 0.35, 'look'], cast: [['maman', 2.6, 6.5, PI, 'wave']], cam: [[-0.9, 1.7, 0.4], [-0.7, 1.68, 0.7]], aim: [[1.6, 1.4, 6], [1.8, 1.4, 6]], lens: [38, 34], teks: 'Satu tas. Dua ratus pesan Emak yang belum dibalas.' },
+    { t: 3.4, at: road('stasiun'), hour: 6.4, asep: [0, 0, 0, null], walk: { asep: 1.1 }, cam: [[2.4, 0.5, 6.5], [1.6, 0.7, 5.2]], aim: [[0, 0.5, 0], [0, 1.2, 2]], lens: [34, 32], teks: 'Lima tahun merantau.', kecil: 'Dua ratus pesan Emak yang belum dibalas.' },
+    { t: 3.4, asep: [0, 2, 0.35, 'look'], cast: [['maman', 2.6, 6.5, PI, 'wave']], cam: [[-0.9, 1.7, 0.4], [-0.7, 1.68, 0.7]], aim: [[1.6, 1.4, 6], [1.8, 1.4, 6]], lens: [38, 34], teks: '“Sép, balik. Imah urang rék digusur.”', kecil: 'Pesan dari Udin. Di bawahnya: “Bawa martabak.”' },
     { t: 4.6, asep: [0, 2, 0, 'look'], cam: [[1.1, 1.45, 4.2], [0.4, 1.6, 3.5]], aim: [[0, 1.52, 2], [0, 1.6, 2]], lens: [30, 26] },
   ],
-  [ // Surat ti Juragan: di depan rumah; dua adegan pertama kilas balik kemarin sore
-    { t: 3.4, at: rumah, hour: 17.2, asep: null, cast: [['iwan', 0, 1, 0, null]], walk: { iwan: 0.9 }, cam: [[0.5, 0.22, 5.6], [0.4, 0.25, 5]], aim: [[0, 0.5, 1], [0, 0.9, 2.5]], lens: [36, 34], teks: 'Kemarin sore, di rumah ini.', kecil: 'Seseorang mengetuk pintu dan meninggalkan surat.' },
-    { t: 3.4, cast: [['iwan', 0, 1.6, 0, 'laugh'], ['yayan', 1.2, 0.8, 0.2, 'wait'], ['dedi', -1.2, 0.8, -0.2, 'text']], cam: [[-1.5, 1.3, 4.6], [-0.5, 1.5, 3.7]], aim: [[0, 1.45, 1.6], [0, 1.55, 1.6]], lens: [36, 30], teks: 'Baju mahal. Senyum lebar. Niat busuk.', hand: 0.4 },
-    { t: 4.4, hour: KINI, asep: [-0.6, 1.5, 1.2, 'look'], cast: [['emak', 0.8, 1.4, -1.3, 'listen']], cam: [[-1.8, 1.5, 3.9], [-0.6, 1.6, 3.4]], aim: [[0.1, 1.4, 1.4], [0.1, 1.45, 1.4]], lens: [36, 32] },
+  [ // Imah Udin: di depan rumahnya; dua adegan pertama kilas balik kemarin sore
+    { t: 3.4, at: rumah, hour: 17.2, asep: null, cast: [['iwan', 0, 1, 0, null]], walk: { iwan: 0.9 }, cam: [[0.5, 0.22, 5.6], [0.4, 0.25, 5]], aim: [[0, 0.5, 1], [0, 0.9, 2.5]], lens: [36, 34], teks: 'Kemarin sore, di depan rumah Udin.', kecil: 'Seseorang mengetuk pintu. Lalu mengukur dapurnya.' },
+    { t: 3.4, cast: [['iwan', 0, 1.6, 0, 'laugh'], ['yayan', 1.2, 0.8, 0.2, 'wait'], ['dedi', -1.2, 0.8, -0.2, 'text']], cam: [[-1.5, 1.3, 4.6], [-0.5, 1.5, 3.7]], aim: [[0, 1.45, 1.6], [0, 1.55, 1.6]], lens: [36, 30], teks: 'Di sini vila. Di dapurnya, kolam renang.', hand: 0.4 },
+    { t: 4.4, hour: KINI, asep: [-0.6, 1.5, 1.2, 'look'], cast: [['emak', 0.8, 1.4, -1.3, 'listen'], ['udin', 0.2, 0.3, 0, 'wait']], cam: [[-1.8, 1.5, 3.9], [-0.6, 1.6, 3.4]], aim: [[0.1, 1.4, 1.4], [0.1, 1.45, 1.4]], lens: [36, 32] },
   ],
   [ // Ngaduk Dodol: Teh Euis masih sendirian di kawah
     { t: 3.2, at: kawah, asep: null, cast: [['euis', 0, -1.1, 0, 'work']], cam: [[2.2, 2.6, 2.2], [1.2, 1.9, 1.9]], aim: [[0, 0.7, 0], [0, 0.9, -0.4]], lens: [40, 34], teks: 'Empat jam di atas api.', kecil: 'Berhenti mengaduk sebentar saja, gosong.' },
@@ -88,13 +88,13 @@ export const FILM: Shot[][] = [
     { t: 4.4, at: kandang, asep: [0.6, 3, 0.2, 'sit_low'], cast: [['kuli', -0.5, 3, 0.1, 'sit_low']], cam: [[0.4, 1.0, 6.2], [0.2, 1.05, 5.6]], aim: [[0, 0.8, 3], [0, 0.85, 3]], lens: [38, 32], tetap: true },
   ],
   [ // Sidang Babancong: Juragan Iwan sendirian, Dedi dan Yayan sudah tidak di pihaknya
-    { t: 3.5, at: stage, hour: 7.4, asep: null, cast: [['iwan', 0, 0.4, 0, 'wait'], ['satpam', 1.4, -0.3, 0.1, 'wait']], cam: [[-1.5, 0.35, 4.3], [-0.8, 0.6, 3.7]], aim: [[0, 1.3, 0], [0, 1.45, 0]], lens: [48, 42], teks: 'HARI PENYITAAN.', sound: (c) => c.d.sound.kendang(true) },
+    { t: 3.5, at: stage, hour: 7.4, asep: null, cast: [['iwan', 0, 0.4, 0, 'wait'], ['satpam', 1.4, -0.3, 0.1, 'wait']], cam: [[-1.5, 0.35, 4.3], [-0.8, 0.6, 3.7]], aim: [[0, 1.3, 0], [0, 1.45, 0]], lens: [48, 42], teks: 'HARI GUSUR.', sound: (c) => c.d.sound.kendang(true) },
     { t: 3.3, asep: [0, 7.4, PI, null], walk: { asep: 1.2 }, cast: [['iwan', 0, 0.4, 0, 'invite']], cam: [[0.8, 1.4, 9.3], [0.7, 1.45, 8]], aim: [[0, 1.3, 1], [0, 1.4, 1]], lens: [40, 36], teks: 'Seluruh kota menonton.', kecil: 'Sebagian membawa camilan.' },
     { t: 4.6, asep: [1.5, 2.6, -PI / 2, 'wait'], cast: [['iwan', -1.5, 2.6, PI / 2, 'arah'], ['haji', -0.6, 0.6, 0, 'listen'], ['euis', 0.5, 0.6, 0, 'wait']], cam: [[-3.2, 1.3, 6.6], [-2, 1.45, 5.7]], aim: [[0, 1.3, 2.4], [0, 1.4, 2.4]], lens: [36, 30], sound: (c) => c.d.sound.kendang(false), tetap: true },
   ],
-  [ // Warung Asep: malam pembukaan, sesudah semua diundang
-    { t: 3.4, at: plaza, hour: 19, asep: [0, 0, 0, 'look'], cam: [[2.6, 1.2, 4.6], [1.2, 1.6, 3.6]], aim: [[0, 1.4, 0], [0, 1.5, 0]], lens: [38, 32], teks: 'Seminggu yang lalu, warung ini hampir hilang.' },
-    { t: 4.6, asep: [0, 1.5, 0, 'sorak'], cast: [['euis', 1.4, 0.8, -0.1, 'tepuk'], ['ujang', -1.4, 0.8, 0.1, 'tepuk'], ['kuli', 2.5, 0.2, -0.2, 'sorak'], ['jajang', -2.5, 0.2, 0.2, 'laugh'], ['pardi', 0.6, -0.3, 0, 'tepuk']], cam: [[0, 0.8, 6.8], [0, 1.6, 6]], aim: [[0, 1.2, 0.8], [0, 1.5, 0.8]], lens: [44, 38], tetap: true },
+  [ // Hajat Imah Udin: malam syukuran, sesudah semua diundang
+    { t: 3.4, at: plaza, hour: 19, asep: [0, 0, 0, 'look'], cam: [[2.6, 1.2, 4.6], [1.2, 1.6, 3.6]], aim: [[0, 1.4, 0], [0, 1.5, 0]], lens: [38, 32], teks: 'Seminggu yang lalu, rumah itu hampir rata.', kecil: 'Syukurannya di alun-alun. Terasnya tidak muat.' },
+    { t: 4.6, asep: [-0.4, 1.5, 0, 'sorak'], cast: [['udin', 0.5, 1.4, 0, 'sorak'], ['euis', 1.4, 0.8, -0.1, 'tepuk'], ['ujang', -1.4, 0.8, 0.1, 'tepuk'], ['kuli', 2.5, 0.2, -0.2, 'sorak'], ['jajang', -2.5, 0.2, 0.2, 'laugh'], ['pardi', 0.6, -0.3, 0, 'tepuk']], cam: [[0, 0.8, 6.8], [0, 1.6, 6]], aim: [[0, 1.2, 0.8], [0, 1.5, 0.8]], lens: [44, 38], tetap: true },
   ],
 ];
 
@@ -116,6 +116,9 @@ export class Film {
   /** Boleh diputar sekarang? Tidak saat di dalam ruangan, bekerja, atau berkelahi. */
   get free(): boolean { const { g, d } = this.c; return !this.on && !g.buku.shown && !g.indoor.room && !g.indoor.busy && !g.job && !d.player.passenger && !g.fight.active && !g.laku.on && !d.hud.talking && !g.aksi.busy && !g.tabrak.lying && !d.player.cine; }
 
+  /** Mulai mengunduh tokoh film ke-i sebelum pemain sampai di tempatnya. */
+  siapkan(i: number): void { this.c.d.crowd.ready(...new Set((FILM[i] ?? []).flatMap((q) => (q.cast ?? []).map(([m]) => m)))); }
+
   write(big: string, small: string, cls: string): void {
     const el = byId('film-teks'), word = (t: string, tag: string, from: number) => { const p = document.createElement(tag); t.split(' ').forEach((w, i) => { const s = document.createElement('span'); s.textContent = w; s.style.animationDelay = `${from + i * 0.07}s`; p.append(s, ' '); }); return p; };
     el.className = cls; el.replaceChildren(...(big ? [word(big, 'p', 0.25)] : []), ...(small ? [word(small, 'small', 1.1)] : []));
@@ -134,6 +137,8 @@ export class Film {
     const ride = player.vehicle, back = { x: player.position.x, z: player.position.z, yaw: ride?.yaw ?? player.actor.yaw }, hour = atmosphere.hour, rain = atmosphere.raining, look = player.camYaw;
     player.frozen = true;
     await dim(true);
+    // Di HP tokoh baru diunduh saat dibutuhkan: tunggu dulu, supaya tidak diperankan warga lain.
+    { const siapa = [...new Set(shots.flatMap((q) => (q.cast ?? []).map(([m]) => m)))], mulai = performance.now(); while (!siapa.map((m) => crowd.ready(m)).every(Boolean) && performance.now() - mulai < 9000) await new Promise((r) => setTimeout(r, 120)); }
     if (ride) player.leave();
     if (player.resting) player.rise();
     player.cabin = false;

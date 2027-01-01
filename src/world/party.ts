@@ -3,14 +3,14 @@ import { Kit } from './landmarks.ts';
 import { Mesher } from './buildings.ts';
 import { attribute } from 'three/tsl';
 
-/** Warung Asep malam pembukaan: tenda, papan nama, dan untaian lampu bohlam. Mengembalikan fungsi pembongkar. */
+/** Syukuran rumah Udin: tenda, papan nama, dan untaian lampu bohlam. Mengembalikan fungsi pembongkar. */
 export function celebrate(scene: Scene, tent: BufferGeometry, material: MeshStandardNodeMaterial, at: { x: number; z: number }, height: (x: number, z: number) => number): () => void {
   const g = new Group(), y = height(at.x, at.z) + 0.05;
   const shop = new Mesh(tent, material);
   shop.position.set(at.x, y, at.z - 1.2); shop.castShadow = shop.receiveShadow = true;
   g.add(shop);
   const m = new Mesher(), k = new Kit(m, at.x, y, at.z, 0);
-  k.box(0, 3.02, 0.36, 3.6, 0.62, 0.08, 'polos', new Color(0x7a1f1a)); k.text('WARUNG ASEP', 0, 3.17, 0.44, 0.34, 0.04, new Color(0xffe2a0), 0.25);
+  k.box(0, 3.02, 0.36, 3.6, 0.62, 0.08, 'polos', new Color(0x7a1f1a)); k.text('SYUKURAN UDIN', 0, 3.17, 0.44, 0.3, 0.04, new Color(0xffe2a0), 0.25);
   for (const [x, z] of [[-7, -3], [7, -3], [7, 7.5], [-7, 7.5]]) k.beam([x, 0, z], [x, 4.4, z], 0.09, new Color(0x5b4632));
   const paint = attribute<'vec3'>('paint', 'vec3'), sign = new MeshStandardNodeMaterial({ roughness: 0.6 });
   sign.colorNode = paint; sign.emissiveNode = paint.mul(0.35);

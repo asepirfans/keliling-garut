@@ -18,7 +18,7 @@ export interface Client { model: string; order: string; goal: Sides<[number, num
 const CLIENTS: Client[] = [
   { model: 'cecep', order: 'Samping dan belakang tipis, atas panjang', goal: { atas: [0.1, 0.36], kiri: [0.58, 0.86], kanan: [0.58, 0.86], belakang: [0.58, 0.86] }, ok: 'm6.ok', no: 'm6.salah', jolt: [['A, itu aya layangan pegat!', 'A, itu ada layangan putus!'], ['Atééél! Aya reuneuhna... sireum!', 'Gataaal! Ada semut!']] },
   { model: 'pns', order: 'Rapi semua, jangan terlalu pendek', goal: { atas: [0.24, 0.5], kiri: [0.3, 0.56], kanan: [0.3, 0.56], belakang: [0.3, 0.56] }, ok: 'm6.ok', no: 'm6.salah', jolt: [['Ha... ha... HACIIIH!', 'Ha... ha... HACIIIH!'], ['Punten, pupuhu nelepon... SIAP, PA!', 'Maaf, atasan menelepon... SIAP, PAK!']] },
-  { model: 'iwan', order: 'Ganteng ala anak muda: samping sedang, atas agak panjang', goal: { atas: [0.16, 0.42], kiri: [0.42, 0.68], kanan: [0.42, 0.68], belakang: [0.42, 0.68] }, ok: 'm6.ok', no: 'm6.pitak', jolt: [['HAHAHA! Warung si Énjang bakal jadi ruko!', 'HAHAHA! Warung si Enjang bakal jadi ruko!'], ['Halo? Heueuh, sita waé! SITA!', 'Halo? Iya, sita saja! SITA!']] },
+  { model: 'iwan', order: 'Ganteng ala anak muda: samping sedang, atas agak panjang', goal: { atas: [0.16, 0.42], kiri: [0.42, 0.68], kanan: [0.42, 0.68], belakang: [0.42, 0.68] }, ok: 'm6.ok', no: 'm6.pitak', jolt: [['HAHAHA! Dapur si Udin bakal jadi kolam renang!', 'HAHAHA! Dapur si Udin bakal jadi kolam renang!'], ['Halo? Heueuh, sita waé! SITA!', 'Halo? Iya, sita saja! SITA!']] },
 ];
 const SIDES: SisiKepala[] = ['atas', 'kiri', 'kanan', 'belakang'];
 const chatter = <T>(a: readonly T[]): T => a[Math.floor(Math.random() * a.length)];

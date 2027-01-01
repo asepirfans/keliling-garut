@@ -113,7 +113,7 @@ export class Hp {
     if (this.shown) this.draw();
   }
   private name(model: string): string { return model === 'emak' ? 'Emak' : PEOPLE.find((p) => p.model === model)?.name ?? model; }
-  private contacts(): string[] { const m = this.s.cerita.m; return ['emak', 'euis', 'maman', ...(m > 1 ? ['haji', ...(m > 10 && this.d.cerita.count('akhir') === 3 ? [] : ['iwan'])] : []), ...(m > 3 ? ['ujang'] : []), ...(m > 4 ? ['kuli'] : []), ...(m > 5 ? ['dedi'] : []), ...(m > 6 ? ['jajang', 'wulan'] : []), 'rizki', ...(m > 7 ? ['pardi'] : []), ...(m > 8 ? ['yayan'] : [])]; }
+  private contacts(): string[] { const m = this.s.cerita.m; return ['udin', 'emak', 'euis', 'maman', ...(m > 1 ? ['haji', ...(m > 10 && this.d.cerita.count('akhir') === 3 ? [] : ['iwan'])] : []), ...(m > 3 ? ['ujang'] : []), ...(m > 4 ? ['kuli'] : []), ...(m > 5 ? ['dedi'] : []), ...(m > 6 ? ['jajang', 'wulan'] : []), 'rizki', ...(m > 7 ? ['pardi'] : []), ...(m > 8 ? ['yayan'] : [])]; }
   private face(model: string): HTMLElement { const e = h('span', { className: 'muka' }); e.style.backgroundImage = `url(${url(`foto/${model}.webp`)})`; return e; }
 
   // --- Beranda
@@ -158,7 +158,7 @@ export class Hp {
   // --- Telepon
   private dial(): Node2[] { return this.contacts().map((m) => this.row(this.name(m), persona(m).split(',').slice(1, 2).join('').trim() || 'Kontak', () => void this.call(m), this.face(m))); }
   private async call(m: string): Promise<void> {
-    const { cerita, sound, game } = this.d, invite = cerita.mission?.title === 'Warung Asep' && cerita.guests.some(([g]) => g === m) && !cerita.flag(`undang.${m}`);
+    const { cerita, sound, game } = this.d, invite = cerita.mission?.title === 'Hajat Imah Udin' && cerita.guests.some(([g]) => g === m) && !cerita.flag(`undang.${m}`);
     const keys = invite ? ['m12'] : m === 'emak' ? ['telp'] : m === 'rizki' ? ['hai'] : m === 'iwan' ? [this.s.cerita.m > 10 ? 'telp.tamat' : 'telp'] : ['telepon', `chat.${Math.floor(Math.random() * 10)}`], key = keys.find((k) => sound.speech.has(m, k));
     let state = 'Memanggil…';
     const box = () => [h('div', { className: 'panggilan' }, this.face(m), h('strong', { textContent: this.name(m) }), h('span', { textContent: state }), h('button', { className: 'tutup-telp', textContent: 'Tutup telepon', on: () => { sound.speech.stop(); if (this.stack[this.stack.length - 1]?.id === 'telepon.aktif') { this.stack.pop(); this.draw(); } } }))];
@@ -204,8 +204,9 @@ export class Hp {
   }
   private news(): [string, string][] {
     const m = this.s.cerita.m, end = this.d.cerita.count('akhir'), n: [string, string][] = [];
-    if (m > 11) n.push(['Warung Asep resmi buka lagi', 'Ratusan warga memenuhi alun-alun di malam pembukaan. "Dodolnya gratis, hatinya kenyang," kata seorang pengunjung.']);
-    if (m > 10) n.push(end === 3 ? ['Pengusaha ruko diperiksa soal surat utang palsu', 'Belasan pedagang melapor setelah kasus warung Pa Énjang terungkap di Babancong.'] : ['Sengketa utang warung selesai damai di Babancong', 'Lima sahabat memberi kesaksian. Kedua pihak bersalaman di depan puluhan warga.']);
+    if (m > 11) n.push(['Rumah Udin batal digusur, syukurannya tumpah ke alun-alun', 'Ratusan warga datang, sebagian mengaku saudara.'],
+      ['Warung Asep resmi buka lagi', 'Warung lama peninggalan Pa Énjang hidup lagi. "Dodolnya gratis, hatinya kenyang," kata seorang pengunjung.']);
+    if (m > 10) n.push(end === 3 ? ['Pengusaha ruko diperiksa soal surat tanah', 'Belasan warga melapor setelah kasus rumah Udin terungkap di Babancong.'] : ['Sengketa rumah Udin selesai damai di Babancong', 'Lima sahabat memberi kesaksian. Kedua pihak bersalaman di depan puluhan warga.']);
     if (m > 9) n.push(['Kucing berjaket gegerkan pamidangan', 'Dua penjaga mengaku melihat kucing setinggi orang yang bilang "punten". Polisi masih menyelidiki, sambil tertawa.']);
     if (m > 8) n.push(['Kejar-kejaran motor di pusat kota', 'Pelaku menyerah setelah dikejar pemuda setempat. Seorang kusir delman diminta menjaga lisannya.']);
     if (m > 6) n.push(['Tukang cukur dadakan bikin heboh', 'Antrean lapak cukur Asgar mengular setelah foto seorang juragan beredar luas.']);

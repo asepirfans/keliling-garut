@@ -119,6 +119,11 @@
    "SU-00600",
    1.08,
    1.4
+  ],
+  "udin": [
+   "SU-00454",
+   1.06,
+   0
   ]
  },
  "umum": {
@@ -1354,6 +1359,36 @@
    "lerai",
    "motor",
    "telepon"
+  ],
+  "udin": [
+   "halo.pagi",
+   "halo.siang",
+   "halo.sore",
+   "halo.malam",
+   "chat.0",
+   "chat.1",
+   "chat.2",
+   "chat.3",
+   "chat.4",
+   "chat.5",
+   "chat.6",
+   "chat.7",
+   "chat.8",
+   "chat.9",
+   "hujan.0",
+   "hujan.1",
+   "awas.0",
+   "awas.1",
+   "arah.0",
+   "arah.1",
+   "arah.2",
+   "arah.3",
+   "pukul.0",
+   "pukul.1",
+   "pukul.2",
+   "lerai",
+   "motor",
+   "telepon"
   ]
  },
  "khusus": {
@@ -1363,8 +1398,8 @@
     "Garut. Kota kecil di antara gunung, tempat semuanya dimulai."
    ],
    "m0": [
-    "Lima taun di Bekasi. Balik ka Garut, duit pas-pasan, tapi haté mah lega.",
-    "Lima tahun di Bekasi. Pulang ke Garut, uang pas-pasan, tapi hati lega."
+    "Lima taun di Bekasi. Balik lantaran hiji pesen ti Udin. Jeung martabakna... poho.",
+    "Lima tahun di Bekasi. Pulang gara-gara satu pesan dari Udin. Dan martabaknya... lupa."
    ],
    "tamat.1": [
     "Baheula urang indit, sabab ngarasa ieu kota leutik teuing.",
@@ -1375,12 +1410,12 @@
     "Ternyata yang kecil bukan kotanya. Tapi caraku melihatnya."
    ],
    "tamat.3": [
-    "Pa, warung na geus muka deui. Hatur nuhun, Garut.",
-    "Pak, warungnya sudah buka lagi. Terima kasih, Garut."
+    "Pa, imah Udin masih nangtung. Hatur nuhun, Garut.",
+    "Pak, rumah Udin masih berdiri. Terima kasih, Garut."
    ],
    "surat": [
-    "Hutang Énjang tujuh ratus lima puluh rébu. Mun teu dibayar, warungna jadi milik kuring. Juragan Iwan.",
-    "Utang Enjang tujuh ratus lima puluh ribu. Kalau tidak dibayar, warungnya jadi milikku. Juragan Iwan."
+    "“Ka Udin. Tanah imah ieu can lunas. Tujuh poé deui diratakeun. N.B. kolam renangna engké bentuk domba. Juragan Iwan.”",
+    "“Untuk Udin. Tanah rumah ini belum lunas. Tujuh hari lagi diratakan. N.B. kolam renangnya nanti bentuk domba. Juragan Iwan.”"
    ],
    "bangun": [
     "Haah. Isuk-isuk tiris kieu, simbut mani beurat.",
@@ -1511,8 +1546,8 @@
     "Maaf, pinjam dulu motornya!"
    ],
    "iwan.1": [
-    "Juragan, hutang Bapa geus lunas. Buktina aya di dieu.",
-    "Juragan, utang Bapak sudah lunas. Buktinya ada di sini."
+    "Juragan, tanah imah Udin geus lunas. Buktina aya di dieu.",
+    "Juragan, tanah rumah Udin sudah lunas. Buktinya ada di sini."
    ],
    "iwan.2": [
     "Ieu lima kuitansi, lima saksi. Sok, tingali ku saréréa!",
@@ -1527,8 +1562,8 @@
     "Biar hukum yang memutuskan."
    ],
    "telp.bapa": [
-    "Mak, warung Bapa rék dibuka deui. Duakeun nya.",
-    "Mak, warung Bapak mau dibuka lagi. Doakan, ya."
+    "Mak, warung Bapa rék dibuka deui, di téras imah Udin. Duakeun nya.",
+    "Mak, warung Bapak mau dibuka lagi, di teras rumah Udin. Doakan, ya."
    ],
    "tanya": [
     "Punten, kumaha damangna?",
@@ -1579,8 +1614,8 @@
     "Sikat gigi dulu, biar percaya diri."
    ],
    "m1": [
-    "Suratna di imah. Urang balik heula, sakalian nepungan Emak.",
-    "Suratnya di rumah. Aku pulang dulu, sekalian ketemu Emak."
+    "Imah Udin gigireun imah urang pisan. Balik heula, sakalian nepungan Emak.",
+    "Rumah Udin persis di sebelah rumahku. Pulang dulu, sekalian ketemu Emak."
    ],
    "m2": [
     "Téh Euis? Tadi patepung teu nyarita nanaon! Balik deui ka lapakna.",
@@ -1615,12 +1650,12 @@
     "Kuitansi kelima di laci mobil Juragan. Malam ini juga. Ke Mang Odang dulu, dia hafal tempatnya."
    ],
    "m10": [
-    "Isuk ieu warung rék disita. Kabéh kudu réngsé, di Babancong.",
-    "Pagi ini warungnya mau disita. Semuanya harus selesai, di Babancong."
+    "Isuk ieu imah Udin rék diratakeun. Kabéh kudu réngsé, di Babancong.",
+    "Pagi ini rumah Udin mau diratakan. Semuanya harus selesai, di Babancong."
    ],
    "m1.jawab": [
-    "Bapa urang moal ninggalkeun hutang. Ku urang dibuktikeun!",
-    "Bapakku tidak mungkin meninggalkan utang. Akan kubuktikan!"
+    "Mun Bapa urang geus mayar, pasti aya buktina. Ku urang ditéangan!",
+    "Kalau Bapakku sudah membayar, pasti ada buktinya. Akan kucari!"
    ],
    "m1.tanya": [
     "Saha waé lima sobatna, Pa?",
@@ -1631,8 +1666,8 @@
     "Siap, Teh. Dulu suka lihat Bapak mengaduk. Cuma lihat, tapi."
    ],
    "m11": [
-    "Warung Bapa hirup deui. Peuting ieu, kabéh sobatna kudu datang.",
-    "Warung Bapak hidup lagi. Malam ini, semua sahabatnya harus datang."
+    "Imah Udin salamet. Peuting ieu syukuran, kabéh sobat Bapa kudu datang.",
+    "Rumah Udin selamat. Malam ini syukuran, semua sahabat Bapak harus datang."
    ],
    "m1.saha": [
     "Iwan saha? Iwan tukang galon? Galonna dua, Kang.",
@@ -1659,16 +1694,16 @@
     "Mang, ini di laci Juragan. Bapak dan... Juragan Iwan?"
    ],
    "n.asep": [
-    "Jadi nu rék nyita warung Bapa téh... sobatna sorangan?",
-    "Jadi yang mau menyita warung Bapak itu... sahabatnya sendiri?"
+    "Jadi nu rék ngaratakeun imah Udin téh... sobat Bapa sorangan?",
+    "Jadi yang mau meratakan rumah Udin itu... sahabat Bapak sendiri?"
    ],
    "m10.tukang": [
     "Antosan... tulisan Bapa di tukangeunana. Sugan téh ngan catetan. Mun dijéjérkeun...",
     "Tunggu... tulisan Bapak di baliknya. Kukira cuma catatan. Kalau dijajarkan..."
    ],
    "m1.leres": [
-    "Pa Haji, leres Bapa boga hutang ka Juragan Iwan?",
-    "Pa Haji, benar Bapak punya utang ke Juragan Iwan?"
+    "Pa Haji, leres Bapa nu mayar tanah imah Udin?",
+    "Pa Haji, benar Bapak yang membayar tanah rumah Udin?"
    ],
    "m2.naha": [
     "Naha tadi teu sasauran, Téh?",
@@ -1689,6 +1724,30 @@
    "n.naha": [
     "Naha teu aya nu nyarita ti baheula, Mang?",
     "Kenapa tidak ada yang cerita dari dulu, Mang?"
+   ],
+   "m0.martabak": [
+    "Din, imah manéh rék digusur, nu ditanyakeun martabak?",
+    "Din, rumahmu mau digusur, yang ditanya martabak?"
+   ],
+   "n.gadai": [
+    "Antosan, aya hiji deui. Surat gadai imah... aya cap jempolna... UDIN?!",
+    "Tunggu, ada satu lagi. Surat gadai rumah... ada cap jempolnya... UDIN?!"
+   ],
+   "u.tanya": [
+    "Din. Ieu naon?",
+    "Din. Ini apa?"
+   ],
+   "u.din": [
+    "Din.",
+    "Din."
+   ],
+   "u.hampura": [
+    "Nomerna diganti, Din. Urang isin, lima taun can jadi nanaon. Hampura. Nuhun geus ngajaga Emak.",
+    "Nomornya kuganti, Din. Aku malu, lima tahun belum jadi apa-apa. Maaf. Makasih sudah menjaga Emak."
+   ],
+   "m9.hutang": [
+    "Éta mah hutang urang, Din. Lain hutang manéh.",
+    "Itu utangku, Din. Bukan utangmu."
    ]
   },
   "euis": {
@@ -1717,8 +1776,8 @@
     "Makasih ya, A! Hati-hati kreseknya."
    ],
    "m0": [
-    "Wilujeng sumping, A Asép! Lima taun teu uih, geuning jadi kasép kieu.",
-    "Selamat datang, A Asep! Lima tahun tidak pulang, kok jadi ganteng begini."
+    "Wilujeng sumping, A Asép! Lima taun teu uih, geuning jadi kasép kieu. Ieu Udin ti tadi ngantosan bari nyobaan dodol.",
+    "Selamat datang, A Asep! Lima tahun tidak pulang, kok jadi ganteng begini. Ini Udin dari tadi menunggu sambil mencicipi dodol."
    ],
    "m5": [
     "A, tulungan! Maksa ménta kuitansi. Geus dibéjakeun aya di Aa, keukeuh teu percaya!",
@@ -1901,8 +1960,8 @@
     "Pesanan ojol? Tunggu sebentar, sedang dibungkus."
    ],
    "m0.1": [
-    "Enggal ka bumi, A. Emak tos ngantosan. Aya serat ti Juragan Iwan.",
-    "Cepat pulang, A. Emak sudah menunggu. Ada surat dari Juragan Iwan."
+    "Enggal ka bumi, A. Emak tos ngantosan. Sareng punten... tong seuri ningali barang nu disalametkeun Udin.",
+    "Cepat pulang, A. Emak sudah menunggu. Dan maaf... jangan ketawa lihat barang yang diselamatkan Udin."
    ],
    "m2": [
     "Éta buku Pa Énjang! Hartosna Aa tos ti Pa Haji. Kuitansina aya di Tétéh, A.",
@@ -2003,12 +2062,12 @@
     "Wah, Asep anak Pak Enjang! Naik, naik. Gratis untuk kamu."
    ],
    "m0.1": [
-    "Ti saprak Bapa anjeun teu aya, warung na tutup. Karunya.",
-    "Sejak Bapakmu tiada, warungnya tutup. Kasihan."
+    "Udin sobat manéh téa? Témbok imahna dicét silang beureum. Gedé pisan, jiga ujian.",
+    "Udin sahabatmu itu? Tembok rumahnya dicat silang merah. Besar sekali, kayak hasil ulangan."
    ],
    "m0.2": [
-    "Ayeuna Juragan Iwan rék nyita warung éta. Cenah Bapa anjeun boga hutang.",
-    "Sekarang Juragan Iwan mau menyita warung itu. Katanya Bapakmu punya utang."
+    "Juragan Iwan nu rék ngaratakeun. Cenah tanahna can lunas. Rék dijieun vila.",
+    "Juragan Iwan yang mau meratakan. Katanya tanahnya belum lunas. Mau dibikin vila."
    ],
    "m12": [
     "Kuda gé milu bungah, A!",
@@ -2439,8 +2498,8 @@
     "Waalaikumsalam. Silakan masuk, Nak."
    ],
    "m12": [
-    "Alhamdulillah. Mugi barokah, warung na.",
-    "Alhamdulillah. Semoga berkah, warungnya."
+    "Alhamdulillah. Mugi barokah, bumina.",
+    "Alhamdulillah. Semoga berkah, rumahnya."
    ],
    "di.masjid": [
     "Kakara bérés solat. Tiis di jero mah, A.",
@@ -2527,8 +2586,8 @@
     "Permisi, geser sedikit. Tujuh, lima!"
    ],
    "m1": [
-    "Kungsi, Jang. Tapi tos lunas. Lima kali nyicil, saratus lima puluh rébu sakali nyicil.",
-    "Pernah, Nak. Tapi sudah lunas. Lima kali mencicil, seratus lima puluh ribu setiap kali."
+    "Leres, Jang. Énjang nyicil tanah éta ka Juragan Iwan, lima kali, saratus lima puluh rébu sakali nyicil. Sangkan abahna Udin gaduh bumi. Lunas!",
+    "Benar, Nak. Enjang mencicil tanah itu ke Juragan Iwan, lima kali, seratus lima puluh ribu setiap kali. Supaya abahnya Udin punya rumah. Lunas!"
    ],
    "m1.1": [
     "Unggal cicilan aya kuitansina. Dititipkeun ka lima sobatna, di lima daérah: alun-alun, Kadungora, Leles, Tarogong, Sukaregang.",
@@ -2547,8 +2606,8 @@
     "Yang sabar, Nak. Ingat-ingat lagi cerita sahabat Bapakmu."
    ],
    "m10.korsi": [
-    "Korsi di pojok warung teu kungsi aya nu ngeusian, Wan. Ku Énjang sok dilap unggal isuk.",
-    "Kursi di pojok warung tidak pernah ada yang menduduki, Wan. Oleh Enjang dilap setiap pagi."
+    "Korsi di pojok téras éta teu kungsi aya nu ngeusian, Wan. Ku Énjang sok dilap unggal isuk.",
+    "Kursi di pojok teras itu tidak pernah ada yang menduduki, Wan. Oleh Enjang dilap setiap pagi."
    ],
    "m1.3": [
     "Nu pangdeukeutna Téh Euis, tukang dodol. Mun lima kuitansina geus kumpul, balik ka dieu. Aya hiji carita deui.",
@@ -2633,8 +2692,8 @@
   },
   "iwan": {
    "m11.bayar": [
-    "Tujuh ratus lima puluh. Pas. Tapi... naha urang jadi isin, nya.",
-    "Tujuh ratus lima puluh. Pas. Tapi... kenapa aku jadi malu, ya."
+    "Tujuh ratus lima puluh. Pas. Surat gadaina bawa. Tapi... naha urang jadi isin, nya.",
+    "Tujuh ratus lima puluh. Pas. Surat gadainya bawa. Tapi... kenapa aku jadi malu, ya."
    ],
    "m11.kalah": [
     "Aduh... tos, tos! Aing éléh. Ku budak, ku lima saksi, jeung ku DOMBA.",
@@ -2645,8 +2704,8 @@
     "Asep. Terima kasih, sudah memberi jalan untukku."
    ],
    "m1": [
-    "Tujuh poé, Sép. Mun teu bisa mayar, warung Bapa manéh jadi ruko kuring. Hahaha!",
-    "Tujuh hari, Sep. Kalau tidak bisa bayar, warung Bapakmu jadi rukoku. Hahaha!"
+    "Tujuh poé, Sép. Poé kadalapan, dapur si Udin jadi kolam renang kuring. Hahaha!",
+    "Tujuh hari, Sep. Hari kedelapan, dapur si Udin jadi kolam renangku. Hahaha!"
    ],
    "m4": [
     "Oh, ieu budakna si Énjang! Hayu, adu. Mun Si Sultan meunang, kuitansi Odang jang kuring. Hahaha!",
@@ -2677,12 +2736,12 @@
     "Dulu juga pernah dicukur di sini, waktu si Enjang bayar... eh. Lupa. Tidak jadi."
    ],
    "m9": [
-    "Hahaha! Datang ogé. Mana duitna? Mun teu aya, warungna jadi milik kuring!",
-    "Hahaha! Datang juga. Mana uangnya? Kalau tidak ada, warungnya jadi milikku!"
+    "Hahaha! Datang ogé. Mana buktina? Mun teu aya, ékskavatorna geus dipanaskeun!",
+    "Hahaha! Datang juga. Mana buktinya? Kalau tidak ada, ekskavatornya sudah dipanaskan!"
    ],
    "m9.pitak": [
-    "Manéh! Pitak ieu gara-gara manéh! Mana duitna? Mun teu aya, warungna milik kuring!",
-    "Kamu! Pitak ini gara-gara kamu! Mana uangnya? Kalau tidak ada, warungnya milikku!"
+    "Manéh! Pitak ieu gara-gara manéh! Mana buktina? Mun teu aya, imahna ayeuna kénéh diratakeun!",
+    "Kamu! Pitak ini gara-gara kamu! Mana buktinya? Kalau tidak ada, rumahnya sekarang juga diratakan!"
    ],
    "k.euis": [
     "Bohong! Basa bulan Puasa mah kuring teu ka mamana. Komo jajan dodol!",
@@ -2743,6 +2802,14 @@
    "telp.tamat": [
     "Sép! Engké kuring ka warung. Kopi dua, nya. Hiji keur si Énjang.",
     "Sep! Nanti aku ke warung. Kopi dua, ya. Satu untuk si Enjang."
+   ],
+   "m9.gadai": [
+    "Heug, cicilan mah lunas! Tapi ieu naon? SURAT GADAI! Aya cap jempol si Udin, jeung tapak goréngan!",
+    "Oke, cicilan memang lunas! Tapi ini apa? SURAT GADAI! Ada cap jempol si Udin, dan bekas gorengan!"
+   ],
+   "m10.sowek": [
+    "*nyowék surat gadai* Hutang si Udin geus dibayar ti baheula, Jang. Ku hiji korsi kosong.",
+    "*menyobek surat gadai* Utang si Udin sudah dibayar dari dulu, Nak. Dengan satu kursi kosong."
    ]
   },
   "pardi": {
@@ -3317,12 +3384,12 @@
     "KENAPA BISIK-BISIK?! OLAHRAGA APA MALAM-MALAM?! PAKAI JAKET! DINGIN!"
    ],
    "m1.sono": [
-    "Asép! Geuning kurus kieu! Engké Emak masak. Ayeuna mah... baca ieu heula.",
-    "Asep! Kok kurus begini! Nanti Emak masak. Sekarang... baca ini dulu."
+    "Asép! Geuning kurus kieu! Engké Emak masak. Ayeuna mah... baca ieu heula. Keur Udin, ti Juragan.",
+    "Asep! Kok kurus begini! Nanti Emak masak. Sekarang... baca ini dulu. Buat Udin, dari Juragan."
    ],
    "m1.haji": [
-    "Tanya ka Pa Haji, Sép. Bapa mah sagala rupa dicaritakeun ka manéhna.",
-    "Tanya Pa Haji, Sep. Bapak menceritakan segalanya ke beliau."
+    "Tanya ka Pa Haji, Sép. Bapa mah sagala rupa dicaritakeun ka manéhna. Udin téh geus jiga anak Emak sorangan.",
+    "Tanya Pa Haji, Sep. Bapak menceritakan segalanya ke beliau. Udin itu sudah seperti anak Emak sendiri."
    ],
    "m5.telp": [
     "Sép! Tadi dua preman ngancam Téh Euis. Cenah soré ieu rék balik deui. Geuwat ka alun-alun!",
@@ -3339,6 +3406,10 @@
    "m11.telp3": [
     "Sép, korsi di pojok geus dilap ku Emak. Dikosongkeun heula. Engké gé aya nu balik.",
     "Sep, kursi di pojok sudah Emak lap. Dikosongkan dulu. Nanti juga ada yang pulang."
+   ],
+   "u": [
+    "Emak geus nyaho ti baheula, Din. Moal aya arisan nu hadiahna kamar operasi.",
+    "Emak sudah tahu dari dulu, Din. Mana ada arisan yang hadiahnya kamar operasi."
    ]
   },
   "rina": {
@@ -4891,8 +4962,8 @@
     "Kalau ketahuan, mengeong saja. Efektif. Aku sudah coba waktu mencuri jambu."
    ],
    "n.poto": [
-    "Heueuh. Baheula mah sobat dalit. Warung éta ngaran asalna Warung Dua Sobat.",
-    "Iya. Dulu mereka sahabat karib. Warung itu nama aslinya Warung Dua Sobat."
+    "Heueuh. Baheula mah sobat dalit. Duaan boga warung, di téras imah nu ayeuna ditempatan ku Udin. Warung Dua Sobat.",
+    "Iya. Dulu mereka sahabat karib. Berdua punya warung, di teras rumah yang sekarang ditempati Udin. Warung Dua Sobat."
    ],
    "n.genep": [
     "Sobat Bapa manéh lain lima, Sép. Genep. Nu kagenep téh... Iwan. Éta nu rék dicaritakeun ku Pa Haji, kaburu aya Yayan.",
@@ -4915,6 +4986,84 @@
    "m6.salah": [
     "Waduh. Énjing kedah nganggo peci, yeuh.",
     "Waduh. Besok harus pakai peci, nih."
+   ]
+  },
+  "udin": {
+   "aa.gaya": [
+    "Wéy, gaya pisan! Badé ka ondangan, A?",
+    "Wah, gaya sekali! Mau ke undangan, A?"
+   ],
+   "aa.sohor": [
+    "Eh, ieu A Asép téa! Nu sok nulungan téa, nya?",
+    "Eh, ini A Asep itu! Yang suka menolong itu, kan?"
+   ],
+   "aa.motor": [
+    "Motorna resik. Bapa anjeun gé baheula apik kitu.",
+    "Motornya bersih. Bapakmu dulu juga rapi begitu."
+   ],
+   "poto": [
+    "A, hayu poto bareng! Hiji, dua, tilu!",
+    "A, ayo foto bareng! Satu, dua, tiga!"
+   ],
+   "puji": [
+    "Ah, Aa mah sok ngabibisani. Jadi isin.",
+    "Ah, Aa suka menghibur. Jadi malu."
+   ],
+   "pamit": [
+    "Mangga, dipayunkeun. Salam ka Emak, nya!",
+    "Silakan, duluan. Salam ke Emak, ya!"
+   ],
+   "m0": [
+    "SÉÉÉP! Datang ogé! Martabakna mana?",
+    "SEEEP! Datang juga! Martabaknya mana?"
+   ],
+   "m0.1": [
+    "Digusurna tujuh poé deui. Laparna mah ayeuna!",
+    "Digusurnya tujuh hari lagi. Laparnya sekarang!"
+   ],
+   "m0.2": [
+    "Tenang, nu penting geus disalametkeun: panto jeung kloset. Hayu ka imah, Emak nungguan!",
+    "Tenang, yang penting sudah diselamatkan: pintu dan kloset. Ayo ke rumah, Emak nunggu!"
+   ],
+   "m1": [
+    "Ceuk Abah, tanah ieu dibayar ku Bapa manéh. Nyicil lima kali. Kuitansina di mana? Duka. Nu apal mah nomer tukang baso.",
+    "Kata Abah, tanah ini dibayar Bapakmu. Nyicil lima kali. Kuitansinya di mana? Entah. Yang kuhafal cuma nomor tukang baso."
+   ],
+   "m1.nuhun": [
+    "Sép... nuhun. Mun hasil, kamar mandina meunang dipaké saumur hirup.",
+    "Sep... makasih. Kalau berhasil, kamar mandinya boleh kamu pakai seumur hidup."
+   ],
+   "u.1": [
+    "...Éta mah... katalog kulkas.",
+    "...Itu... katalog kulkas."
+   ],
+   "u.2": [
+    "Dua taun ka tukang Emak manéh ambruk, Sép. Kudu dioperasi peuting éta kénéh. Manéh ditelepon, nomerna geus teu aktif.",
+    "Dua tahun lalu Emakmu ambruk, Sep. Harus dioperasi malam itu juga. Kamu ditelepon, nomornya sudah tidak aktif."
+   ],
+   "u.3": [
+    "Nu urang boga ngan surat imah. Nya digadaikeun ka Juragan. Tong béja-béja ka Emak, nyangkana urang meunang arisan.",
+    "Yang kupunya cuma surat rumah. Ya kugadaikan ke Juragan. Jangan bilang Emak, dia kira aku menang arisan."
+   ],
+   "u.4": [
+    "Geus ah, tong ceurik, engké kasurna baseuh. Isuk urang hadapi duaan. Jeung... martabakna, bisi aya kénéh.",
+    "Sudah ah, jangan nangis, nanti kasurnya basah. Besok kita hadapi berdua. Dan... martabaknya, siapa tahu masih ada."
+   ],
+   "m9.ngaku": [
+    "Enya! Urang nu ngagadaikeun! Keur ngubaran Emak! Jeung urang moal kaduhung!",
+    "Iya! Aku yang menggadaikan! Buat mengobati Emak! Dan aku tidak menyesal!"
+   ],
+   "m12": [
+    "Siap! Kloset geus dipasang deui. Panto mah engké, tiris-tiris saeutik.",
+    "Siap! Kloset sudah dipasang lagi. Pintu mah nanti, dingin-dingin sedikit."
+   ],
+   "k": [
+    "Saksi kagenep: kloset urang!",
+    "Saksi keenam: klosetku!"
+   ],
+   "telepon": [
+    "Sép! Mun nelepon bari mawa dahareun nya!",
+    "Sep! Kalau nelepon sambil bawa makanan ya!"
    ]
   }
  },

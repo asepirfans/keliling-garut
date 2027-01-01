@@ -41,6 +41,9 @@ import { Borrow } from './game/borrow.ts';
 import { Seats } from './game/seats.ts';
 import { Cerita, MISSIONS } from './game/cerita.ts';
 import { celebrate } from './world/party.ts';
+import { cityMaterial } from './world/buildings.ts';
+import { Imah } from './world/imah.ts';
+import { Kampung } from './game/kampung.ts';
 import { fresh, load, rupiah, store } from './game/state.ts';
 import { pushOut } from './player/collide.ts';
 import { Player, isRoom } from './player/player.ts';
@@ -300,6 +303,7 @@ async function start(): Promise<void> {
   const front = homeDoors[0] ? { x: homeDoors[0].x + homeDoors[0].nx * 0.95, z: homeDoors[0].z + homeDoors[0].nz * 0.95, yaw: Math.atan2(homeDoors[0].nx, homeDoors[0].nz) } : { ...spots.kos, yaw: 0 };
   Object.assign(spots.kos, { x: front.x, z: front.z, yaw: front.yaw });
   const indoor = game.indoor = new Indoor({ player, crowd, traffic, graph, hud, sound, atmosphere, map, terrain, scene, input, spots, fleet, motor: own, angkot: bus, roadside: side, renderer }, game, physics, world.city, (d) => !!DOORS.get(homeId)?.includes(d));
+  const imah = new Imah(scene, cityMaterial(world.city), { ...front }, height, physics, solids);
   indoor.gates.push({ id: 'rumah', ...front, seed: 0, text: 'Masuk rumah' });
   /** Pintu landmark: titik bebas terakhir saat mendekat lurus dari depan. */
   const porch = (id: 'masjid' | 'stasiun' | 'pendopo', yaw: number, text: string) => {
@@ -326,6 +330,7 @@ async function start(): Promise<void> {
   game.seats = new Seats(map, solids, height);
   for (const s of singgah.seats) game.seats.add(s);
   const cerita = game.cerita = new Cerita(life.d, game);
+  game.kampung = new Kampung(life.d, game, imah);
   let openSettings = () => {};
   const goHome = (): void => { game.kejadian.drop(); game.persist(); location.reload(); };
   const hp: Hp = new Hp({ game, cerita, d: life.d, sound, openMap: () => bigmap.toggle(true), photo: () => photo(true), settings: () => openSettings(), home: () => goHome(), focus: () => { if (!input.touch) canvas.focus(); } });

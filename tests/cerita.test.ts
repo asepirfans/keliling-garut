@@ -63,14 +63,11 @@ test('lima kuitansi, masing-masing diberikan sekali, dan jumlahnya sama dengan y
   for (const f of FRIENDS) expect(GUESTS.some(([m]) => m === f.model), f.name).toBe(true);
 });
 
-test('simpanan cerita lama pindah ke cerita baru tanpa mengunci motor', () => {
-  expect(renew({ m: 5, s: 1, f: {} })).toMatchObject({ m: 1, s: 0, f: { v: 3, motor: 1 } });
-  expect(renew({ m: 13, s: 0, f: { akhir: 3 } }).m).toBe(MISSIONS.length);
-  expect(renew({ m: 5, s: 1, f: { v: 2, k1: 1 } })).toMatchObject({ m: 5, s: 1, f: { v: 3, k1: 1 } });
-  // Yang sudah di depan sidang mendapat misi malam dulu; yang sudah tamat tetap tamat.
-  expect(renew({ m: 9, s: 0, f: { v: 2, k5: 1 } })).toMatchObject({ m: 9, s: 0, f: { v: 3, k5: 0 } });
-  expect(renew({ m: 11, s: 0, f: { v: 2 } }).m).toBe(MISSIONS.length);
-  expect(renew({ m: 0, s: 0, f: {} }).m).toBe(0);
+test('simpanan cerita lama mulai lagi dari stasiun, yang sudah tamat tetap tamat', () => {
+  for (const c of [{ m: 5, s: 1, f: {} }, { m: 5, s: 1, f: { v: 2, k1: 1 } }, { m: 9, s: 2, f: { v: 3, k5: 1, 'film.0': 1 } }]) { const r = renew(c as never); expect(r).toMatchObject({ m: 0, s: 0, f: { v: 4 } }); expect(r.f['film.0']).toBeUndefined(); expect(r.f.k1).toBeUndefined(); }
+  for (const c of [{ m: 13, s: 0, f: { akhir: 3 } }, { m: 11, s: 0, f: { v: 2 } }, { m: 12, s: 0, f: { v: 3, akhir: 2 } }]) expect(renew(c as never)).toMatchObject({ m: MISSIONS.length, f: { v: 4 } });
+  // Simpanan versi sekarang tidak diutak-atik.
+  expect(renew({ m: 6, s: 1, f: { v: 4, k1: 1, buku: 1 } })).toMatchObject({ m: 6, s: 1, f: { v: 4, k1: 1 } });
 });
 
 test('ketangkasan domba dimenangkan dengan tiga aba-aba yang pas', () => {
