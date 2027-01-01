@@ -97,7 +97,7 @@ test('jembatan membentang di atas sungai, dan jalan tanpa jembatan tidak ikut te
 });
 
 test('jembatan yang dipecah OSM disambung lagi, termasuk yang di pusat kota', () => {
-  const m = structuredClone(kota); join(m, structuredClone(out));
+  const m = structuredClone(kota); join(m, { ...out, roads: structuredClone(out.roads) });
   const s = spans(m.roads);
   expect(s.length).toBeGreaterThan(50);
   expect(s.some((q) => { let d = 1e9; for (let i = 0; i < q.pts.length; i += 2) d = Math.min(d, Math.hypot(q.pts[i] + 218, q.pts[i + 1] + 630)); return d < 40; })).toBe(true);

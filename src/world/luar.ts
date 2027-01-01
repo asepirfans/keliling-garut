@@ -1,3 +1,4 @@
+import { sekilas } from '../../shared/petak.ts';
 import { BufferAttribute, BufferGeometry, DoubleSide, Group, InstancedBufferAttribute, InstancedMesh, Matrix4, Mesh, MeshStandardNodeMaterial, type Scene } from 'three/webgpu';
 import { Fn, attribute, cameraPosition, color, dot, float, floor, fract, int, max, mix, normalWorldGeometry, normalize, positionLocal, positionWorld, sin, smoothstep, step, texture, transformNormalToView, uniform, vec2, vec3 } from 'three/tsl';
 import type { MapData, Road } from '../../shared/map-types.ts';
@@ -82,7 +83,7 @@ export class Luar {
     for (let i = 0; i < this.route.length; i += 2) { x0 = Math.min(x0, this.route[i]); x1 = Math.max(x1, this.route[i]); z0 = Math.min(z0, this.route[i + 1]); z1 = Math.max(z1, this.route[i + 1]); }
     x0 -= 1500; x1 += 1500; z0 -= 1200; z1 += 400;
     const w = Math.ceil((x1 - x0) / CELL), h = Math.ceil((z1 - z0) / CELL), town = new Float32Array(w * h), out = new Uint8Array(w * h * 3), kind = new Uint8Array(w * h);
-    for (const { buildings } of Object.values(map.chunks)) for (const b of buildings) {
+    for (const c of Object.values(map.chunks)) for (const b of sekilas(c)) {
       const i = Math.floor((b.ring[0] - x0) / CELL), j = Math.floor((b.ring[1] - z0) / CELL);
       for (let q = -1; q <= 1; q++) for (let p = -1; p <= 1; p++) if (i + p >= 0 && j + q >= 0 && i + p < w && j + q < h) town[(j + q) * w + i + p] += b.area * (p || q ? 0.35 : 1);
     }

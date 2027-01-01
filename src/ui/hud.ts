@@ -1,3 +1,4 @@
+import { sekilas, sekitar } from '../../shared/petak.ts';
 import { Vector3, type Object3D, type PerspectiveCamera, type WebGPURenderer } from 'three/webgpu';
 import type { Building, MapData, Peak, TerrainMeta } from '../../shared/map-types.ts';
 import { meters, type Advice, type Kind, type Turn } from '../city/arah.ts';
@@ -70,7 +71,7 @@ export class Hud {
     g.fillStyle = '#2f3a36';
     g.fillRect(-h, -h, h * 2, h * 2);
     g.fillStyle = '#59655e';
-    for (const { buildings } of Object.values(this.map.chunks)) for (const b of buildings) {
+    for (const c of sekitar(this.map, 540)) for (const b of sekilas(c)) {
       if (Math.abs(b.ring[0]) > 540 || Math.abs(b.ring[1]) > 540) continue;
       g.beginPath();
       for (let i = 0; i < b.ring.length; i += 2) g.lineTo(b.ring[i], b.ring[i + 1]);

@@ -197,6 +197,10 @@ export class Cerita {
   constructor(d: LifeDeps, g: Game) { this.d = d; this.g = g; this.malam = new Malam(d, g); this.film = new Film(this); }
 
   get s() { return this.g.save.cerita; }
+  /** Teh Euis baru menitipkan antaran setelah Asep mengaduk dodol bersamanya (misi 3). Sebelum itu lapaknya hanya berjualan. */
+  get dodol(): boolean { return this.over || this.s.m > 2 || (this.s.m === 2 && this.s.s >= 2); }
+  /** Belum pernah melihat film pembukanya: ceritanya harus dimulai di stasiun, di mana pun pemain terakhir berada. */
+  get belum(): boolean { return this.s.m === 0 && this.s.s === 0 && !this.flag('film.0'); }
   get k() { return this.g.kriya; }
   /** Kuitansi yang sudah di tangan, 0-5. */
   get receipts(): number { return FRIENDS.filter((_, i) => this.flag(`k${i + 1}`)).length; }
@@ -297,7 +301,7 @@ export class Cerita {
     if (spot && !this.busy) hud.markers.set('cerita', { x: spot.x, z: spot.z, color: GOLD, label: spot.label }); else hud.markers.delete('cerita');
     // Dua penanda di titik yang sama bertumpuk dan tak terbaca.
     const stand = this.d.spots.dodol;
-    if (hud.markers.has('cerita') && Math.hypot(spot!.x - stand.x, spot!.z - stand.z) < 6) hud.markers.delete('dodol'); else if (!this.g.job) hud.markers.set('dodol', { x: stand.x, z: stand.z, color: '#ffb63d', label: 'Dodol Teh Euis' });
+    if (hud.markers.has('cerita') && Math.hypot(spot!.x - stand.x, spot!.z - stand.z) < 6) hud.markers.delete('dodol'); else if (!this.dodol) hud.markers.delete('dodol'); else if (!this.g.job) hud.markers.set('dodol', { x: stand.x, z: stand.z, color: '#ffb63d', label: 'Dodol Teh Euis' });
     if (this.g.job || this.g.life.event) return;
     const [title, text] = this.headline(), key = `${title}|${text}`;
     if (key === this.shown) return;

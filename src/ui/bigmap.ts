@@ -1,3 +1,4 @@
+import { sekilas } from '../../shared/petak.ts';
 import { ROUTE } from '../world/guide.ts';
 import type { MapData } from '../../shared/map-types.ts';
 import { byId, type Hud } from './hud.ts';
@@ -35,15 +36,6 @@ export class BigMap {
 
   constructor(hud: Hud, map: MapData, host: MapHost) {
     this.hud = hud; this.map = map; this.host = host;
-    const blocks = new Map<string, (typeof this.blocks)[number]>();
-    for (const { buildings } of Object.values(map.chunks)) for (const b of buildings) {
-      const bx = Math.floor(b.ring[0] / 500), bz = Math.floor(b.ring[1] / 500), k = `${bx},${bz}`;
-      let o = blocks.get(k);
-      if (!o) { blocks.set(k, o = { x: bx * 500 + 250, z: bz * 500 + 250, houses: new Path2D(), shops: new Path2D() }); this.blocks.push(o); }
-      const p = b.shop ? o.shops : o.houses;
-      for (let i = 0; i < b.ring.length; i += 2) if (i) p.lineTo(b.ring[i], b.ring[i + 1]); else p.moveTo(b.ring[0], b.ring[1]);
-      p.closePath();
-    }
     const reach = new Map<string, number>(), best = new Map<string, { text: string; x: number; z: number; angle: number; length: number }>();
     for (const r of [...map.roads].sort((a, b) => a.width - b.width)) {
       const path = new Path2D();
@@ -73,7 +65,21 @@ export class BigMap {
 
   get shown(): boolean { return !this.el.hidden; }
 
+  /** Tapak bangunan baru disusun saat peta pertama dibuka. */
+  private susun(): void {
+    if (this.blocks.length) return; const { map } = this;
+    const blocks = new Map<string, (typeof this.blocks)[number]>();
+    for (const c of Object.values(map.chunks)) for (const b of sekilas(c)) {
+      const bx = Math.floor(b.ring[0] / 500), bz = Math.floor(b.ring[1] / 500), k = `${bx},${bz}`;
+      let o = blocks.get(k);
+      if (!o) { blocks.set(k, o = { x: bx * 500 + 250, z: bz * 500 + 250, houses: new Path2D(), shops: new Path2D() }); this.blocks.push(o); }
+      const p = b.shop ? o.shops : o.houses;
+      for (let i = 0; i < b.ring.length; i += 2) if (i) p.lineTo(b.ring[i], b.ring[i + 1]); else p.moveTo(b.ring[0], b.ring[1]);
+      p.closePath();
+    }
+  }
   toggle(on = !this.shown): void {
+    if (on) this.susun();
     this.el.hidden = !on;
     byId('b-peta').setAttribute('aria-expanded', String(on));
     if (!on) return;

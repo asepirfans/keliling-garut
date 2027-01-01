@@ -275,8 +275,13 @@ export class Aksi {
 
   // --- Mode seru
   /** Mulai satu mode dari halaman depan atau dari HP. */
+  /** Tempat dan jam sebelum main cepat; dikembalikan saat pemain lanjut berkeliling. */
+  asal: { x: number; z: number; jam: number } | null = null;
+  /** Sedang main cepat, atau papan hasilnya masih terbuka. */
+  get main(): boolean { return !!this.arcade || this.shown; }
   play(id: Mode, course = this.upcoming.c): void {
     const { player, hud } = this.d;
+    if (!this.main) this.asal = { ...this.g.at, jam: this.d.atmosphere.hour };
     this.hideResult(); this.calmDown(); this.dropRace(); this.dropThief();
     if (player.vehicle) player.leave();
     const lv = id === 'balap' ? Math.max(COURSES.indexOf(course), 0) : this.level(id);

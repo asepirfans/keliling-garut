@@ -47,7 +47,7 @@ export class Music {
       f = (early ?? this.get(s)).then((b) => this.ctx!.decodeAudioData(b)).then((b) => { this.ready.set(s, b); return b; }).catch((e: unknown) => { this.files.delete(s); const n = (this.fails.get(s) ?? 0) + 1; this.fails.set(s, n); if (n === 2) console.warn(`Lagu ${s} tidak terbaca, diputar lewat elemen audio`, e); return null; });
       this.files.set(s, f);
       // Lagu utuh besar di memori; simpan tiga saja.
-      if (this.files.size > (hemat ? 2 : 4)) for (const k of this.files.keys()) if (k !== s && k !== this.want && k !== this.now?.song) { this.files.delete(k); this.ready.delete(k); break; }
+      if (this.files.size > (hemat ? 1 : 4)) for (const k of this.files.keys()) if (k !== s && k !== this.want && k !== this.now?.song) { this.files.delete(k); this.ready.delete(k); break; }
     }
     return f;
   }

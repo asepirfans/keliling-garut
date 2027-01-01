@@ -1,4 +1,5 @@
 /** Peta luar kota dalam bentuk padat: 37 ribu bangunan sekitar 1,5 MB, bukan 13 MB JSON. */
+import { Petak } from './petak.ts';
 import type { Building, Decor, DecorKind, Filler, MapData, Road } from './map-types.ts';
 
 export type Outside = Pick<MapData, 'chunks' | 'roads' | 'decor' | 'wires' | 'dashes' | 'places'> & NonNullable<MapData['luar']>;
@@ -55,27 +56,37 @@ export function pack(o: Outside, key: (x: number, z: number) => string): Uint8Ar
 export function unpack(buffer: ArrayBuffer, key: (x: number, z: number) => string): Outside {
   const size = new DataView(buffer).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(buffer, 4, size))) as Head, start = (4 + size + 3) & ~3;
   const u32 = (k: string) => new Uint32Array(buffer, start + h.parts[k][0], h.parts[k][1] / 4), i32 = (k: string) => new Int32Array(buffer, start + h.parts[k][0], h.parts[k][1] / 4), i16 = (k: string) => new Int16Array(buffer, start + h.parts[k][0], h.parts[k][1] / 2);
-  const b8 = new Uint8Array(buffer, start + h.parts.b8[0], h.parts.b8[1]), b32 = u32('b32'), b16 = i16('b16'), chunks: MapData['chunks'] = {}, label = new Map(h.labels);
+  const b8 = new Uint8Array(buffer, start + h.parts.b8[0], h.parts.b8[1]), b32 = u32('b32'), b16 = i16('b16'), chunks: MapData['chunks'] = {}, label = new Map(h.labels), awal = new Uint32Array(h.count), isi = new Map<string, number[]>();
+  const taruh = (k: string, i: number): void => { const l = isi.get(k); if (l) l.push(i); else isi.set(k, [i]); };
+  // Lewat pertama: hanya letak data tiap bangunan dan petaknya. Objeknya baru dibuat saat petaknya didatangi.
   for (let i = 0, p = 0; i < h.count; i++) {
-    const n = b8[i * 4 + 3], f = b8[i * 4 + 2], tall = b16[p++] / 100, ring = new Array<number>(n * 2);
-    let x = b32[i * 3 + 1] | 0, z = b32[i * 3 + 2] | 0, area = 0, cx = 0, cz = 0;
-    ring[0] = x / 100; ring[1] = z / 100;
-    for (let k = 1; k < n; k++) { x += b16[p++]; z += b16[p++]; ring[k * 2] = x / 100; ring[k * 2 + 1] = z / 100; }
+    awal[i] = p; const n = b8[i * 4 + 3], x0 = b32[i * 3 + 1] | 0, z0 = b32[i * 3 + 2] | 0; let x = 0, z = 0, area = 0, cx = 0, cz = 0, ux = 0, uz = 0; p++;
+    for (let k = 1; k <= n; k++) { if (k < n) { x += b16[p++]; z += b16[p++]; } else { x = 0; z = 0; } const c = (ux * z - x * uz) / 1e4; area += c / 2; cx += ((ux + x) / 100) * c; cz += ((uz + z) / 100) * c; ux = x; uz = z; }
+    p += Math.ceil(n / 8); taruh(key(x0 / 100 + cx / (area * 6 || 1), z0 / 100 + cz / (area * 6 || 1)), i);
+  }
+  const fill = h.parts.isi ? i16('isi') : new Int16Array(0);
+  for (let i = 0; i < fill.length; i += 5) taruh(key(fill[i] / 10, (fill[i + 1] - FILL_Z) / 10), -1 - i / 5);
+  const rumah = (n: number): Building => {
+    const i = n * 5, f = { x: fill[i] / 10, z: (fill[i + 1] - FILL_Z) / 10, rot: fill[i + 2] / 10000, w: ((fill[i + 3] + 32768) >> 8) / 10, d: ((fill[i + 3] + 32768) & 255) / 10 }, levels = fill[i + 4] & 7;
+    const b: Building = { id: `isi/${3000000 + n}`, type: 'house', h: levels * STOREY, levels, hSource: 'estimate', roof: n % 5 < 3 ? 'hip' : 'flat', area: Math.round(f.w * f.d), ring: footprint(f), walls: ['fbsb', 'fssb', 'fbss'][n % 3] };
+    if (fill[i + 4] & 8) b.shop = true;
+    return b;
+  };
+  const bangun = (i: number): Building => {
+    if (i < 0) return rumah(-1 - i);
+    let p = awal[i]; const n = b8[i * 4 + 3], f = b8[i * 4 + 2], tall = b16[p++] / 100, ring: number[] = [];
+    let x = b32[i * 3 + 1] | 0, z = b32[i * 3 + 2] | 0, area = 0;
+    ring.push(x / 100, z / 100);
+    for (let k = 1; k < n; k++) { x += b16[p++]; z += b16[p++]; ring.push(x / 100, z / 100); }
     let walls = '';
     for (let k = 0; k < n; k += 8) { const w = b16[p++]; for (let j = 0; j < 8 && k + j < n; j++) walls += WALL[(w >> (j * 2)) & 3]; }
-    for (let k = 0, j = n - 1; k < n; j = k++) { const ax = ring[j * 2] - ring[0], az = ring[j * 2 + 1] - ring[1], bx = ring[k * 2] - ring[0], bz = ring[k * 2 + 1] - ring[1], c = ax * bz - bx * az; area += c / 2; cx += (ax + bx) * c; cz += (az + bz) * c; }
+    for (let k = 0, j = n - 1; k < n; j = k++) { const ax = ring[j * 2] - ring[0], az = ring[j * 2 + 1] - ring[1], bx = ring[k * 2] - ring[0], bz = ring[k * 2 + 1] - ring[1]; area += (ax * bz - bx * az) / 2; }
     const b: Building = { id: `${f & 4 ? 'relation' : 'way'}/${b32[i * 3]}`, type: h.types[b8[i * 4]], h: tall, levels: b8[i * 4 + 1] || Math.round(tall / STOREY), hSource: SRC[(f >> 3) & 3], roof: f & 1 ? 'hip' : 'flat', area: Math.round(Math.abs(area)), ring, walls };
     if (f & 2) b.shop = true;
     if (label.has(i)) b.name = label.get(i);
-    (chunks[key(ring[0] + cx / (area * 6 || 1), ring[1] + cz / (area * 6 || 1))] ??= { buildings: [], trees: [] }).buildings.push(b);
-  }
-  const fill = h.parts.isi ? i16('isi') : new Int16Array(0);
-  for (let i = 0; i < fill.length; i += 5) {
-    const f = { x: fill[i] / 10, z: (fill[i + 1] - FILL_Z) / 10, rot: fill[i + 2] / 10000, w: ((fill[i + 3] + 32768) >> 8) / 10, d: ((fill[i + 3] + 32768) & 255) / 10 }, levels = fill[i + 4] & 7, n = i / 5;
-    const b: Building = { id: `isi/${3000000 + n}`, type: 'house', h: levels * STOREY, levels, hSource: 'estimate', roof: n % 5 < 3 ? 'hip' : 'flat', area: Math.round(f.w * f.d), ring: footprint(f), walls: ['fbsb', 'fssb', 'fbss'][n % 3] };
-    if (fill[i + 4] & 8) b.shop = true;
-    (chunks[key(f.x, f.z)] ??= { buildings: [], trees: [] }).buildings.push(b);
-  }
+    return b;
+  };
+  for (const [k, l] of isi) chunks[k] = new Petak(l, bangun);
   const r32 = u32('r32'), r16 = i16('r16'), roads: Road[] = [];
   for (let i = 0, p = 0; i < h.roads; i++) {
     const [part, kind, name, width, f, n] = r16.subarray(p, p + 6), pts = new Array<number>(n * 2);

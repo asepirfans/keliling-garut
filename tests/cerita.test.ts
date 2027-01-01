@@ -33,7 +33,7 @@ test('semua kalimat yang dipanggil cerita ada naskahnya', () => {
 });
 
 test('setiap orang punya badan, tekstur tajam, dan foto kontak seperlunya', () => {
-  for (const p of [...PEOPLE.map((q) => q.model), 'asep']) for (const f of [`${p}.glb`, `${p}.webp`, `${p}_n.webp`]) expect(existsSync(`public/models/warga/${f}`), f).toBe(true);
+  for (const p of [...PEOPLE.map((q) => q.model), 'asep']) for (const f of [`${p}.glb`, `${p}.ktx2`, `${p}_n.ktx2`]) expect(existsSync(`public/models/warga/${f}`), f).toBe(true);
   for (const m of Object.keys(fresh().hp.chat)) expect(existsSync(`public/foto/${m}.webp`), m).toBe(true);
 });
 

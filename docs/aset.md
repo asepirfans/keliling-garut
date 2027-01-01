@@ -104,3 +104,7 @@ Tata ruang di dalam bangunan adalah rekaan, termasuk masjid, stasiun, dan pendop
 | Siaran TV | Digambar dari kode di `src/world/acara.ts` | milik proyek | Acaranya fiktif |
 | Lari, pukul, tendang, lompat baru | CMU mocap: 09_02, 16_35, 13_17, 13_41, 14_01, 15_13, 49_05, 135_01, 135_04 | bebas dipakai | `tools/gerak/gerak2.py` |
 | Trayek angkot 10 Terminal Guntur-Leles-Kadungora dan warnanya | [Terminal Guntur](https://p2k.stekom.ac.id/ensiklopedia/Terminal_Guntur) | fakta | Titik berhenti dan tarif adalah perkiraan |
+
+## Tekstur padat (KTX2)
+
+Semua tekstur model dan permukaan kota disimpan sebagai KTX2 (Basis Universal ETC1S) supaya tetap padat di memori GPU; dibuat oleh `tools/ktx.ts` dengan `ktx2-encoder` (MIT). Bahan kota sebelum dipadatkan ada di `tools/tekstur/`. Pembukanya, `basis_transcoder` dari Basis Universal (Binomial LLC, Apache-2.0), ikut lewat paket three.js. Setelah menjalankan ulang `tools/optimize.ts`, `tools/chalidade/orang.ts`, atau `benda.ts`, jalankan `node tools/ktx.ts public`.

@@ -3,8 +3,9 @@ import { GLTFLoader, type GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 import { ambil, hemat } from './berkas.ts';
+import { ktx, ktxSiap } from './ktx.ts';
 
-const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).setKTX2Loader(ktx);
 const cache = new Map<string, Promise<GLTF>>();
 export const url = (file: string): string => `${import.meta.env.BASE_URL}${file}`;
 
@@ -12,7 +13,7 @@ export function loadGltf(file: string): Promise<GLTF> {
   let p = cache.get(file);
   if (!p) {
     // `parser` dilepas: ia menahan salinan semua data mentah.
-    p = ambil(`models/${file}`).then((b) => loader.parseAsync(b, '')).then((g) => { (g as { parser?: unknown }).parser = undefined; if (hemat) ringankan(g.scene); return g; }).catch((e: unknown) => {
+    p = Promise.all([ambil(`models/${file}`), ktxSiap()]).then(([b]) => loader.parseAsync(b, '')).then((g) => { (g as { parser?: unknown }).parser = undefined; if (hemat) ringankan(g.scene); return g; }).catch((e: unknown) => {
       cache.delete(file);
       throw new Error(`Gagal memuat model ${file}: ${e instanceof Error ? e.message : String(e)}`);
     });
@@ -23,8 +24,16 @@ export function loadGltf(file: string): Promise<GLTF> {
 
 /** Buang salinan gambar di memori begitu sudah sampai di kartu grafis. Jangan dipakai untuk gambar yang masih dibaca lagi. */
 export function lepas<T extends Texture>(t: T): T {
-  t.onUpdate = () => { const i = t.image as { width: number; height: number; depth?: number; close?: () => void; data?: unknown } | null; if (!i) return; const kosong = { width: i.width, height: i.height, depth: i.depth ?? 1, data: null }; t.source.dataReady = false; i.close?.(); t.image = kosong as never; t.onUpdate = null; };
+  t.onUpdate = () => { if ((t as { isCompressedTexture?: boolean }).isCompressedTexture) { for (const m of t.mipmaps as { data: Uint8Array }[]) m.data = new Uint8Array(0); t.source.dataReady = false; t.onUpdate = null; return; } const i = t.image as { width: number; height: number; depth?: number; close?: () => void; data?: unknown } | null; if (!i) return; const kosong = { width: i.width, height: i.height, depth: i.depth ?? 1, data: null }; t.source.dataReady = false; i.close?.(); t.image = kosong as never; t.onUpdate = null; };
   return t;
+}
+
+/** Bentuk ini tidak dibaca lagi setelah sampai di GPU: salinannya di memori dibuang, lihat `pelepas`. */
+export function sekali(g: BufferGeometry): void { g.computeBoundingSphere(); for (const a of [...Object.values(g.attributes), g.index]) if (a) (a as { sekali?: boolean }).sekali = true; }
+/** Dipasang sekali di renderer: buang isi atribut bertanda `sekali` begitu terunggah. */
+export function pelepas(renderer: { backend: unknown }): void {
+  const b = renderer.backend as Record<'createAttribute' | 'createIndexAttribute', (a: BufferAttribute & { sekali?: boolean }) => void>;
+  for (const k of ['createAttribute', 'createIndexAttribute'] as const) { const asli = b[k].bind(b); b[k] = (a) => { asli(a); if (a.sekali) a.array = new (a.array.constructor as Uint8ArrayConstructor)(0); }; }
 }
 
 /** Lepas semua gambar model ini, kecuali yang dipakai lebih dari satu tekstur. */

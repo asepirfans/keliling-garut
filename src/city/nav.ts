@@ -1,3 +1,4 @@
+import { sekilas, sekitar } from '../../shared/petak.ts';
 import type { Building, MapData } from '../../shared/map-types.ts';
 import type { RoadIndex } from './index.ts';
 import type { Solids } from '../world/solids.ts';
@@ -194,7 +195,7 @@ export class NavHub {
 
   constructor(map: MapData, solids: Solids, index: RoadIndex, near: (x: number, z: number) => Building[]) {
     this.solids = solids; this.index = index; this.near = near;
-    this.city = new Nav({ roads: map.roads.filter((r) => !r.out), buildings: Object.values(map.chunks).flatMap((c) => c.buildings).filter((b) => Math.max(Math.abs(b.ring[0]), Math.abs(b.ring[1])) < 700) }, solids);
+    this.city = new Nav({ roads: map.roads.filter((r) => !r.out), buildings: sekitar(map, 700).flatMap(sekilas).filter((b) => Math.max(Math.abs(b.ring[0]), Math.abs(b.ring[1])) < 700) }, solids);
   }
   /** Geser jendela luar kota kalau pemain sudah jauh dari pusatnya. Mengembalikan true kalau baru dibangun. */
   update(x: number, z: number, speed: number): boolean {

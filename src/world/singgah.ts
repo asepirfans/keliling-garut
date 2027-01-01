@@ -1,3 +1,4 @@
+import { sekilas, sekitar } from '../../shared/petak.ts';
 import { CanvasTexture, Color, Group, Mesh, MeshStandardNodeMaterial, PlaneGeometry, SRGBColorSpace, type Scene } from 'three/webgpu';
 import { attribute } from 'three/tsl';
 import type { MapData } from '../../shared/map-types.ts';
@@ -270,7 +271,7 @@ export class Singgah {
 
   /** Muka bangunan niaga yang warnanya khas: pita warna di atas tembok, tulisan, dan emperan bertiang. */
   facades(map: MapData): void {
-    const list = Object.values(map.chunks).flatMap((c) => c.buildings), find = (id: string) => list.find((b) => b.id === id);
+    const cari = new Set(['way/184511196', 'way/208671960']), list = sekitar(map, 3600).flatMap((c) => sekilas(c).filter((b) => cari.has(b.id))), find = (id: string) => list.find((b) => b.id === id);
     const fronts = (id: string, make: (k: Kit, l: Kit, w: number, h: number, n: number) => void): void => {
       const b = find(id); if (!b) return;
       const n = b.ring.length / 2, edges = Array.from({ length: n }, (_, i) => { const j = (i + 1) % n, ax = b.ring[i * 2], az = b.ring[i * 2 + 1], bx = b.ring[j * 2], bz = b.ring[j * 2 + 1], l = Math.hypot(bx - ax, bz - az); return { x: (ax + bx) / 2, z: (az + bz) / 2, l, yaw: Math.atan2((bz - az) / l, -(bx - ax) / l), f: b.walls[i] === 'f' }; }).filter((e) => e.l > 7);

@@ -63,15 +63,21 @@ export async function buka(b: ArrayBuffer): Promise<ArrayBuffer> {
   return pulihkan(new Uint8Array(await gunzip(new Uint8Array(b, 8))), v.getUint32(4, true)).buffer as ArrayBuffer;
 }
 const jalan = new Map<string, Promise<ArrayBuffer>>();
+/** Paling banyak enam berkas diunduh dan dibuka bersamaan: semuanya sekaligus membuat memori HP melonjak saat memuat. */
+let sibuk = 0; const antri: (() => void)[] = [];
+async function giliran<T>(f: () => Promise<T>): Promise<T> {
+  if (sibuk >= 6) await new Promise<void>((ok) => { antri.push(ok); }); else sibuk++;
+  try { return await f(); } finally { const n = antri.shift(); if (n) n(); else sibuk--; }
+}
 export function ambil(k: string): Promise<ArrayBuffer> {
   let p = jalan.get(k);
-  if (!p) { p = mentah(k).then(buka).finally(() => jalan.delete(k)); jalan.set(k, p); }
+  if (!p) { p = giliran(() => mentah(k).then(buka)).finally(() => jalan.delete(k)); jalan.set(k, p); }
   return p;
 }
 
 // --- Untuk papan "Kuota" di Setelan
 /** Yang tidak dipakai mode yang sedang berlaku. */
-const perlu = (k: string): boolean => (loadSettings().kuota === 'hemat' ? !/^audio\/[^/]+\.mp3$|^models\/warga\/(?!asep).*\.webp$|mobil_(suv|besar|kotak|boks)|pikap_terpal/.test(k) : !k.startsWith('audio/hemat/'));
+const perlu = (k: string): boolean => (loadSettings().kuota === 'hemat' ? !/^audio\/[^/]+\.mp3$|^models\/warga\/(?!asep).*\.ktx2$|mobil_(suv|besar|kotak|boks)|pikap_terpal/.test(k) : !k.startsWith('audio/hemat/'));
 export function simpanan(): { ada: number; kurang: number } { let ada = 0, kurang = 0; for (const v of isi.values()) ada += v.n; for (const [k, [h, n]] of Object.entries(daftar)) if (perlu(k) && isi.get(k)?.h !== h) kurang += n; return { ada, kurang }; }
 /** Unduh semua sisanya sekarang, mis. mumpung ada WiFi. */
 export async function unduhSemua(maju: (sisa: number) => void): Promise<boolean> {

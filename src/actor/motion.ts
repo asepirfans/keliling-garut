@@ -2,7 +2,7 @@ import { Quaternion, Vector3, type AnimationClip, type Object3D } from 'three/we
 
 export interface ClipInfo { speed: number; duration: number; move?: number[]; turn?: number[]; slope?: number; fly?: number[] }
 /** Klip yang sudah dicuplik rata 30 fps, supaya pose bisa dibaca di waktu mana pun tanpa AnimationMixer. */
-export interface Baked { n: number; duration: number; speed: number; rot: Float32Array; hip: Float32Array; contact: Uint8Array; phase0: number;
+export interface Baked { n: number; duration: number; speed: number; /** 16 bit per sumbu, dinormalkan lagi saat dicuplik. */ rot: Int16Array; hip: Float32Array; contact: Uint8Array; phase0: number;
   /** Kemiringan jalur klip (tangga); 0 = datar. Tinggi kaki di klip dihitung terhadap bidang miring ini. */
   slope: number; fly: number[] | null;
   /** Tinggi khas jari kaki saat menapak di klip ini (satuan tinggi pinggul). */
@@ -42,7 +42,7 @@ export class Motions {
 
   get(name: string): Baked {
     let b = this.baked.get(name);
-    if (!b) { b = this.bake(name); this.baked.set(name, b); }
+    if (!b) { b = this.bake(name); this.baked.set(name, b); this.clips.get(name)!.tracks.length = 0; } // cuplikannya sudah jadi, klip aslinya tidak dibaca lagi
     return b;
   }
 
@@ -85,7 +85,7 @@ export class Motions {
     }
     // Tinggi khas jari kaki selama menapak: nilai tengahnya, jadi tolakan ujung kaki tidak ikut dihitung.
     const plant = feet.flatMap((toe, s) => toe.filter((_, f) => contact[f] & (1 << s)).map((p) => p.y)).sort((a, b) => a - b);
-    return { low: plant[Math.floor(plant.length / 2)] ?? low, n, duration: info.duration, speed: info.speed, rot, hip, contact, phase0, slope, fly: info.fly ?? null };
+    return { rot: Int16Array.from(rot, (v) => Math.round(v * 32767)), low: plant[Math.floor(plant.length / 2)] ?? low, n, duration: info.duration, speed: info.speed, hip, contact, phase0, slope, fly: info.fly ?? null };
   }
 }
 
@@ -106,7 +106,7 @@ export class Pose {
     for (let j = 0; j < 3; j++) this.hip[j] += (p.hip[j] - this.hip[j]) * k;
   }
 }
-function nlerp(a: Float32Array, i: number, b: Float32Array, j: number, k: number, out: Float32Array, o: number): void {
+function nlerp(a: Float32Array | Int16Array, i: number, b: Float32Array | Int16Array, j: number, k: number, out: Float32Array, o: number): void {
   const s = a[i] * b[j] + a[i + 1] * b[j + 1] + a[i + 2] * b[j + 2] + a[i + 3] * b[j + 3] < 0 ? -k : k, r = 1 - k;
   const x = a[i] * r + b[j] * s, y = a[i + 1] * r + b[j + 1] * s, z = a[i + 2] * r + b[j + 2] * s, w = a[i + 3] * r + b[j + 3] * s, l = 1 / (Math.sqrt(x * x + y * y + z * z + w * w) || 1);
   out[o] = x * l; out[o + 1] = y * l; out[o + 2] = z * l; out[o + 3] = w * l;

@@ -1,4 +1,4 @@
-import { RenderPipeline, Vector3, type Node, type PerspectiveCamera, type Scene, type WebGPURenderer } from 'three/webgpu';
+import { AdditiveBlending, LinearSRGBColorSpace, NodeMaterial, RenderPipeline, Vector3, type Node, type PerspectiveCamera, type Scene, type WebGPURenderer } from 'three/webgpu';
 import { Fn, acesFilmicToneMapping, dot, float, fract, max, mix, pass, pow, saturate, screenCoordinate, screenSize, screenUV, sin, smoothstep, uniform, vec2, vec3, vec4 } from 'three/tsl';
 import { bloom } from 'three/addons/tsl/display/BloomNode.js';
 import { ao } from 'three/addons/tsl/display/GTAONode.js';
@@ -45,6 +45,8 @@ export class Look {
   private readonly scene: Scene;
   private readonly camera: PerspectiveCamera;
   private pipeline: RenderPipeline | null = null;
+  /** HP: semua digambar langsung ke layar, lihat `langsung`. */
+  langsung = false;
   private glow: ReturnType<typeof bloom> | null = null;
   private level = -9;
   style: Style = 'natural';
@@ -63,6 +65,7 @@ export class Look {
   setLevel(level: -1 | 0 | 1 | 2): void {
     if (level === this.level) return;
     this.level = level;
+    if (this.langsung) return;
     this.dispose();
     // Tingkat paling ringan juga melepas MSAA: empat cuplikan per titik paling mahal di GPU kecil.
     const scenePass = level < 0 ? pass(this.scene, this.camera, { samples: 0 }) : pass(this.scene, this.camera, { samples: 4 });
@@ -131,7 +134,7 @@ export class Look {
     this.ride = v ? { x: v.x, y: v.y + 0.85, z: v.z } : null;
     this.size = v ? Math.max(v.spec.half[2] + 0.25, 1.35) : 2;
   }
-  render(): void { const q = this.lensa; this.camera.updateMatrixWorld(); if (this.level >= 0) { lens(this.camera, q.focus, q.open, q.light, this.level > 0 || q.open > 0.01 ? q.contact : 0); follow(this.camera, this.amount, this.ride, this.size); } this.pipeline!.render(); }
+  render(): void { if (this.langsung) { this.camera.updateMatrixWorld(); this.renderer.render(this.scene, this.camera); return; } const q = this.lensa; this.camera.updateMatrixWorld(); if (this.level >= 0) { lens(this.camera, q.focus, q.open, q.light, this.level > 0 || q.open > 0.01 ? q.contact : 0); follow(this.camera, this.amount, this.ride, this.size); } this.pipeline!.render(); }
 
   private dispose(): void {
     for (const t of this.trash) t.dispose();
@@ -151,8 +154,8 @@ const tajamkan = (t: { sample(uv: Node<'vec2'>): Node<'vec4'> } & Node<'vec4'>, 
 })();
 const LUMA = vec3(0.2126, 0.7152, 0.0722);
 
-/** Cahaya linear menjadi gambar akhir. Diekspor supaya ikut tervalidasi di tes WebGPU. */
-export const grade = Fn(([hdr]: [Node<'vec3'>]) => {
+/** Cahaya linear menjadi warna layar (sRGB, 0-1), tanpa butiran film. `dasar` 0 untuk cahaya yang ditambahkan: tidak ikut mengangkat hitamnya. */
+const cetak = Fn(([hdr, dasar]: [Node<'vec3'>, Node<'float'>]) => {
   // Lampu keseimbangan putih: makin hangat, biru dan sedikit hijau ditahan sebelum tone mapping.
   const balance = mix(vec3(1), vec3(1.09, 0.97, 0.76), u.warmth);
   const film = vec3(acesFilmicToneMapping(hdr.mul(balance), u.exposure) as Node<'vec3'>);
@@ -164,10 +167,29 @@ export const grade = Fn(([hdr]: [Node<'vec3'>]) => {
   g.assign(max(mix(vec3(l), g, u.saturation.mul(float(1).sub(smoothstep(0.35, 0.85, rich).mul(0.28)))), vec3(0)));
   const mids = smoothstep(0.08, 0.35, l).mul(smoothstep(0.85, 0.45, l));
   g.addAssign(vec3(0.055, 0.004, -0.055).mul(mids).mul(u.warmth));
-  g.assign(u.floor.add(g.mul(u.ceil.sub(u.floor))));
+  g.assign(u.floor.mul(dasar).add(g.mul(u.ceil.sub(u.floor))));
   const d = screenUV.sub(0.5);
   g.mulAssign(float(1).sub(smoothstep(0.16, 0.62, dot(d, d).mul(1.35)).mul(u.vignette)));
+  return saturate(g);
+});
+/** Diekspor supaya ikut tervalidasi di tes WebGPU. */
+export const grade = Fn(([hdr]: [Node<'vec3'>]) => {
+  const g = vec3(cetak(hdr, float(1))).toVar(), l = dot(g, LUMA);
   const grain = fract(sin(dot(screenCoordinate.xy.add(env.time.mul(61).fract().mul(97)), vec2(12.9898, 78.233))).mul(43758.5453)).sub(0.5);
   g.addAssign(grain.mul(0.010).mul(float(1).sub(l.mul(0.6))));
   return vec4(pow(saturate(g), vec3(2.2)), 1);
 });
+
+/**
+ * Cara menggambar untuk GPU HP: tanpa kanvas perantara HDR. Tiap bahan langsung mengeluarkan warna jadi, jadi seluruh gambar selesai
+ * di dalam memori ubin GPU dan penghalus tepinya memakai bingkai layar 8-bit. Dipasang sekali sebelum bahan pertama dirakit.
+ */
+export function langsung(renderer: WebGPURenderer): void {
+  renderer.outputColorSpace = LinearSRGBColorSpace; // sudah berupa warna layar; jangan diubah lagi
+  const proto = NodeMaterial.prototype as unknown as { setupOutput(b: { renderer: WebGPURenderer }, o: Node<'vec4'>): Node<'vec4'> }, asli = proto.setupOutput;
+  proto.setupOutput = function (this: NodeMaterial, b, o) {
+    const r = asli.call(this, b, o); if (b.renderer.getRenderTarget() !== null || (this as { isShadowPassMaterial?: boolean }).isShadowPassMaterial) return r;
+    const tambah = this.blending === AdditiveBlending, rapat = this.transparent || this.alphaToCoverage;
+    return vec4(vec3(cetak(r.rgb, float(tambah ? 0 : 1))), rapat ? r.a : float(1)) as Node<'vec4'>;
+  };
+}

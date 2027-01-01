@@ -257,7 +257,7 @@ export class Hp {
       this.row(`Balapan: ${game.aksi.upcoming.c.name}`, `Hadiah juara ${rupiah(game.aksi.upcoming.c.prize)}. Motor dipinjami panitia`, () => { const n = game.aksi.upcoming; game.d2.hud.markers.set('tanda', { x: n.x, z: n.z, color: '#b98cff', label: `Start ${n.c.name}` }); game.reroute(); this.toggle(false); }),
       this.head('Mode seru'), ...MODES.map((m) => this.row(m.name, `${m.note}${game.save.aksi?.rekor?.[m.id] ? `. Rekor ${m.unit(game.save.aksi.rekor[m.id]!)}` : ''}`, () => { if (game.job) game.cancel('Pekerjaan dibatalkan.'); this.toggle(false); game.aksi.play(m.id); })), this.head('Pekerjaan lain'),
       this.row('Kurir kilat', `Empat paket, lawan waktu. Bintang terbaik ${this.s.kurir.best} dari 3`, () => { game.life.startCourier(); this.toggle(false); }),
-      this.row('Antar dodol Teh Euis', `Temui Teh Euis di lapaknya. Sudah ${this.s.misi.dodol} kali`),
+      !game.cerita.dodol ? null : this.row('Antar dodol Teh Euis', `Temui Teh Euis di lapaknya. Sudah ${this.s.misi.dodol} kali`),
       j ? this.row('Batalkan pekerjaan sekarang', { dodol: 'Mengantar dodol', ojek: 'Pesanan ojol', angkot: 'Narik angkot', kurir: 'Kurir kilat' }[j.kind], act(() => game.cancel('Pekerjaan dibatalkan.'))) : null,
       h('p', { className: 'info', textContent: `Gelar: ${game.life.status()} nama baik. Makin dikenal, ongkos makin tinggi.` }),
     ];

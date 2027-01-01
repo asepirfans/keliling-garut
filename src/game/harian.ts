@@ -7,7 +7,7 @@ const TASKS: { id: Tanda; need: number; text: string; pay: number; after?: numbe
   { id: 'gaspol', need: 1, text: 'Bikin combo x5 di motor', pay: 15000 }, { id: 'balap', need: 1, text: 'Menang satu balapan', pay: 25000 }, { id: 'copet', need: 1, text: 'Tangkap copet yang kabur', pay: 20000 }, { id: 'lolos', need: 1, text: 'Lolos dari kejaran patroli', pay: 15000 },
   { id: 'jajan', need: 2, text: 'Jajan 2 kali di gerobak', pay: 12000 }, { id: 'masak', need: 1, text: 'Masak di rumah sampai matang', pay: 12000 }, { id: 'domba', need: 1, text: 'Temukan 1 domba emas', pay: 20000 }, { id: 'swafoto', need: 2, text: 'Foto bareng 2 warga', pay: 12000 },
   { id: 'bola', need: 3, text: 'Ikut main bola, tendang 3 kali', pay: 12000 }, { id: 'tebak', need: 2, text: 'Menang 2 tebak-tebakan', pay: 15000 }, { id: 'numpang', need: 1, text: 'Naik angkot sebagai penumpang', pay: 12000 }, { id: 'gitar', need: 1, text: 'Main gitar satu lagu', pay: 8000 },
-  { id: 'dodol', need: 1, text: 'Antar dodol Teh Euis', pay: 15000 }, { id: 'jauh', need: 1, text: 'Sampai di Kadungora', pay: 25000, after: 4 },
+  { id: 'dodol', need: 1, text: 'Antar dodol Teh Euis', pay: 15000, after: 3 }, { id: 'jauh', need: 1, text: 'Sampai di Kadungora', pay: 25000, after: 4 },
 ];
 
 /** Tiga tantangan kecil yang berganti tiap hari di dalam permainan. */

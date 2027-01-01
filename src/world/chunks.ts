@@ -1,10 +1,12 @@
+import { Petak } from '../../shared/petak.ts';
+import { sekali } from '../core/assets.ts';
 import { Group, Mesh, type MeshStandardNodeMaterial, type Scene } from 'three/webgpu';
 import type { Building } from '../../shared/map-types.ts';
 import { boxOf } from '../player/collide.ts';
 import type { World } from './data.ts';
 import { Mesher, addBuildings, cityMaterial } from './buildings.ts';
 
-interface Chunk { cx: number; cz: number; group: Group | null; buildings: Building[] }
+interface Chunk { cx: number; cz: number; group: Group | null; petak: World['map']['chunks'][string]; readonly buildings: Building[] }
 
 /** Memasang chunk bangunan di sekitar pemain, dan melepas yang jauh. */
 export class ChunkManager {
@@ -20,7 +22,7 @@ export class ChunkManager {
     this.walls = cityMaterial(world.city);
     this.chunks = new Map(Object.entries(world.map.chunks).map(([key, c]) => {
       const [cx, cz] = key.split(',').map(Number);
-      return [key, { cx, cz, group: null, buildings: c.buildings }];
+      return [key, { cx, cz, group: null, petak: c, get buildings() { return c.buildings; } }];
     }));
   }
 
@@ -81,7 +83,7 @@ export class ChunkManager {
     if (c.buildings.length) {
       const g = ready ?? new Mesher();
       if (!ready) addBuildings(g, c.buildings, this.world.terrain);
-      const mesh = new Mesh(g.geometry(), this.walls);
+      const mesh = new Mesh(g.geometry(), this.walls); sekali(mesh.geometry);
       mesh.castShadow = mesh.receiveShadow = true;
       c.group.add(mesh);
     }
@@ -91,6 +93,6 @@ export class ChunkManager {
   private unload(c: Chunk): void {
     for (const o of c.group!.children) if (o instanceof Mesh) o.geometry.dispose();
     this.scene.remove(c.group!);
-    c.group = null;
+    c.group = null; if (c.petak instanceof Petak) { c.petak.lepas(); this.cells.clear(); }
   }
 }

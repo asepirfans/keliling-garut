@@ -1,3 +1,4 @@
+import { hemat } from './berkas.ts';
 import { Music } from './music.ts';
 import { Voice } from './voice.ts';
 
@@ -27,7 +28,9 @@ export class Sound {
     if (this.ctx) { void this.ctx.resume(); return; }
     // iPhone: tanpa ini suara ikut mati saat saklar senyapnya aktif.
     const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession; if (session) session.type = 'playback';
-    const ctx = new AudioContext();
+    let ctx: AudioContext;
+    // Lagu dibuka penuh ke memori; laju cuplik lebih rendah menghemat sepertiganya dan tidak terdengar bedanya di HP.
+    try { ctx = hemat ? new AudioContext({ sampleRate: 32000 }) : new AudioContext(); } catch { ctx = new AudioContext(); }
     // Setelah telepon masuk atau pindah aplikasi, browser menghentikan suara; hidupkan lagi pada sentuhan berikutnya.
     const wake = () => { if (!document.hidden && ctx.state !== 'running') void ctx.resume(); };
     for (const e of ['pointerdown', 'touchend', 'keydown'] as const) addEventListener(e, wake, { capture: true, passive: true });
@@ -38,7 +41,7 @@ export class Sound {
     // Hanya menahan puncak; setelan bawaannya menekan musik sampai separuh keras.
     const master = ctx.createDynamicsCompressor(); master.threshold.value = -7; master.knee.value = 6; master.ratio.value = 10; master.attack.value = 0.004; master.release.value = 0.16;
     this.out.connect(master).connect(ctx.destination);
-    this.muffle = ctx.createBiquadFilter(); this.muffle.type = 'lowpass'; this.muffle.frequency.value = 18000;
+    this.muffle = ctx.createBiquadFilter(); this.muffle.type = 'lowpass'; this.muffle.frequency.value = 15500;
     this.world = ctx.createGain(); this.world.connect(this.muffle).connect(this.out);
     this.music.attach(ctx, this.out);
     this.noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
@@ -115,7 +118,7 @@ export class Sound {
     if (!ctx || ctx.state !== 'running') return;
     this.music.update(false);
     const t = ctx.currentTime, l = ctx.listener;
-    this.muffle.frequency.setTargetAtTime(this.indoors ? 620 : 18000, t, 0.25);
+    this.muffle.frequency.setTargetAtTime(this.indoors ? 620 : 15500, t, 0.25);
     this.world.gain.setTargetAtTime(this.indoors ? 0.55 : 1, t, 0.25);
     if (l.positionX) {
       l.positionX.setTargetAtTime(s.x, t, 0.05); l.positionY.setTargetAtTime(s.y, t, 0.05); l.positionZ.setTargetAtTime(s.z, t, 0.05);

@@ -1,3 +1,4 @@
+import { sekilas } from '../../shared/petak.ts';
 import RAPIER from '@dimforge/rapier3d-compat';
 import type { Building, MapData } from '../../shared/map-types.ts';
 import type { Terrain } from '../../shared/heightfield.ts';
@@ -23,17 +24,17 @@ export class Physics {
   static async create(terrain: Terrain, map: MapData): Promise<Physics> {
     await RAPIER.init();
     const p = new Physics(terrain);
-    for (const [k, c] of Object.entries(map.chunks)) if (c.buildings.length) p.pending.set(k, c.buildings);
+    for (const [k, c] of Object.entries(map.chunks)) p.pending.set(k, c);
     p.stream(0, 0, 620, 9999);
     return p;
   }
 
-  private readonly pending = new Map<string, Building[]>();
+  private readonly pending = new Map<string, MapData['chunks'][string]>();
   private readonly built = new Map<string, RAPIER.Collider>();
   /** Dinding bangunan hanya ada di sekitar titik ini. */
   stream(x: number, z: number, r = 170, drop = 330, most = 999): void {
     for (const [k, c] of this.built) { const [a, b] = k.split(',').map(Number); if (Math.max(Math.abs(a * 100 + 50 - x), Math.abs(b * 100 + 50 - z)) > drop) { this.world.removeCollider(c, false); this.built.delete(k); } }
-    for (let a = Math.floor((x - r) / 100); a <= Math.floor((x + r) / 100); a++) for (let b = Math.floor((z - r) / 100); b <= Math.floor((z + r) / 100); b++) { const k = `${a},${b}`, l = this.pending.get(k); if (l && !this.built.has(k)) { if (most-- <= 0) return; this.built.set(k, this.walls(l)); } }
+    for (let a = Math.floor((x - r) / 100); a <= Math.floor((x + r) / 100); a++) for (let b = Math.floor((z - r) / 100); b <= Math.floor((z + r) / 100); b++) { const k = `${a},${b}`, l = this.pending.get(k); if (l && !this.built.has(k)) { const b = sekilas(l); if (!b.length) { this.pending.delete(k); continue; } if (most-- <= 0) return; this.built.set(k, this.walls(b)); } }
   }
 
   private walls(buildings: Building[]): RAPIER.Collider {

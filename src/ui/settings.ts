@@ -20,18 +20,25 @@ export const PRESETS: Record<Quality, Preset> = {
 const KEY = 'garut-3d';
 /** Hemat: hanya mengunduh yang dibutuhkan, lagu versi kecil, tanpa tekstur wajah halus. */
 export type Kuota = 'hemat' | 'penuh';
-export interface Settings { quality: Quality; kuota: Kuota; /** Kualitas diatur sendiri menurut kelancaran; `tangga` = anak tangga terakhir yang cocok. */ auto: boolean; tangga2: number; /** Batas atas tangga setelah pernah ditutup paksa. */ atas: number; fps: 30 | 60; volume: number; style: Style; strength: number; brightness: number; music: boolean; musicVolume: number; blur: boolean; pantul: boolean; rute: Rute; sinema: boolean; darah: boolean }
+export interface Settings { versi: number; quality: Quality; kuota: Kuota; /** Kualitas diatur sendiri menurut kelancaran; `tangga` = anak tangga terakhir yang cocok. */ auto: boolean; tangga2: number; /** Batas atas tangga setelah pernah ditutup paksa. */ atas: number; fps: 30 | 60; volume: number; style: Style; strength: number; brightness: number; music: boolean; musicVolume: number; blur: boolean; pantul: boolean; rute: Rute; sinema: boolean; darah: boolean }
 
+/** Batas titik gambar tiap tingkat (juta). Layar laptop rapat atau lebar tidak lagi membuat GPU menggambar dua kali lipat. */
+const LUAS: Record<Quality, number> = { ringan: 0.9, low: 1.3, medium: 1.8, high: 3.7 };
+export const batas = (q: Quality, lebar: number, tinggi: number): number => Math.sqrt((LUAS[q] * 1e6) / Math.max(lebar * tinggi, 1));
+
+/** Naik saat bawaan grafis berubah: setelan grafis HP dari versi lama dikembalikan ke bawaan baru, sekali. */
+const VERSI = 2;
 export function loadSettings(): Settings {
-  const base: Settings = { atas: 0, kuota: matchMedia('(pointer: coarse)').matches || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData ? 'hemat' : 'penuh', auto: true, tangga2: matchMedia('(pointer: coarse)').matches ? AWAL.sentuh : AWAL.komputer, quality: matchMedia('(pointer: coarse)').matches ? 'low' : 'medium', fps: 60, volume: 0.8, style: 'natural', strength: 1, brightness: 1, music: true, musicVolume: 0.7, blur: true, pantul: true, rute: 'otomatis', sinema: true, darah: true };
+  const base: Settings = { atas: matchMedia('(pointer: coarse)').matches ? AWAL.sentuh : 0, kuota: matchMedia('(pointer: coarse)').matches || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData ? 'hemat' : 'penuh', auto: true, tangga2: matchMedia('(pointer: coarse)').matches ? AWAL.sentuh : AWAL.komputer, quality: matchMedia('(pointer: coarse)').matches ? 'low' : 'medium', fps: matchMedia('(pointer: coarse)').matches ? 30 : 60, versi: VERSI, volume: 0.8, style: 'natural', strength: 1, brightness: 1, music: true, musicVolume: 0.7, blur: true, pantul: true, rute: 'otomatis', sinema: true, darah: true };
   try {
     const s = JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Settings>;
     if (s.quality && s.quality in PRESETS) base.quality = s.quality;
     if (s.kuota === 'hemat' || s.kuota === 'penuh') base.kuota = s.kuota;
+    const lama = s.versi !== VERSI && matchMedia('(pointer: coarse)').matches;
     if (s.auto === false) base.auto = false;
-    if (typeof s.tangga2 === 'number' && TANGGA[s.tangga2]) base.tangga2 = s.tangga2;
-    if (typeof s.atas === 'number' && TANGGA[s.atas]) base.atas = s.atas;
-    if (s.fps === 30) base.fps = 30;
+    if (!lama && typeof s.tangga2 === 'number' && TANGGA[s.tangga2]) base.tangga2 = s.tangga2;
+    if (!lama && typeof s.atas === 'number' && TANGGA[s.atas]) base.atas = s.atas;
+    if (!lama && (s.fps === 30 || s.fps === 60)) base.fps = s.fps;
     if (s.style && ['natural', 'hangat', 'dingin'].includes(s.style)) base.style = s.style;
     for (const k of ['strength', 'brightness'] as const) if (typeof s[k] === 'number') base[k] = Math.min(Math.max(s[k], 0.6), 1.4);
     if (typeof s.musicVolume === 'number') base.musicVolume = Math.min(Math.max(s.musicVolume, 0), 1);

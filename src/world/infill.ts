@@ -1,3 +1,4 @@
+import { sekilas, sekitar } from '../../shared/petak.ts';
 import { chunkKey, type Building, type MapData } from '../../shared/map-types.ts';
 import { pushOut } from '../player/collide.ts';
 
@@ -12,7 +13,7 @@ export function infill(map: MapData, reserved: (x: number, z: number) => boolean
   const grid = new Map<string, Building[]>();
   const add = (b: Building) => { for (let i = 0; i < b.ring.length; i += 2) { const k = `${Math.floor(b.ring[i] / 40)},${Math.floor(b.ring[i + 1] / 40)}`, a = grid.get(k); if (!a) grid.set(k, [b]); else if (!a.includes(b)) a.push(b); } };
   const near = (x: number, z: number) => { const o: Building[] = []; for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) o.push(...(grid.get(`${Math.floor(x / 40) + i},${Math.floor(z / 40) + j}`) ?? [])); return o; };
-  for (const c of Object.values(map.chunks)) c.buildings.forEach(add);
+  for (const c of sekitar(map, map.playRadius)) sekilas(c).forEach(add);
   const roads = map.roads.filter((r) => !r.out).flatMap((r) => { const o: number[][] = []; for (let i = 2; i < r.pts.length; i += 2) o.push([...r.pts.slice(i - 2, i + 2), r.foot ? r.width / 2 + 0.6 : r.width / 2 + 1.7]); return o; });
   const onRoad = (x: number, z: number) => roads.some(([ax, az, bx, bz, w]) => { const dx = bx - ax, dz = bz - az, t = Math.min(Math.max(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1), 0), 1); return (x - ax - t * dx) ** 2 + (z - az - t * dz) ** 2 < w * w; });
   let seed = 4241, n = 0;

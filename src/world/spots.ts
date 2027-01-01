@@ -1,3 +1,4 @@
+import { sekilas, sekitar } from '../../shared/petak.ts';
 import { roadIndex } from '../city/index.ts';
 import type { Building, MapData } from '../../shared/map-types.ts';
 import { pushOut } from '../player/collide.ts';
@@ -38,7 +39,7 @@ export function makeSpots(map: MapData, near: Near, roomy?: (x: number, z: numbe
   for (let i = 0; i < d.length; i += 3) if (Math.hypot(d[i] - plaza.x, d[i + 1] - plaza.z) < Math.hypot(d[at] - plaza.x, d[at + 1] - plaza.z)) at = i;
   const yaw = d[at + 2];
   // Kos: rumah tinggal terdekat di sebelah timur alun-alun.
-  const homes = Object.values(map.chunks).flatMap((c) => c.buildings).filter((b) => Math.max(Math.abs(b.ring[0]), Math.abs(b.ring[1])) < 480 && !b.shop && b.area > 60 && b.area < 220 && b.type === 'yes');
+  const homes = sekitar(map, 480).flatMap(sekilas).filter((b) => Math.max(Math.abs(b.ring[0]), Math.abs(b.ring[1])) < 480 && !b.shop && b.area > 60 && b.area < 220 && b.type === 'yes');
   const kos = homes.map((b) => ({ x: b.ring[0], z: b.ring[1] })).sort((a, b) => Math.hypot(a.x - plaza.x - 70, a.z - plaza.z) - Math.hypot(b.x - plaza.x - 70, b.z - plaza.z))[0];
   const named = ['Jalan Siliwangi', 'Jalan Guntur', 'Jalan Pramuka', 'Jalan Cikuray', 'Jalan Bank'];
   const stops = named.flatMap((name) => {

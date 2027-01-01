@@ -58,7 +58,7 @@ export function spans(roads: Road[]): { pts: number[]; w: number }[] {
 
 /** Gabungkan seluruh kota dan jalur Tarogong, Leles, Kadungora ke peta pusat kota. */
 export function join(map: MapData, out: Outside): void {
-  for (const [k, c] of Object.entries(out.chunks)) (map.chunks[k] ??= { buildings: [], trees: [] }).buildings.push(...c.buildings);
+  for (const [k, c] of Object.entries(out.chunks)) if (map.chunks[k]) map.chunks[k].buildings.push(...c.buildings); else map.chunks[k] = c;
   const span = new Set(out.spans);
   for (const r of map.roads) if (span.has(r.id)) r.bridge = true;
   for (const r of out.roads) { r.out = true; map.roads.push(r); }

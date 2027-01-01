@@ -132,13 +132,13 @@ export class Game {
   start(): void {
     const { hud, spots } = this.d;
     hud.markers.set('kos', { ...spots.kos, color: HOME, label: 'Rumah Asep' });
-    hud.markers.set('dodol', { ...spots.dodol, color: ORDER, label: 'Dodol Teh Euis' });
+    if (this.cerita.dodol) hud.markers.set('dodol', { ...spots.dodol, color: ORDER, label: 'Dodol Teh Euis' });
     this.life.start(); this.aksi.start();
     this.cerita.start();
   }
 
   idle(): void {
-    this.d.hud.markers.set('dodol', { ...this.d.spots.dodol, color: ORDER, label: 'Dodol Teh Euis' });
+    if (this.cerita.dodol) this.d.hud.markers.set('dodol', { ...this.d.spots.dodol, color: ORDER, label: 'Dodol Teh Euis' });
     this.cerita.refresh();
   }
 
@@ -207,7 +207,7 @@ export class Game {
     const craft = this.kriya.target(x, z);
     if (craft) return craft;
     const near = (p: { x: number; z: number }, r: number) => Math.hypot(p.x - x, p.z - z) < r;
-    if (near(spots.dodol, 3) && !this.cerita.repot) return { text: j?.kind === 'dodol' ? 'Tanya Teh Euis' : 'Bicara dengan Teh Euis', run: () => this.dodolStand() };
+    if (near(spots.dodol, 3) && !this.cerita.repot && (this.cerita.s.m > 0 || this.cerita.over)) return { text: j?.kind === 'dodol' ? 'Tanya Teh Euis' : 'Bicara dengan Teh Euis', run: () => this.dodolStand() };
     if (j?.kind === 'dodol') {
       const s = j.stops.find((q) => !q.done && near(q, 3));
       if (s) return { text: `Serahkan dodol ke ${s.name}`, run: () => this.deliver(s) };
@@ -303,6 +303,12 @@ export class Game {
     const j = this.job;
     if (j?.kind === 'dodol') { this.talk(p, 'Teh Euis', own('misi.tanya')); return; }
     if (j) { this.talk(p, 'Teh Euis', own('misi.sibuk')); return; }
+    if (!this.cerita.dodol) {
+      this.talk(p, 'Teh Euis', own('misi.jajan'), [
+        { text: `Beli dodol ${rupiah(10000)}`, run: () => this.eat(10000, 0.3, 0, 'dodol', p, () => this.life.taste(DISHES[7])) }, { text: 'Nanti saja, Teh', run: () => undefined },
+      ]);
+      return;
+    }
     // Di tengah cerita Teh Euis baru saja mengaduk bersama Asep: jangan menyapa seperti baru bertemu.
     const kisah = this.cerita.mission?.title === 'Ngaduk Dodol' && this.cerita.s.s === 2;
     this.talk(p, 'Teh Euis', kisah ? own('m2.antar') : this.save.misi.dodol || this.cerita.s.m > 0 || this.cerita.over ? own('misi.1') : own('misi.0'), [
@@ -377,7 +383,7 @@ export class Game {
   persist(): void {
     if (this.cerita?.film.on) return; // letak dan jam sedang dipinjam film pembuka
     const { atmosphere } = this.d, { x, z } = this.at;
-    if (!this.save.mulai) { store(this.save); return; } // baru main dari halaman depan: tingkat dan rekor tetap disimpan, letaknya tidak
+    if (!this.save.mulai || this.aksi.main) { store(this.save); return; } // main cepat: tingkat dan rekor disimpan, tempat dan jam ceritanya tidak berubah
     Object.assign(this.save, { jam: atmosphere.hour, x: Math.round(x), z: Math.round(z) });
     store(this.save);
   }

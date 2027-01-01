@@ -17,7 +17,7 @@ import { RoadGraph } from './city/roads.ts';
 import { ROUTES, Traffic, type Obstacle } from './city/traffic.ts';
 import { DelmanCrew } from './city/delman.ts';
 import { loadHorse } from './city/horse.ts';
-import { loadProp, loadVehicle } from './core/assets.ts';
+import { loadProp, loadVehicle, pelepas } from './core/assets.ts';
 import type { Song } from './core/music.ts';
 import { Sound } from './core/audio.ts';
 import { env } from './core/env.ts';
@@ -65,16 +65,17 @@ import { Tabrak } from './game/tabrak.ts';
 import { Kantuk } from './game/kantuk.ts';
 import { Satwa } from './world/satwa.ts';
 import { Title } from './ui/title.ts';
+import { kenali } from './core/ktx.ts';
 import { bekasJatuh, denyut } from './core/denyut.ts';
 import { bungkus, pasangMiring, penuh, tegak } from './ui/miring.ts';
 import { hapusSimpanan, hemat, pakai, simpanan, unduhSemua } from './core/berkas.ts';
-import { PRESETS, rasio, loadSettings, saveSettings, type Quality } from './ui/settings.ts';
+import { PRESETS, batas, rasio, loadSettings, saveSettings, type Quality } from './ui/settings.ts';
 import { Rider } from './vehicle/rider.ts';
 import { Atmosphere } from './world/atmosphere.ts';
 import { DOORS, estimateView } from './world/buildings.ts';
 import { ChunkManager } from './world/chunks.ts';
 import { loadWorld } from './world/data.ts';
-import { Look, type Style } from './world/look.ts';
+import { langsung, Look, type Style } from './world/look.ts';
 import { createGround } from './world/ground.ts';
 import { Shelter } from './world/shelter.ts';
 import { Solids } from './world/solids.ts';
@@ -114,15 +115,20 @@ const TOTAL = 5;
 /** Layar muat tanpa kata-kata: hanya gambar, logo, dan garis kemajuan. Pembaca layar tetap mendapat angkanya. */
 const stage = (): void => { const n = Math.round((Math.min(done, TOTAL) / TOTAL) * 100), bar = byId('loading-isi'); bar.style.width = `${Math.max(n, 4)}%`; bar.parentElement!.setAttribute('aria-valuenow', String(n)); };
 stage();
+/** Lepaskan utas sebentar di antara tahap memuat: layar bergerak dan sampah memori tahap sebelumnya sempat dibuang. */
+const napas = (): Promise<void> => new Promise((ok) => { setTimeout(ok, 12); });
 function progress<T>(job: Promise<T>): Promise<T> { return job.then((v) => { done++; stage(); return v; }); }
 
 async function start(): Promise<void> {
   const params = new URLSearchParams(location.search);
-  const sentuh = matchMedia('(pointer: coarse)').matches;
+  const sentuh = matchMedia('(pointer: coarse)').matches, awalan = loadSettings();
+  // HP digambar langsung ke layar, kecuali pemain sendiri memilih Sedang atau Tinggi.
+  const direct = (sentuh && (awalan.auto || !['medium', 'high'].includes(awalan.quality))) || params.has('langsung');
   // Di HP dipakai WebGL 2: WebGPU di banyak HP masih sering ditutup paksa oleh pengandarnya.
   const webgl = params.has('webgl') || sessionFlag() || (sentuh && !params.has('webgpu'));
   const canvas = byId<HTMLCanvasElement>('view');
-  const renderer = new WebGPURenderer({ canvas, antialias: false, reversedDepthBuffer: true, forceWebGL: webgl });
+  const renderer = new WebGPURenderer({ canvas, antialias: direct, alpha: !direct, reversedDepthBuffer: true, forceWebGL: webgl });
+  if (direct) langsung(renderer);
   if (!webgl) {
     const reportLoss = renderer.onDeviceLost;
     renderer.onDeviceLost = (info: Parameters<typeof reportLoss>[0]) => { reportLoss.call(renderer, info); fallBack(); };
@@ -131,7 +137,7 @@ async function start(): Promise<void> {
   }
   const [world, models, motor, mpv, hatch, angkot, pikap, cart0, pony] = await Promise.all([
     progress(Promise.all([loadWorld(), loadSky(), loadPhotoSky(), loadGrit()]).then(([w]) => w)), progress(loadDecorModels()),
-    loadVehicle('motor'), loadVehicle('mobil_keluarga'), loadVehicle('mobil_lcgc'), loadVehicle('angkot'), loadVehicle('pikap_bak'), loadProp('delman'), loadHorse(), renderer.init(),
+    loadVehicle('motor'), loadVehicle('mobil_keluarga'), loadVehicle('mobil_lcgc'), loadVehicle('angkot'), loadVehicle('pikap_bak'), loadProp('delman'), loadHorse(), renderer.init().then(() => { kenali(renderer); pelepas(renderer); }),
   ]);
   const [matic, bebek, sport, patroli] = await Promise.all(['matic', 'bebek', 'sport', 'patroli'].map((n) => loadVehicle(`motor_${n}`)));
   const { map, terrain } = world;
@@ -151,10 +157,11 @@ async function start(): Promise<void> {
   const scene = new Scene();
   const camera = new PerspectiveCamera(58, 1, 0.12, 45000);
   const atmosphere = new Atmosphere(scene);
-  const look = new Look(renderer, scene, camera);
+  const look = new Look(renderer, scene, camera); look.langsung = direct;
   atmosphere.hour = save.jam;
   atmosphere.setLamps(preset().lamps);
   scene.add(createGround(world));
+  await napas();
   const chunks = new ChunkManager(world, scene);
   const near = (x: number, z: number) => chunks.close(x, z);
   const height = (x: number, z: number) => terrain.height(x, z);
@@ -162,14 +169,18 @@ async function start(): Promise<void> {
   label(map);
   const physics = await progress(Physics.create(terrain, map));
   const decor = new Decor(map, terrain, physics, scene, models, true);
+  await napas();
   const shelter = new Shelter(map, terrain), solids = new Solids(map, terrain);
   shelter.onCover = (c) => physics.veil(c.x, c.y + 0.1, c.z, c.cos, c.sin, c.hx, c.hz);
   for (const c of shelter.covers) shelter.onCover(c);
   shelter.stream(0, 0, 420, 999);
+  await napas();
   const landmarks = new Landmarks(scene, terrain, physics, solids, world.city);
   await landmarks.create(decorated);
   const cover = { top: (x: number, z: number) => shelter.top(x, z), ground: height };
+  await napas();
   const luar = new Luar(scene, world);
+  await napas();
   const graph = new RoadGraph(map.roads, (x, z) => Math.hypot(x, z) < map.playRadius - 8 || luar.inside(x, z) || luar.gap(x, z) < 230);
   const sound = new Sound();
   sound.volume = settings.volume;
@@ -187,13 +198,16 @@ async function start(): Promise<void> {
   const receivers = ([[2, 'masjid'], [0, 'stasiun'], [4, 'pendopo']] as const).flatMap(([person, id]) => { const p = map.places.find((q) => q.id === id); return p ? [{ person, ...side(p.x, p.z) }] : []; });
   /** Titik kosong di luar kota: tidak kena rumah, perabot, atau aspal. */
   const vacant = (x: number, z: number, m: number) => { const [a, b] = solids.push(x, z, m), [c, d] = pushOut(x, z, m, near(x, z)); return Math.hypot(a - x, b - z) + Math.hypot(c - x, d - z) < 0.01 && !luar.nearRoad(x, z, m); };
+  await napas();
   const singgah = new Singgah(scene, map, world.city, physics, solids, luar, height, vacant);
   const jalanan = new Jalanan(scene, map, terrain, world.city, physics, solids, luar, graph, vacant);
+  await napas();
   const index = roadIndex(map), nav = new NavHub(map, solids, index, (x, z) => chunks.near(x, z));
   const axis = (x: number, z: number) => { let best = 90, out: { x: number; z: number; yaw: number; w: number } | null = null; for (const { road: q, i } of index.near(x, z, 90)) { if (q.foot || q.bridge || q.width < 5) continue; const d = away(q, i, x, z); if (d < best) { best = d; const ax = q.pts[i - 2], az = q.pts[i - 1], dx = q.pts[i] - ax, dz = q.pts[i + 1] - az, t = Math.min(Math.max(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1), 0), 1); out = { x: ax + dx * t, z: az + dz * t, yaw: Math.atan2(dx, dz), w: q.width }; } } return out; };
   singgah.town(map, axis, vacant); singgah.facades(map);
   const sentra = findSentra(map, { height, clear: vacant, road: (x, z) => nav.isRoad(x, z) || luar.nearRoad(x, z, 0.4), side, dodol: spots.dodol });
   singgah.crafts(sentra);
+  await napas();
   const posts = makePosts(map, spots, receivers, (x, z) => (luar.inside(x, z) && Math.max(Math.abs(x), Math.abs(z)) > 520 ? !vacant(x, z, 0.5) : nav.blocked(x, z) || nav.isRoad(x, z)), singgah.stalls, sentra);
   const crowd = new Crowd(nav, terrain, scene, near, posts, solids, shelter);
   const [model] = await Promise.all([progress(loadModel('asep', 'm', 0.935)), progress(crowd.load())]);
@@ -204,6 +218,7 @@ async function start(): Promise<void> {
   const player = new Player(actor, camera, input, physics, terrain, sound, near, onRoad, (x, z) => (isRoom(x) ? 0 : solids.floor(x, z)), (x, y, z) => shelter.exposed(x, y, z));
   player.beyond = (x, z) => luar.inside(x, z);
   player.separate = (x, z, r) => (isRoom(x) ? { x: 0, z: 0 } : crowd.separate(x, z, r));
+  await napas();
   const traffic = new Traffic(graph, { motor, mpv, hatch, angkot, pikap, delman: { parts: cart0, source: motor.source } }, physics, { height: (x, z) => solids.ramp(x, z) }, scene, (kind) => (kind === 'delman' ? new DelmanCrew(pony, crowd.actor(10), scene, (at) => sound.clop(at.x, at.y, at.z)) : new Rider(crowd.actor(traffic.star ?? RIDERS[Math.floor(Math.random() * RIDERS.length)]), scene)));
   traffic.bikes = { matic, bebek, sport, patroli, keluarga: mpv, lcgc: hatch, bak: pikap };
   // Bentuk mobil lain menyusul setelah permainan jalan, supaya unduhan awal kecil.
@@ -367,7 +382,7 @@ async function start(): Promise<void> {
   const smoky = carts.filter((c) => ['sate', 'basoaci', 'cuanki', 'burayot'].includes(c.dish.id)).map((c): Source => ({ x: c.x, y: height(c.x, c.z) + 1.05, z: c.z, kind: c.dish.id === 'sate' ? 'asap' : 'uap', vx: 0, vz: 0, amount: 1 }));
   const wornModel = () => (save.baju === 'asep' ? 'asep' : `asep_${save.baju}`);
   const resize = () => {
-    renderer.setPixelRatio(Math.min(devicePixelRatio, rasio(settings.auto ? TANGGA[penjaga.at].q : settings.quality, sentuh)) * (settings.auto ? TANGGA[penjaga.at].skala : 1));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, rasio(settings.auto ? TANGGA[penjaga.at].q : settings.quality, sentuh), batas(settings.auto ? TANGGA[penjaga.at].q : settings.quality, innerWidth, innerHeight)) * (settings.auto ? TANGGA[penjaga.at].skala : 1));
     renderer.setSize(innerWidth, innerHeight, false);
     camera.aspect = innerWidth / innerHeight;
     camera.updateProjectionMatrix();
@@ -375,7 +390,7 @@ async function start(): Promise<void> {
   };
   const applyQuality = () => {
     const p = preset();
-    spion.every = p.look < 0 ? 9 : p.look === 0 ? 5 : p.look === 1 ? 2 : 1; atmosphere.selang = p.look > 1 ? 1 : p.look > 0 ? 2 : 3;
+    spion.every = direct ? 0 : p.look < 0 ? 9 : p.look === 0 ? 5 : p.look === 1 ? 2 : 1; atmosphere.selang = p.look > 1 ? 1 : p.look > 0 ? 2 : 3;
     chunks.radius = p.chunkRadius;
     crowd.walkers = p.walkers;
     crowd.actors = p.actors;
@@ -504,15 +519,22 @@ async function start(): Promise<void> {
     tick++;
   };
   /** Mulai bermain dari halaman depan. */
+  let sudah = false;
   const begin = async (baru: boolean, mode: Mode | null = null): Promise<void> => {
-    if (baru) { const s = cerita.place('stasiun'); Object.assign(save, fresh(), { x: s.x + 3, z: s.z + 1 }); }
+    // Cerita yang belum pernah dibuka selalu mulai dari turun kereta, walau sebelumnya sudah main cepat. Tingkat dan rekor main cepat tetap.
+    const awal = baru || (!mode && cerita.belum);
+    if (awal) {
+      const s = cerita.place('stasiun'), isi = fresh(), lama = save as unknown as Record<string, unknown>;
+      if (baru || !save.mulai) { for (const k of Object.keys(lama)) if (k !== 'aksi') delete lama[k]; Object.assign(save, isi, save.aksi ? { aksi: save.aksi } : {}); }
+      Object.assign(save, { x: s.x + 3, z: s.z + 1, jam: isi.jam });
+    }
     if (!mode) save.mulai = true;
     title.leave(camera);
-    void crowd.rest().then(more).then(() => { if (!hemat) satwa.load(); });
-    atmosphere.hour = save.jam;
+    if (!sudah) void crowd.rest().then(more).then(() => { if (!hemat) satwa.load(); });
+    sudah = true; atmosphere.hour = save.jam;
     actor.root.visible = true;
     // Simpanan lama bisa berada di tanah yang sekarang sudah ada rumahnya.
-    { const [a, b] = player.push(save.x, save.z, 0.55, null as never); if (!baru && Math.hypot(a - save.x, b - save.z) > 0.12) { const s = side(save.x, save.z); save.x = s.x; save.z = s.z; } }
+    { const [a, b] = player.push(save.x, save.z, 0.55, null as never); if (!awal && Math.hypot(a - save.x, b - save.z) > 0.12) { const s = side(save.x, save.z); save.x = s.x; save.z = s.z; } }
     player.place(save.x, save.z, Math.PI / 2);
     player.camYaw = Math.PI / 2;
     chunks.update(player.position.x, player.position.z, 200);
@@ -526,8 +548,8 @@ async function start(): Promise<void> {
     canvas.focus();
     if (mode) { game.aksi.play(mode); return; }
     if (save.cerita.m === 0 && save.cerita.s === 0) { const c = cerita.cartAt(); actor.yaw = player.camYaw = Math.atan2(c.x - player.position.x, c.z - player.position.z); }
-    setTimeout(() => { if (baru) cerita.opening(); else cerita.recap(); }, 1400);
-    if (baru) setTimeout(() => hud.toast(input.touch ? 'Geser sisi kiri untuk jalan, sisi kanan untuk melihat.' : 'WASD jalan, E bicara dan masuk pintu, M peta, Tab HP.', 7), 9000);
+    setTimeout(() => { if (awal) cerita.opening(); else cerita.recap(); }, 1400);
+    if (awal) setTimeout(() => hud.toast(input.touch ? 'Geser sisi kiri untuk jalan, sisi kanan untuk melihat.' : 'WASD jalan, E bicara dan masuk pintu, M peta, Tab HP.', 7), 9000);
   };
   const auto = params.has('debug') && !params.has('judul');
   title.open();
@@ -607,7 +629,7 @@ for (const m of MODES) { const n = save.aksi?.rekor?.[m.id], lv = game.aksi.leve
     byId('j-lanjut').addEventListener('click', () => leave(false));
     for (const b of document.querySelectorAll<HTMLButtonElement>('#mode [data-mode]')) b.addEventListener('click', () => leave(false, b.dataset.mode as Mode));
     for (const b of document.querySelectorAll<HTMLButtonElement>('#papan [data-mode]')) b.addEventListener('click', () => { game.aksi.play(b.dataset.mode as Mode); canvas.focus(); });
-    byId('papan-keliling').addEventListener('click', () => { save.mulai = true; game.aksi.roam(); canvas.focus(); });
+    byId('papan-keliling').addEventListener('click', () => { const { asal } = game.aksi; game.aksi.roam(); if (player.vehicle) player.leave(); if (asal) Object.assign(save, asal); leave(false); });
     byId('papan-lagi').addEventListener('click', () => canvas.focus());
     const fresher = byId('j-baru');
     fresher.addEventListener('click', () => {

@@ -1,6 +1,7 @@
 import { DataTexture, LinearFilter, RepeatWrapping, SRGBColorSpace, Vector4, type Node, type Texture } from 'three/webgpu';
 import { Fn, acos, atan, clamp, float, select, texture, uniform, vec2, vec3 } from 'three/tsl';
-import { loadTexture } from '../core/assets.ts';
+import { lepas, loadTexture } from '../core/assets.ts';
+import { hemat } from '../core/berkas.ts';
 
 /**
  * Langit dari tiga foto HDRI (Poly Haven, CC0; disusun oleh tools/langit-foto/susun.py): siang berawan, matahari rendah,
@@ -15,7 +16,7 @@ blank.needsUpdate = true;
 const strip = texture(blank as Texture);
 
 export async function loadPhotoSky(): Promise<void> {
-  const t = await loadTexture('textures/langit.webp');
+  const t = await loadTexture('textures/langit.webp', hemat ? 0.5 : 1); lepas(t);
   t.wrapS = RepeatWrapping;
   t.minFilter = t.magFilter = LinearFilter;
   t.generateMipmaps = false;

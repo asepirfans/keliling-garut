@@ -1,7 +1,8 @@
 import { hemat } from '../core/berkas.ts';
-import { Color, Group, LinearMipmapLinearFilter, type Mesh, Quaternion, SRGBColorSpace, Skeleton, SkinnedMesh, Sphere, Vector3, Vector4, type Bone, type MeshStandardMaterial, type MeshStandardNodeMaterial, type Texture } from 'three/webgpu';
+import { Color, Group, type Mesh, Quaternion, Skeleton, SkinnedMesh, Sphere, Vector3, Vector4, type Bone, type MeshStandardMaterial, type MeshStandardNodeMaterial, type Texture } from 'three/webgpu';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
-import { loadGltf, loadTexture } from '../core/assets.ts';
+import { lepas, loadGltf } from '../core/assets.ts';
+import { loadKtx } from '../core/ktx.ts';
 import { humanMaterial } from '../core/materials.ts';
 import { Inertia, Motions, Pose, type Baked, type ClipInfo } from './motion.ts';
 import female from './gerak_f.json';
@@ -14,7 +15,7 @@ import male3 from './gerak3_m.json';
 import male4 from './gerak4_m.json';
 import { kresek, phone, umbrella } from './held.ts';
 import type { Laku } from './laku.ts';
-import { Raut, splitFace, type Expression } from './raut.ts';
+import { Raut, pisahMuka, splitFace, type Expression } from './raut.ts';
 import { strands } from './helai.ts';
 import { aimPole, rotateWorld, solveLimb } from './ik.ts';
 
@@ -31,10 +32,9 @@ export function focus(names: string[]): void {
     if (sharp.has(n) || !ready.has(n)) continue;
     const s = { textures: [] as Texture[], on: false };
     sharp.set(n, s);
-    void Promise.all([loadTexture(`models/warga/${n}.webp`, hemat ? 0.6 : 1), loadTexture(`models/warga/${n}_n.webp`, hemat ? 0.5 : 1)]).then((t) => {
+    void Promise.all([loadKtx(`models/warga/${n}.ktx2`), loadKtx(`models/warga/${n}_n.ktx2`)]).then((t) => {
       if (sharp.get(n) !== s) { for (const q of t) q.dispose(); return; }
-      t[0].colorSpace = SRGBColorSpace; t[0].anisotropy = 8;
-      for (const q of t) { q.generateMipmaps = true; q.minFilter = LinearMipmapLinearFilter; q.needsUpdate = true; }
+      t[0].anisotropy = 8; for (const q of t) lepas(q);
       s.textures = t; s.on = true;
       swap(n, t);
     }).catch(() => sharp.delete(n));
@@ -56,13 +56,14 @@ export function loadModel(name: string, sex: Sex, scale: number): Promise<Model>
   if (!m) {
     m = Promise.all([loadGltf(`warga/${name}.glb`), ...['gerak', 'gerak2', 'gerak3', 'gerak4'].map((g) => loadGltf(`${g}_${sex}.glb`))]).then(([{ scene }, ...moves]) => {
       let material: MeshStandardNodeMaterial | null = null;
-      const textures: Texture[] = [];
+      const textures: Texture[] = [], bermimik: SkinnedMesh[] = [];
       scene.traverse((o) => {
         if (!(o instanceof SkinnedMesh)) return;
         if (!material) { const m = o.material as MeshStandardMaterial; textures.push(...[m.map, m.normalMap].filter((t) => t !== null)); material = humanMaterial(m); }
         o.material = material;
-        if (o.morphTargetInfluences) { splitFace(o.geometry); o.updateMorphTargets(); }
+        if (o.morphTargetInfluences) { splitFace(o.geometry); o.updateMorphTargets(); bermimik.push(o); }
       });
+      for (const o of bermimik) pisahMuka(o);
       const hip = scene.getObjectByName('Hips')!.position.y;
       let motions = sets.get(sex);
       if (!motions) sets.set(sex, motions = new Motions(new Map(moves.flatMap((g) => g.animations).map((c) => [c.name, c])), INFO[sex], scene));
@@ -220,7 +221,7 @@ export class Actor {
       else if ((o as Bone).isBone || o.name === 'Hips') this.bones[o.name] = o as Bone;
     });
     this.eyes = [this.bones.LeftEye.quaternion.clone(), this.bones.RightEye.quaternion.clone()];
-    this.near = meshes.find((m) => !m.name.endsWith('_lod1'))!;
+    this.near = meshes.find((m) => !m.name.endsWith('_lod1') && m.name !== 'Muka')!;
     this.far = meshes.find((m) => m.name.endsWith('_lod1'))!;
     for (const m of meshes) {
       m.castShadow = m.name.endsWith('_lod1'); m.receiveShadow = true;
@@ -250,9 +251,9 @@ export class Actor {
       next.push(m);
     });
     this.fly?.removeFromParent(); this.fly = undefined;
-    for (const old of [this.near, this.far]) { old.skeleton.dispose(); old.removeFromParent(); }
-    parent.add(...next);
-    this.near = next.find((m) => !m.name.endsWith('_lod1'))!;
+    for (const old of [this.near, this.far, ...this.near.children as SkinnedMesh[]]) { old.skeleton?.dispose(); old.removeFromParent(); }
+    const muka = next.find((m) => m.name === 'Muka'); this.near = next.find((m) => !m.name.endsWith('_lod1') && m.name !== 'Muka')!;
+    parent.add(...next.filter((m) => m !== muka)); if (muka) this.near.add(muka);
     this.far = next.find((m) => m.name.endsWith('_lod1'))!;
     this.setLod(level);
   }
@@ -533,7 +534,7 @@ export class Actor {
     this.trail(dt);
     const tremor = Math.sin(t * 41) * 0.0012;
     [b.LeftEye, b.RightEye].forEach((e, i) => { e.quaternion.copy(this.eyes[i]); e.updateMatrixWorld(true); rotateWorld(e, q1.setFromAxisAngle(UP, this.eyeYaw + tremor)); rotateWorld(e, q1.setFromAxisAngle(side, this.eyePitch)); });
-    const w = this.near.morphTargetInfluences;
+    const w = (this.near.children[0] as SkinnedMesh | undefined)?.morphTargetInfluences ?? this.near.morphTargetInfluences;
     this.talking = Math.max(0, this.talking - dt);
     if (w) this.raut.update(dt, w, this.pose, this.talking > 0, this.smile, this.asleep), this.lid = w[0];
   }
@@ -657,8 +658,7 @@ export class Actor {
 
   dispose(): void {
     this.chore?.dispose(); this.chore = null;
-    this.near.skeleton.dispose();
-    this.far.skeleton.dispose();
+    for (const m of [this.near, this.far, ...this.near.children as SkinnedMesh[]]) m.skeleton?.dispose();
     this.root.removeFromParent();
   }
 }

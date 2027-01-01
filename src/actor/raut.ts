@@ -1,4 +1,4 @@
-import type { BufferGeometry } from 'three/webgpu';
+import { BufferAttribute, BufferGeometry, SkinnedMesh } from 'three/webgpu';
 
 /**
  * Raut wajah. Tabel ekspresi, irama bicara, dan kedipan mengikuti `character.js` pustaka chalidade/character-3d.
@@ -82,4 +82,25 @@ export function splitFace(g: BufferGeometry): void {
     }
     all[k] = left; all.push(right);
   }
+}
+
+/**
+ * Pisahkan bagian yang bisa bergerak (muka) dari badan. Tekstur mimik di GPU dihitung untuk seluruh titik jala, 32 bita per titik per
+ * mimik; dengan dipisah, hanya seperlima titik yang ikut, jadi memorinya 5 kali lebih kecil. Mukanya jadi anak badan, ikut tampil dan hilang.
+ */
+export function pisahMuka(m: SkinnedMesh): void {
+  const g = m.geometry, all = g.morphAttributes.position, index = g.index; if (!all?.length || !index) return;
+  const n = g.getAttribute('position').count, gerak = new Uint8Array(n);
+  for (const a of all) for (let i = 0; i < n; i++) if (Math.abs(a.getX(i)) + Math.abs(a.getY(i)) + Math.abs(a.getZ(i)) > 1e-6) gerak[i] = 1;
+  const badan: number[] = [], muka: number[] = [], baru = new Int32Array(n).fill(-1), lama: number[] = [];
+  for (let t = 0; t < index.count; t += 3) { const v = [index.getX(t), index.getX(t + 1), index.getX(t + 2)]; if (v.some((i) => gerak[i])) for (const i of v) { if (baru[i] < 0) { baru[i] = lama.length; lama.push(i); } muka.push(baru[i]); } else badan.push(...v); }
+  if (!muka.length || !badan.length) return;
+  const f = new BufferGeometry();
+  for (const [k, a] of Object.entries(g.attributes)) { const T = (a.array as Uint8Array).constructor as Uint8ArrayConstructor, o = new BufferAttribute(new T(lama.length * a.itemSize), a.itemSize, a.normalized); lama.forEach((i, j) => { for (let c = 0; c < a.itemSize; c++) o.setComponent(j, c, a.getComponent(i, c)); }); f.setAttribute(k, o); }
+  f.morphAttributes.position = all.map((a) => { // Hanya dibaca sekali saat tekstur mimiknya dirakit: 16 bit cukup kalau gesernya muat di -1..1.
+    let puncak = 0; for (const i of lama) puncak = Math.max(puncak, Math.abs(a.getX(i)), Math.abs(a.getY(i)), Math.abs(a.getZ(i)));
+    const o = puncak <= 1 ? new BufferAttribute(new Int16Array(lama.length * 3), 3, true) : new BufferAttribute(new Float32Array(lama.length * 3), 3); lama.forEach((i, j) => o.setXYZ(j, a.getX(i), a.getY(i), a.getZ(i))); return o; }); f.morphTargetsRelative = g.morphTargetsRelative;
+  f.setIndex(muka); f.boundingSphere = g.boundingSphere?.clone() ?? null;
+  g.morphAttributes = {}; g.setIndex(badan); m.updateMorphTargets(); m.morphTargetInfluences = undefined;
+  const q = new SkinnedMesh(f, m.material); q.name = 'Muka'; q.bind(m.skeleton, m.bindMatrix); q.bindMode = m.bindMode; q.updateMorphTargets(); m.add(q);
 }

@@ -96,3 +96,6 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
 THE POSSIBILITY OF SUCH DAMAGE.
 
 Domba Garut di permainan ini diubah dari model kambing chalidade: bulu, warna, dan tanduknya dibuat ulang.
+
+Pembuka tekstur KTX2 (basis_transcoder): Basis Universal, Copyright Binomial LLC, lisensi Apache 2.0.
+https://github.com/BinomialLLC/basis_universal/blob/master/LICENSE
