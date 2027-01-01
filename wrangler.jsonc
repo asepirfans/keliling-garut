@@ -1,0 +1,10 @@
+{
+  // Setelan Cloudflare Workers: gamenya murni berkas statis hasil `npm run build`.
+  // Cloudflare Pages tidak memakai berkas ini (di sana: build `npm run build`, keluaran `dist`).
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "kelilinggarut",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "build": { "command": "npm run build" },
+  "assets": { "directory": "./dist" }
+}
