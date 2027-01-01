@@ -35,13 +35,23 @@ function tulis(d: IDBDatabase, k: string, b: ArrayBuffer): void {
   try { const t = d.transaction(['isi', 'tanda'], 'readwrite'); t.objectStore('isi').put(b, k); t.objectStore('tanda').put(v, k); t.oncomplete = () => { isi.set(k, v); }; t.onabort = t.onerror = (e) => { e.preventDefault(); }; } catch { /* penyimpanan penuh: tetap jalan tanpa simpanan */ }
 }
 
+/** Sinyal HP sering putus sebentar: dicoba lagi sampai empat kali sebelum menyerah. */
+async function unduh(k: string): Promise<ArrayBuffer> {
+  for (let i = 0; ; i++) {
+    try {
+      const r = await fetch(`${import.meta.env.BASE_URL}${k}`, { cache: i ? 'reload' : 'no-cache' });
+      // Sebagian server menjawab berkas yang hilang dengan halaman depan.
+      if (!r.ok || r.headers.get('content-type')?.startsWith('text/html')) throw new Error(`Gagal memuat ${k} (HTTP ${r.status})`);
+      return await r.arrayBuffer();
+    } catch (e) { if (i >= 3) throw e; await new Promise((ok) => { setTimeout(ok, 600 * 2 ** i); }); }
+  }
+}
 /** Isi mentah berkas: dari simpanan HP kalau ada, kalau tidak diunduh lalu disimpan. */
 async function mentah(k: string): Promise<ArrayBuffer> {
   const d = await db, h = daftar[k]?.[0];
   if (d && h && isi.get(k)?.h === h) { const b = await baca(d, k); if (b) { pakai.simpan += b.byteLength; return b; } }
   // Ditanyakan dulu ke server kalau browser punya salinannya: versi lama tidak boleh tersimpan dengan sidik baru.
-  const r = await fetch(`${import.meta.env.BASE_URL}${k}`, { cache: 'no-cache' }); if (!r.ok) throw new Error(`Gagal memuat ${k} (HTTP ${r.status})`);
-  const b = await r.arrayBuffer(); pakai.unduh += b.byteLength; if (d && h) tulis(d, k, b);
+  const b = await unduh(k); pakai.unduh += b.byteLength; if (d && h) tulis(d, k, b);
   return b;
 }
 /** Kebalikan `selisih` di tools/kemas.ts. */

@@ -9,7 +9,7 @@ const HALF = 600, CELL = 10;
 export type Collider = RAPIER.Collider;
 let siap: Promise<void> | null = null;
 /** Dipanggil paling awal supaya mesinnya terunduh bersama petanya. */
-export const siapFisika = (): Promise<void> => (siap ??= RAPIER.init());
+export const siapFisika = (): Promise<void> => (siap ??= (async () => { for (let i = 0; ; i++) try { await RAPIER.init(); return; } catch (e) { if (i >= 3) { siap = null; throw e; } await new Promise((ok) => { setTimeout(ok, 600 * 2 ** i); }); } })());
 
 /** Dunia Rapier: tanah, dinding, dan benda tetap. Pemain dan kendaraan bergerak kinematis di dalamnya. */
 export class Physics {

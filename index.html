@@ -8,6 +8,17 @@
 <link rel="icon" type="image/svg+xml" href="/ikon.svg">
 <link rel="preload" as="font" type="font/woff2" href="/font/judul.woff2" crossorigin>
 <script>if (window.name === 'garut-bungkus') parent.postMessage('garut-hidup', '*');</script>
+<script>
+/* Kode utamanya sendiri gagal terunduh (sinyal putus, salinan rusak): ambil ulang, paling banyak tiga kali, lalu beri tahu pemain. */
+addEventListener('error', function (e) {
+  var s = e.target; if (!s || s.tagName !== 'SCRIPT' && !(s.tagName === 'LINK' && s.rel === 'stylesheet')) return;
+  var n = 0; try { n = +sessionStorage.getItem('garut-3d-ulang') || 0; sessionStorage.setItem('garut-3d-ulang', n + 1); } catch (x) { n = 9; }
+  if (n < 3) { setTimeout(function () { fetch(s.src || s.href, { cache: 'reload' }).catch(function () {}).then(function () { location.reload(); }); }, 800 * (n + 1)); return; }
+  try { sessionStorage.removeItem('garut-3d-ulang'); } catch (x) {}
+  addEventListener('click', function () { location.reload(); });
+  var t = function () { var p = document.getElementById('loading-teks'); p.textContent = 'Sambungannya putus. Ketuk layar untuk mencoba lagi.'; p.hidden = false; }; if (document.getElementById('loading-teks')) t(); else addEventListener('DOMContentLoaded', t);
+}, true);
+</script>
 <script type="application/json" id="berkas">{}</script>
 </head>
 <body>
@@ -225,7 +236,7 @@
 <div id="miring" role="alertdialog" aria-labelledby="miring-judul"><svg viewBox="0 0 120 120" aria-hidden="true"><g><rect x="38" y="16" width="44" height="88" rx="8"/><path d="M54 94h12"/></g><path d="M14 52a48 48 0 0 1 34-34M44 10l5 8-9 4"/></svg><strong id="miring-judul">Miringkan HP-mu</strong><p>Keliling Garut dimainkan mendatar.</p><button id="miring-penuh" type="button">Layar penuh mendatar</button><button id="miring-paksa" type="button">Layarnya tidak mau berputar? Putar gambarnya</button></div>
 <div id="lagu" role="status" hidden></div>
 <div id="modif" role="dialog" aria-label="Bengkel modifikasi" hidden></div>
-<div id="loading"><img id="loading-latar" src="/foto/muat.webp" alt="" width="1920" height="1080" fetchpriority="high"><img id="loading-logo" src="/logo.svg" alt="Keliling Garut" width="520"><div><p id="loading-teks" role="alert" hidden></p><i role="progressbar" aria-label="Memuat permainan" aria-valuemin="0" aria-valuemax="100"><b id="loading-isi"></b></i><button id="loading-mulai" type="button" aria-label="Mulai" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button></div></div>
+<div id="loading"><img id="loading-latar" src="/foto/muat.webp" alt="" width="1920" height="1080" fetchpriority="high"><img id="loading-logo" src="/logo.svg" alt="Keliling Garut" width="520"><div><p id="loading-teks" role="alert" hidden></p><i role="progressbar" aria-label="Memuat permainan" aria-valuemin="0" aria-valuemax="100"><b id="loading-isi"></b></i><span id="loading-persen" aria-hidden="true"></span><button id="loading-mulai" type="button" aria-label="Mulai" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg></button></div></div>
 <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

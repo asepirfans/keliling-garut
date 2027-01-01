@@ -37,9 +37,13 @@
 @media (prefers-reduced-motion: reduce) { #utama, #mode, #babak.tampil { animation: none; } }
 /* Menu sudah terbuka selagi kotanya dimuat: di atas gambar, garis kemajuannya pindah ke tepi atas. */
 body.memuat #judul { z-index: 21; }
-#loading.pilih :is(#loading-logo, #loading-mulai) { display: none; }
+#loading.pilih :is(#loading-logo, #loading-mulai, #loading-persen), #loading.jalan #loading-mulai { display: none; }
+/* Sudah memilih: layar muatnya kembali penuh, garisnya besar dan kilaunya terus bergerak walau HP sedang sibuk. */
+body.berangkat #judul { visibility: hidden; }
+#loading-persen { font: 700 26px/1 var(--judul); color: #fff2d8; text-shadow: 0 2px 8px rgb(0 0 0 / .6); } #loading:not(.jalan) #loading-persen { display: none; }
+#loading.jalan i { position: relative; width: min(460px, 72vw); height: 10px; border-radius: 5px; } #loading.jalan i::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgb(255 255 255 / .75), transparent); animation: kilau 1.3s linear infinite; } @keyframes kilau { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
 #loading.pilih > div { top: 0; bottom: auto; } #loading.pilih i:not([hidden]) { width: 100%; height: 4px; border-radius: 0; }
-#loading > div { gap: 20px; }
+#loading > div { gap: 14px; }
 #utama.belum :is(#u-isi, #u-maju) { visibility: hidden; }
 #judul button.tunggu { outline: 3px solid #ffd24a; outline-offset: 2px; animation: tunggu 1.1s ease-in-out infinite alternate; } @keyframes tunggu { to { outline-color: rgb(255 210 74 / .25); } }
 @media (prefers-reduced-motion: reduce) { #judul button.tunggu { animation: none; } }

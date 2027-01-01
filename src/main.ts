@@ -102,7 +102,9 @@ function sessionFlag(): boolean {
   try { return sessionStorage.getItem(FALLBACK) === '1'; } catch { return false; }
 }
 /** Ada perangkat yang mengaku mendukung WebGPU lalu gagal. Muat ulang dengan WebGL 2 untuk sesi ini. */
+let depan: Depan | null = null;
 function fallBack(): void {
+  depan?.ingat();
   try {
     sessionStorage.setItem(FALLBACK, '1');
     location.reload();
@@ -110,25 +112,30 @@ function fallBack(): void {
     fail('Grafiknya belum bisa dijalankan di perangkat ini.\nTambahkan ?webgl di akhir alamat, lalu muat ulang halamannya.');
   }
 }
+const GAGAL = (e: unknown): string => `Gamenya gagal dimuat. Cek sambungan internetmu, lalu ketuk layar untuk mencoba lagi.\n${e instanceof Error ? e.message : String(e)}`;
 function fail(text: string): void {
-  loading.classList.remove('pergi', 'pilih'); document.body.classList.remove('memuat'); byId('judul').hidden = byId('loading-mulai').hidden = true;
+  if (!loading.isConnected) document.body.append(loading);
+  loading.classList.remove('pergi', 'pilih', 'jalan'); document.body.classList.remove('memuat', 'berangkat'); loading.onclick = () => location.reload(); byId('judul').hidden = byId('loading-mulai').hidden = true;
   loading.hidden = false;
   byId('loading-teks').textContent = text; byId('loading-teks').hidden = false;
   byId('loading-isi').parentElement!.hidden = true;
 }
 let done = 0;
+/** Langkah membangun kota yang sudah lewat, termasuk gambar-gambar pertamanya. */
+let tahap = 0;
 const TOTAL = 5;
 /** Semua yang dipakai sebelum tombol mulai tampil, menurut urutan dibutuhkannya. Diunduh terus tanpa menunggu tahap sebelumnya selesai. */
 const AWAL = ['map/map.json', 'map/terrain.json', 'map/jalur.bin', 'map/near.bin', 'map/mid.bin', 'map/far.bin', 'map/surface.webp', 'map/cover.webp', 'textures/kota-warna.bin', 'textures/kota-detail.bin',
   'models/warga/asep.glb', ...['gerak', 'gerak2', 'gerak3', 'gerak4'].flatMap((g) => [`models/${g}_m.glb`, `models/${g}_f.glb`]), ...FIRST.map((m) => `models/warga/${m}.glb`), 'models/benda/mainan.glb', 'models/benda/pancuran.glb', 'models/benda/domba.glb'];
 /** Layar muat tanpa kata-kata: hanya gambar, logo, dan garis kemajuan. Pembaca layar tetap mendapat angkanya. */
-const stage = (): void => { const isi = Math.min((pakai.unduh + pakai.simpan) / (berat(AWAL) || Infinity), 1), n = Math.round((isi * 0.75 + (Math.min(done, TOTAL) / TOTAL) * 0.25) * 100), bar = byId('loading-isi'); bar.style.width = `${Math.max(n, 4)}%`; bar.parentElement!.setAttribute('aria-valuenow', String(n)); };
+const stage = (): void => { const isi = Math.min((pakai.unduh + pakai.simpan) / (berat(AWAL) || Infinity), 1), n = Math.min(Math.round(isi * 66 + (Math.min(done, TOTAL) / TOTAL) * 12 + Math.min(tahap / 12, 1) * 21), 99), bar = document.getElementById('loading-isi'); if (!bar) return; byId('loading-persen').textContent = `${Math.max(n, 1)}%`; bar.style.width = `${Math.max(n, 4)}%`; bar.parentElement!.setAttribute('aria-valuenow', String(n)); };
 stage();
 /** Lepaskan utas sebentar di antara tahap memuat: layar bergerak dan sampah memori tahap sebelumnya sempat dibuang. */
-const napas = (): Promise<void> => new Promise((ok) => { setTimeout(ok, 12); });
+const napas = (): Promise<void> => new Promise((ok) => { tahap++; stage(); setTimeout(ok, 12); });
 function progress<T>(job: Promise<T>): Promise<T> { return job.then((v) => { done++; stage(); return v; }); }
 
 async function start(): Promise<void> {
+  try { sessionStorage.removeItem('garut-3d-ulang'); } catch { /* penyimpanan diblokir */ }
   void siapFisika().catch(() => undefined); panaskan([...AWAL, ...['bebek', 'sport', 'patroli'].map((n) => `models/benda/motor_${n}.glb`), ...LALU.map((n) => `models/warga/${n}.glb`)]);
   const garis = window.setInterval(stage, 250);
   const params = new URLSearchParams(location.search);
@@ -136,10 +143,11 @@ async function start(): Promise<void> {
   const auto = params.has('debug') && !params.has('judul'), save = load(), old = save.mulai || save.misi.dodol > 0;
   const sound = new Sound();
   sound.volume = awalan.volume; sound.music.volume = awalan.musicVolume; sound.music.on = awalan.music;
+  let singkap = 0; // sekian gambar lagi layar muatnya disingkap
   let themeAt = Infinity; // lagu tema menunggu bunyi logo selesai
   let saatMiring: (tegak: boolean) => void = () => undefined;
   const mendatar = !params.has('tegak'); if (!mendatar) byId('miring').remove(); else pasangMiring((on) => saatMiring(on));
-  const depan = auto ? null : new Depan(() => { sound.start(); if (sentuh) void penuh(); sound.music.sting('logo'); themeAt = performance.now() + 6200; });
+  depan = auto ? null : new Depan(() => { sound.start(); if (sentuh) void penuh(); sound.music.sting('logo'); themeAt = performance.now() + 6200; });
   if (old && !auto) { byId('j-lanjut').hidden = byId('u-maju').hidden = false; byId('utama').classList.add('lanjut', 'belum'); byId('u-judul').textContent = MISSIONS[save.cerita.m]?.title ?? 'Garut punyamu'; byId('j-baru').textContent = 'Mulai dari awal'; }
   // HP digambar langsung ke layar, kecuali pemain sendiri memilih Sedang atau Tinggi.
   const direct = (sentuh && (awalan.auto || !['medium', 'high'].includes(awalan.quality))) || params.has('langsung');
@@ -237,7 +245,7 @@ async function start(): Promise<void> {
   const traffic = new Traffic(graph, { motor, mpv, hatch, angkot, pikap, delman: { parts: cart0, source: motor.source } }, physics, { height: (x, z) => solids.ramp(x, z) }, scene, (kind) => (kind === 'delman' ? new DelmanCrew(pony, crowd.actor(10), scene, (at) => sound.clop(at.x, at.y, at.z)) : new Rider(crowd.actor(traffic.star ?? RIDERS[Math.floor(Math.random() * RIDERS.length)]), scene)));
   traffic.bikes = { matic, keluarga: mpv, lcgc: hatch, bak: pikap };
   // Bentuk mobil lain menyusul setelah permainan jalan, supaya unduhan awal kecil.
-  const susul = async (): Promise<void> => { clearInterval(garis); await Promise.all((['bebek', 'sport', 'patroli'] as const).map(async (n) => { traffic.bikes[n] = await loadVehicle(`motor_${n}`).catch(() => undefined); })); await crowd.susul(); };
+  const susul = async (): Promise<void> => { await Promise.all((['bebek', 'sport', 'patroli'] as const).map(async (n) => { traffic.bikes[n] = await loadVehicle(`motor_${n}`).catch(() => undefined); })); await crowd.susul(); };
   const more = async (): Promise<void> => { if (hemat) return; for (const [k, f] of [['suv', 'mobil_suv'], ['besar', 'mobil_besar'], ['kotak', 'mobil_kotak'], ['terpal', 'pikap_terpal'], ['boks', 'mobil_boks']] as const) traffic.bikes[k] = await loadVehicle(f).catch(() => undefined); };
   const own = traffic.create('motor', new Color(0x9a1d18), null, 'matic'), bus = traffic.create('angkot', undefined, ROUTES[2]), line10 = traffic.create('angkot', undefined, ROUTES.find((q) => q.no === '10')), rental = traffic.create('hatch', new Color(0xb9bcc0), null, 'lcgc');
   const fleet = [own, bus, rental, line10];
@@ -585,7 +593,7 @@ async function start(): Promise<void> {
     for (const m of MODES) { const n = save.aksi?.rekor?.[m.id], lv = game.aksi.level(m.id), el = document.querySelector<HTMLElement>(`#mode [data-mode=${m.id}] em`)!; el.innerHTML = [0, 1, 2, 3, 4].map((i) => `<i class="${i < lv ? 'lewat' : i === lv ? 'kini' : ''}"></i>`).join(''); const b = document.createElement('b'); b.textContent = game.aksi.aim2(m.id) + (n && lv >= 5 ? `. Rekor ${m.unit(n)}` : ''); el.append(b); }
   }
   bindTitle();
-  let sisa = 3;
+  let sisa = 2;
   await renderer.setAnimationLoop((now: number) => {
     if (!limiter.ready(now, game.sinema.film ? 24 : settings.fps)) return;
     // Rata-ratakan sedikit supaya jeda antarbingkai yang tidak rata tidak terlihat sebagai getaran.
@@ -600,9 +608,11 @@ async function start(): Promise<void> {
     if (mendatar && tegak()) return; // menunggu HP-nya dimiringkan
     if (!byId('jeda').hidden || buku.shown) { sound.music.update(false); return; }
     frames++;
-    frame(dt);
+    try { frame(dt); } catch (e) { if (sisa > 0) { sisa = 0; void renderer.setAnimationLoop(null); fail(GAGAL(e)); } throw e; }
     // Layar muat baru disingkap setelah beberapa gambar jadi: gambar pertama paling lama karena semua shader disusun di situ.
-    if (depan && sisa > 0 && --sisa === 0) { const wajah = susul(); void (depan.menunggu ? Promise.race([wajah, new Promise((ok) => { setTimeout(ok, 2500); })]) : Promise.resolve()).then(() => depan.sedia()); sound.music.prefetch('tema'); if (!input.touch && !document.activeElement?.closest('#judul, #loading')) byId(old ? 'j-lanjut' : 'j-baru').focus({ preventScroll: true }); }
+    if (singkap > 0 && --singkap === 0) { depan?.tutup(); clearInterval(garis); }
+    if (depan && sisa > 0) { tahap++; stage(); }
+    if (depan && sisa > 0 && --sisa === 0) { const wajah = susul(); void (depan.menunggu ? Promise.race([wajah, new Promise((ok) => { setTimeout(ok, 2500); })]) : Promise.resolve()).then(() => { depan!.sedia(); if (!depan!.menunggu) clearInterval(garis); }); sound.music.prefetch('tema'); if (!input.touch && !document.activeElement?.closest('#judul, #loading')) byId(old ? 'j-lanjut' : 'j-baru').focus({ preventScroll: true }); }
     if (!title.shown) denyut(now);
     if (now - since > 500) {
       hud.drawDebug(renderer, (frames * 1000) / (now - since), worst, chunks, player.position, `warga ${crowd.people.length}, kendaraan ${traffic.drivers.length}`);
@@ -633,7 +643,7 @@ async function start(): Promise<void> {
     const leave = (baru: boolean, mode: Mode | null = null) => {
       sound.speech.stop();
       byId('gelap').classList.add('tampak');
-      setTimeout(() => void begin(baru, mode).then(() => byId('gelap').classList.remove('tampak')), 480);
+      setTimeout(() => void begin(baru, mode).then(() => { byId('gelap').classList.remove('tampak'); tahap++; singkap = 2; }).catch((e: unknown) => { console.error(e); fail(GAGAL(e)); }), depan?.menunggu ? 0 : 480);
     };
     byId('j-lanjut').addEventListener('click', () => leave(false));
     for (const b of document.querySelectorAll<HTMLButtonElement>('#mode [data-mode]')) b.addEventListener('click', () => leave(false, b.dataset.mode as Mode));
@@ -741,5 +751,5 @@ const each = (d: number[], front: number, y: number) => Array.from({ length: d.l
 
 if (!bungkus()) start().catch((error: unknown) => {
   console.error(error);
-  fail(`Gamenya gagal dimuat. Cek sambungan internetmu, lalu muat ulang halaman ini.\n${error instanceof Error ? error.message : String(error)}`);
+  fail(GAGAL(error));
 });
