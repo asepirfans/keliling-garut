@@ -8,7 +8,8 @@ import { actOf, FRIENDS, MISSIONS, type Cerita } from '../game/cerita.ts';
 import { DISHES } from '../game/food.ts';
 import type { Game } from '../game/game.ts';
 import { PRICE, type LifeDeps } from '../game/life.ts';
-import { persona, reply, search, smart, wake, type Bubble } from '../game/otak.ts';
+import { persona, search, smart, wake } from '../game/otak.ts';
+import { pilihan, type Pilihan } from '../game/pesan.ts';
 import { OUTFITS } from '../game/outfit.ts';
 import { MODES } from '../game/aksi.ts';
 import { rupiah } from '../game/state.ts';
@@ -50,6 +51,8 @@ export class Hp {
   private readonly d: HpDeps;
   private runner = 0;
   private expression = '';
+  /** Berapa kali tiap pilihan pesan sudah dikirim, per tokoh. */
+  private readonly kirim: Record<string, Record<string, number>> = {};
 
   constructor(d: HpDeps) {
     this.d = d;
@@ -117,7 +120,7 @@ export class Hp {
   private home(): Node2[] {
     const icon = ([id, name, tone]: [App, string, string]) => { const b = h('button', { className: 'app', on: () => this.open(id) }, h('i', {}, svg(ICON[id])), h('span', { textContent: name })); (b.firstElementChild as HTMLElement).style.background = tone; if (id === 'pesan') { const n = Object.values(this.s.hp.belum).reduce((a, c) => a + c, 0); if (n) b.append(h('b', { textContent: String(n) })); } return b; };
     const [t, text] = this.d.cerita.headline();
-    return [h('div', { className: 'jam-besar' }, h('strong', { id: 'hp-jam-besar' }), h('span', { textContent: `Hari ke-${this.s.hari}, ${this.d.d.atmosphere.rain > 0.3 ? 'hujan' : 'cerah berawan'}` })), h('button', { className: 'kartu-misi', on: () => this.open('misi') }, h('strong', { textContent: t }), h('span', { textContent: text })), h('div', { className: 'petak' }, ...APPS.map(icon)), h('div', { className: 'dok' }, ...DOCK.map(icon))];
+    return [h('div', { className: 'jam-besar' }, h('strong', { id: 'hp-jam-besar' }), h('span', { textContent: `Hari ke-${this.s.hari}, ${this.d.d.atmosphere.rain > 0.3 ? 'hujan' : 'cerah berawan'}` })), h('button', { className: 'kartu-misi', on: () => this.open('misi') }, h('strong', { textContent: t }), h('span', { textContent: text })), ...(innerHeight < 480 ? [h('div', { className: 'petak' }, ...[...DOCK, ...APPS].map(icon))] : [h('div', { className: 'petak' }, ...APPS.map(icon)), h('div', { className: 'dok' }, ...DOCK.map(icon))])];
   }
 
   open(id: App): void {
@@ -133,29 +136,22 @@ export class Hp {
 
   // --- Pesan
   private chats(): Node2[] {
-    return this.contacts().map((m) => { const c = this.s.hp.chat[m], last = c?.[c.length - 1], n = this.s.hp.belum[m]; return this.row(this.name(m), last ? `${last.me ? 'Kamu: ' : ''}${last.text}` : 'Ketuk untuk mulai mengobrol', () => this.chat(m), this.face(m), n ? String(n) : ''); });
+    return this.contacts().map((m) => { const c = this.s.hp.chat[m], last = c?.[c.length - 1], n = this.s.hp.belum[m]; return this.row(this.name(m), last ? `${last.me ? 'Kamu: ' : ''}${last.text}` : 'Ketuk untuk kirim pesan', () => this.chat(m), this.face(m), n ? String(n) : ''); });
   }
   private chat(m: string): void {
     this.s.hp.belum[m] = 0; this.badge();
-    let typing = false;
+    let typing = false; const sudah = this.kirim[m] ??= {};
     this.push(`pesan.${m}`, this.name(m), () => {
       const log = this.s.hp.chat[m] ??= [], list = h('div', { className: 'obrolan' }, h('p', { className: 'info', textContent: persona(m).split('.')[0] }), ...log.map((b) => h('p', { className: b.me ? 'aku' : 'dia', textContent: b.text })), typing ? h('p', { className: 'dia ngetik', textContent: 'mengetik…' }) : null);
-      const box = h('input', { placeholder: 'Tulis pesan', maxLength: 200, autocomplete: 'off' }), send = async (text: string) => {
-        if (!text.trim() || typing) return;
-        const past: Bubble[] = [...log];
-        log.push({ me: true, text: text.trim() });
-        if (log.length > 40) log.shift();
-        typing = true; this.draw();
-        const [r] = await Promise.all([reply(this.d.game, m, past, text.trim(), 'chat'), new Promise((q) => setTimeout(q, 900))]);
-        typing = false;
-        this.receive(m, r);
-        (this.view.querySelector('.kirim input') as HTMLElement | null)?.focus();
+      const kirim = async (q: Pilihan): Promise<void> => {
+        if (typing) return;
+        log.push({ me: true, text: q.tanya }); if (log.length > 40) log.shift();
+        sudah[q.id] = (sudah[q.id] ?? 0) + 1; typing = true; this.draw();
+        await new Promise((r) => setTimeout(r, 700 + Math.min(q.jawab.length * 12, 900)));
+        typing = false; this.receive(m, q.jawab);
       };
-      const form = h('form', { className: 'kirim' }, box, h('button', { textContent: 'Kirim', on: () => void send(box.value) }));
-      form.addEventListener('submit', (e) => { e.preventDefault(); void send(box.value); });
-      const quick = h('div', { className: 'cepat' }, ...['Kumaha damang?', 'Aku harus ngapain sekarang?', 'Tahu soal Juragan Iwan?'].map((t) => h('button', { textContent: t, on: () => void send(t) })));
       setTimeout(() => { this.view.scrollTop = 1e6; });
-      return [list, h('div', { className: 'bawah' }, quick, form)];
+      return [list, h('div', { className: 'bawah' }, h('p', { className: 'info', textContent: typing ? 'Tunggu balasannya…' : 'Pilih pesan' }), ...(typing ? [] : pilihan(this.d.game, m, sudah).map((q) => h('button', { className: 'balas', textContent: q.tanya, on: () => void kirim(q) }))))];
     });
   }
 

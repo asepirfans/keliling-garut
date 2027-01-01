@@ -20,8 +20,16 @@ export class Input {
   private look = { id: -1, x: 0, y: 0 };
   private runTouch = false;
   private brakeTouch = false;
+  private gasTouch = false;
+  /** Di atas kendaraan: analog hanya membelokkan, gas dan rem punya pedal sendiri. */
+  setir = false;
   private blockTouch = false;
   onFirst: (() => void) | null = null;
+  /** Ganti cara pegang saat naik atau turun kendaraan. */
+  kemudi(on: boolean): void {
+    on &&= this.touch; if (on === this.setir) return;
+    this.setir = on; this.gasTouch = this.brakeTouch = this.runTouch = false; this.stick.dx = this.stick.dy = 0; el('stick').classList.toggle('setir', on); this.draw();
+  }
 
   constructor(canvas: HTMLCanvasElement) {
     const first = () => { this.onFirst?.(); };
@@ -54,7 +62,7 @@ export class Input {
     canvas.addEventListener('pointermove', (e) => {
       if (document.pointerLockElement === canvas) { turn(e.movementX, e.movementY, 0.0024); return; }
       if (e.pointerId === this.stick.id) {
-        const x = (e.clientX - this.stick.x) / 52, y = (e.clientY - this.stick.y) / 52, l = Math.max(1, Math.hypot(x, y));
+        const x = (e.clientX - this.stick.x) / (this.setir ? 58 : 52), y = this.setir ? 0 : (e.clientY - this.stick.y) / 52, l = Math.max(1, Math.hypot(x, y));
         this.stick.dx = x / l; this.stick.dy = y / l;
         this.draw();
       } else if (e.pointerId === this.look.id) {
@@ -75,11 +83,12 @@ export class Input {
     }
     const hold = (id: string, set: (on: boolean) => void) => {
       const b = el(id);
-      b.addEventListener('pointerdown', (e) => { b.setPointerCapture(e.pointerId); set(true); });
-      for (const t of ['pointerup', 'pointercancel'] as const) b.addEventListener(t, () => set(false));
+      b.addEventListener('pointerdown', (e) => { b.setPointerCapture(e.pointerId); b.classList.add('ditekan'); set(true); });
+      for (const t of ['pointerup', 'pointercancel', 'lostpointercapture'] as const) b.addEventListener(t, () => { b.classList.remove('ditekan'); set(false); });
     };
     hold('b-lari', (on) => { this.runTouch = on; });
     hold('b-turbo', (on) => { this.runTouch = on; });
+    hold('b-gas', (on) => { this.gasTouch = on; });
     hold('b-rem', (on) => { this.brakeTouch = on; });
     hold('b-tangkis', (on) => { this.blockTouch = on; });
     el('b-lompat').addEventListener('click', () => { this.jump = true; });
@@ -93,17 +102,23 @@ export class Input {
     this.idleLook += dt;
     this.right = Math.min(Math.max(k('KeyD', 'ArrowRight') - k('KeyA', 'ArrowLeft') + this.stick.dx, -1), 1);
     this.ahead = Math.min(Math.max(k('KeyW', 'ArrowUp') - k('KeyS', 'ArrowDown') - this.stick.dy, -1), 1);
+    if (this.setir) {
+      // Halus di tengah, penuh di ujung. Turbo sekaligus menginjak gas; rem yang ditahan saat sudah berhenti = mundur.
+      const x = this.stick.dx; this.right = Math.min(Math.max(k('KeyD', 'ArrowRight') - k('KeyA', 'ArrowLeft') + Math.sign(x) * Math.abs(x) ** 1.35, -1), 1);
+      this.ahead = this.brakeTouch ? -1 : this.gasTouch || this.runTouch ? 1 : k('KeyW', 'ArrowUp') - k('KeyS', 'ArrowDown');
+    }
     this.run = !!k('ShiftLeft', 'ShiftRight') || this.runTouch;
-    this.brake = !!k('Space') || this.brakeTouch;
+    this.brake = !!k('Space') || (this.brakeTouch && !this.setir);
     this.up = k('KeyE') - k('KeyQ');
     this.block = !!k('KeyL', 'KeyQ') || this.blockTouch;
   }
 
   private draw(): void {
     const s = el('stick');
-    s.style.display = this.stick.id < 0 ? 'none' : 'block';
-    s.style.left = `${this.stick.x}px`;
-    s.style.top = `${this.stick.y}px`;
+    const lepas = this.stick.id < 0;
+    s.style.display = lepas && !this.setir ? 'none' : 'block'; s.classList.toggle('diam', lepas);
+    s.style.left = lepas ? '' : `${this.stick.x}px`;
+    s.style.top = lepas ? '' : `${this.stick.y}px`;
     (s.firstElementChild as HTMLElement).style.transform = `translate(${this.stick.dx * 45}px, ${this.stick.dy * 45}px)`;
   }
 }

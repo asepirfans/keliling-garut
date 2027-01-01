@@ -35,7 +35,6 @@ import type { Perjalanan } from './perjalanan.ts';
 import type { Tebas } from './tebas.ts';
 import type { Fight } from './fight.ts';
 import type { Cerita } from './cerita.ts';
-import { reply, type Bubble } from './otak.ts';
 import type { Borrow } from './borrow.ts';
 import { lounging, type Seats } from './seats.ts';
 import type { Apotek } from './obat.ts';
@@ -259,16 +258,6 @@ export class Game {
       this.marks();
       this.talk(p, p.info.name, direction(s.x - p.x, s.z - p.z, s.name, s.near));
     } }));
-  }
-
-  /** Obrolan bebas: pemain mengetik, warga menjawab. */
-  ask(p: Person, past: Bubble[]): void {
-    p.busy = 60;
-    this.d.hud.ask(p.info.name, past[past.length - 1]?.text ?? 'Mangga, badé naros naon?', (text) => {
-      const next: Bubble[] = [...past, { me: true, text }];
-      this.d.hud.say(p.info.name, '…', '');
-      void reply(this, p.info.model, past, text, 'langsung').then((r) => { if (!this.d.hud.talking) { p.busy = 1; return; } p.actor.talking = 1 + r.length * 0.05; if (!p.actor.posing) p.actor.play(pick(['talk', 'talk2', 'talk3'] as const)); this.d.sound.voice(p.info.female, 5); this.ask(p, [...next, { me: false, text: r }]); });
-    }, () => { p.busy = 1.2; if (p.actor.posing?.startsWith('talk')) p.actor.play(p.home?.pose ?? null); });
   }
 
   /** Jajan: bayar, penjual menyiapkan, lalu benar-benar dimakan atau diminum. */

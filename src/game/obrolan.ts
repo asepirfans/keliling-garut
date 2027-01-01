@@ -53,7 +53,7 @@ export class Obrolan {
     if (has(p, 'traktir') && close < 8) extra.push({ text: `Traktir jajan ${rupiah(8000)}`, run: () => { if (!g.pay(8000)) return; this.warm(p, 3); g.life.rep(4); p.actor.play('laugh', false, 0.2); g.talk(p, p.info.name, line(p, 'traktir'), [{ text: 'Sami-sami', run: () => undefined }]); } });
     if (has(p, 'puji') && !turns) extra.push({ text: 'Puji penampilannya', run: () => { this.warm(p, 1); g.talk(p, p.info.name, line(p, 'puji'), [{ text: 'Hehe', run: back }]); } });
     const shuffled = extra.sort(() => Math.random() - 0.5).slice(0, 2);
-    g.talk(p, `${p.info.name}${close >= 5 ? ', sudah akrab' : close > 0 ? ', kenalan' : ''}`, first ?? this.topic(p), [...job, ...more, ...shuffled, { text: 'Tanya sendiri…', run: () => g.ask(p, []) }, { text: 'Pamit', run: () => { if (turns && has(p, 'pamit')) this.d.hud.bubble(p.actor.bones.Head, spokenOf(p.info.model, 'pamit'), 2.6), g.voice(p, 'pamit'); } }]);
+    g.talk(p, `${p.info.name}${close >= 5 ? ', sudah akrab' : close > 0 ? ', kenalan' : ''}`, first ?? this.topic(p), [...job, ...more, ...shuffled, { text: 'Pamit', run: () => { if (turns && has(p, 'pamit')) this.d.hud.bubble(p.actor.bones.Head, spokenOf(p.info.model, 'pamit'), 2.6), g.voice(p, 'pamit'); } }]);
   }
   private warm(p: Person, n: number): void {
     const k = this.g.save.kenal, was = k[p.info.name] ?? 0;

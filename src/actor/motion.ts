@@ -47,12 +47,14 @@ export class Motions {
   }
 
   private bake(name: string): Baked {
-    const clip = this.clips.get(name)!, info = this.info[name], n = Math.max(Math.round(info.duration * FPS) + 1, 2), B = this.bones.length;
+    const clip = this.clips.get(name)!, info = this.info[name], asli = Math.max(Math.round(info.duration * FPS) + 1, 2), B = this.bones.length;
+    // Duduk rendah: rekamannya cuma 0,9 detik dan badannya terayun 20 cm. Diam di tengahnya, bergeser sedikit dan pelan, ujungnya menyambung.
+    const diam = name === 'sit_low', n = diam ? 6 * FPS + 1 : asli, duration = diam ? 6 : info.duration, di = (f: number) => (diam ? info.duration * (0.5 + 0.05 * Math.sin((f / (n - 1)) * Math.PI * 2)) : Math.min(f / FPS, info.duration));
     const rot = new Float32Array(n * B * 4), hip = new Float32Array(n * 3);
     for (const t of clip.tracks as unknown as Track[]) {
       const [bone, kind] = t.name.split('.'), at = t.createInterpolant(new Float32Array(kind === 'quaternion' ? 4 : 3)), k = this.bones.indexOf(bone);
       for (let f = 0; f < n; f++) {
-        const v = at.evaluate(Math.min(f / FPS, info.duration));
+        const v = at.evaluate(di(f));
         if (kind === 'position') hip.set(v, f * 3); else { const l = Math.hypot(v[0], v[1], v[2], v[3]) || 1; for (let c = 0; c < 4; c++) rot[(f * B + k) * 4 + c] = v[c] / l; }
       }
     }
@@ -85,7 +87,7 @@ export class Motions {
     }
     // Tinggi khas jari kaki selama menapak: nilai tengahnya, jadi tolakan ujung kaki tidak ikut dihitung.
     const plant = feet.flatMap((toe, s) => toe.filter((_, f) => contact[f] & (1 << s)).map((p) => p.y)).sort((a, b) => a - b);
-    return { rot: Int16Array.from(rot, (v) => Math.round(v * 32767)), low: plant[Math.floor(plant.length / 2)] ?? low, n, duration: info.duration, speed: info.speed, hip, contact, phase0, slope, fly: info.fly ?? null };
+    return { rot: Int16Array.from(rot, (v) => Math.round(v * 32767)), low: plant[Math.floor(plant.length / 2)] ?? low, n, duration, speed: info.speed, hip, contact, phase0, slope, fly: info.fly ?? null };
   }
 }
 

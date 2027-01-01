@@ -1,5 +1,7 @@
 import { Color, Mesh, NoToneMapping, PCFShadowMap, PerspectiveCamera, RenderTarget, Scene, Vector3, WebGPURenderer } from 'three/webgpu';
 import './style.css';
+import './sentuh.css';
+import './depan.css';
 import { Actor, focus, loadModel } from './actor/actor.ts';
 import { by, Crowd, RIDERS } from './city/crowd.ts';
 import { propMaterial } from './core/materials.ts';
@@ -497,7 +499,7 @@ async function start(): Promise<void> {
     if (title.shown) { tick++; return; }
     bigmap.draw();
     hud.project(camera, p, height, dt);
-    if (tick % 6 === 0) { document.body.classList.toggle('kemudi', !!v); document.body.classList.toggle('aksi-sibuk', game.aksi.busy); { const t = v ? 'Turun' : 'Naik', b = byId('b-kendaraan'); if (b.textContent !== t) b.textContent = t; } byId('b-kamera').hidden = !v && !player.passenger; byId('b-payung').hidden = !!v || (atmosphere.rain < 0.05 && !player.umbrella); }
+    if (tick % 6 === 0) { document.body.classList.toggle('kemudi', !!v); input.kemudi(!!v); document.body.classList.toggle('melaju', !!v && Math.abs(v.speed) > 3); document.body.classList.toggle('aksi-sibuk', game.aksi.busy); { const t = v ? 'Turun' : 'Naik', b = byId('b-kendaraan').querySelector('span')!; if (b.textContent !== t) b.textContent = t; } byId('b-kamera').hidden = !v && !player.passenger; byId('b-payung').hidden = !!v || (atmosphere.rain < 0.05 && !player.umbrella); }
     if (tick % 6 === 0) { document.body.classList.toggle('dialog', hud.talking); document.body.classList.toggle('sibuk', game.laku.on); document.body.classList.toggle('pesanan', !!game.ojol.offer); document.body.classList.toggle('dekat', !v && fight.within(p)); }
     if (tick++ % 6 === 0) hud.update(p, player.camYaw, v ? v.yaw : actor.yaw, save, atmosphere.hour, v ? v.speed : null, atmosphere.rain);
   };
@@ -573,9 +575,15 @@ async function start(): Promise<void> {
       const old = save.mulai || save.misi.dodol > 0;
       if (jatuh) { const n = byId('j-pulih'); n.hidden = false; n.textContent = 'Tadi gamenya ditutup paksa oleh HP, kemungkinan memorinya habis. Ceritamu aman dan gambarnya sudah diringankan. Tutup aplikasi lain biar lebih lega.'; }
       byId('j-lanjut').hidden = !old;
-      byId('j-info').textContent = old ? `Buku Bapa ${buku.filled}/${PENUH}, ${cerita.over ? 'cerita tamat' : `misi ${save.cerita.m + 1} dari ${MISSIONS.length}`}, ${rupiah(save.uang)}` : '';
+      const misi = cerita.mission; byId('u-maju').hidden = !old; byId('utama').classList.toggle('lanjut', old);
+      if (old) {
+        byId('u-babak').textContent = cerita.over ? 'Cerita tamat' : `Cerita utama, misi ${save.cerita.m + 1} dari ${MISSIONS.length}`;
+        byId('u-judul').textContent = misi?.title ?? 'Garut punyamu'; byId('u-isi').textContent = misi ? cerita.headline()[1] : 'Semua daerah terbuka. Kerja, balapan, dan warga selalu ada.';
+        byId('u-maju').querySelector('b')!.style.width = `${Math.max((save.cerita.m / MISSIONS.length) * 100, 3)}%`; byId('j-info').textContent = `${rupiah(save.uang)} · Buku ${buku.filled}/${PENUH}`;
+        byId('j-baru').textContent = 'Mulai dari awal';
+      }
 for (const m of MODES) { const n = save.aksi?.rekor?.[m.id], lv = game.aksi.level(m.id), el = document.querySelector<HTMLElement>(`#mode [data-mode=${m.id}] em`)!; el.innerHTML = [0, 1, 2, 3, 4].map((i) => `<i class="${i < lv ? 'lewat' : i === lv ? 'kini' : ''}"></i>`).join(''); const b = document.createElement('b'); b.textContent = game.aksi.aim2(m.id) + (n && lv >= 5 ? `. Rekor ${m.unit(n)}` : ''); el.append(b); }
-      document.querySelector<HTMLButtonElement>('#mode button')!.focus({ preventScroll: true });
+      if (!input.touch) byId(old ? 'j-lanjut' : 'j-baru').focus({ preventScroll: true });
     });
   }
   bindTitle();
@@ -634,7 +642,7 @@ for (const m of MODES) { const n = save.aksi?.rekor?.[m.id], lv = game.aksi.leve
     const fresher = byId('j-baru');
     fresher.addEventListener('click', () => {
       // Simpanan lama tidak boleh hilang karena salah ketuk.
-      if (!byId('j-lanjut').hidden && !fresher.dataset.yakin) { fresher.dataset.yakin = '1'; fresher.innerHTML = 'Hapus simpanan lama dan mulai baru?<small>Ketuk sekali lagi untuk setuju</small>'; return; }
+      if (!byId('j-lanjut').hidden && !fresher.dataset.yakin) { fresher.dataset.yakin = '1'; fresher.textContent = 'Yakin? Simpanan lama dihapus'; return; }
       leave(true);
     });
     const sheet = (id: string) => { byId(id).hidden = false; byId(`${id}-tutup`).focus(); };
@@ -693,7 +701,7 @@ for (const m of MODES) { const n = save.aksi?.rekor?.[m.id], lv = game.aksi.leve
     addEventListener('keydown', (e) => { if (hud.talking && /^Digit[1-9]$/.test(e.code)) hud.choose(Number(e.code[5]) - 1); });
     const music = byId<HTMLInputElement>('musik');
     music.checked = sound.music.on = settings.music;
-    const musicOn = (on: boolean): void => { settings.music = sound.music.on = music.checked = on; saveSettings(settings); for (const id of ['j-musik', 'jeda-musik']) byId(id).textContent = `Musik: ${on ? 'nyala' : 'mati'}`; if (!on) byId('lagu').hidden = true; };
+    const musicOn = (on: boolean): void => { settings.music = sound.music.on = music.checked = on; saveSettings(settings); for (const id of ['j-musik', 'jeda-musik']) { byId(id).querySelector('span')!.textContent = `Musik: ${on ? 'nyala' : 'mati'}`; byId(id).setAttribute('aria-pressed', String(on)); } if (!on) byId('lagu').hidden = true; };
     musicOn(settings.music);
     music.addEventListener('change', () => musicOn(music.checked));
     for (const id of ['j-musik', 'jeda-musik']) byId(id).addEventListener('click', () => { sound.start(); musicOn(!settings.music); });

@@ -65,13 +65,13 @@
     <div id="dialog-pilihan"></div>
   </section>
   <div id="atas-kanan">
-    <button id="b-kamera" type="button" title="Kamera kemudi (V)" aria-pressed="false" hidden>Kemudi</button>
-    <button id="b-payung" type="button" title="Payung (U)" aria-pressed="false" hidden>Payung</button>
-    <button id="b-buku" type="button" title="Buku Bapa (B)" aria-expanded="false" aria-controls="buku">Buku</button>
-    <button id="b-foto" type="button" title="Mode foto (P)">Foto</button>
-    <button id="b-peta" type="button" title="Peta (M)" aria-expanded="false" aria-controls="petabesar">Peta</button>
-    <button id="b-hp" type="button" title="HP (Tab)" aria-expanded="false" aria-controls="hp">HP</button>
-    <button id="b-menu" type="button" title="Menu (Esc)" aria-haspopup="dialog" aria-controls="jeda">Menu</button>
+    <button id="b-kamera" type="button" aria-label="Kemudi" title="Kamera kemudi (V)" aria-pressed="false" hidden><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l1.500-3h5L16 8h4v11H4zM12 10a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z"/></svg><span>Kemudi</span></button>
+    <button id="b-payung" type="button" aria-label="Payung" title="Payung (U)" aria-pressed="false" hidden><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9zM12 12v6a2 2 0 0 0 4 0"/></svg><span>Payung</span></button>
+    <button id="b-buku" type="button" aria-label="Buku" title="Buku Bapa (B)" aria-expanded="false" aria-controls="buku"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14"/></svg><span>Buku</span></button>
+    <button id="b-foto" type="button" aria-label="Foto" title="Mode foto (P)"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l1.500-3h5L16 8h4v11H4z"/></svg><span>Foto</span></button>
+    <button id="b-peta" type="button" aria-label="Peta" title="Peta (M)" aria-expanded="false" aria-controls="petabesar"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L4 6v14l5-2 6 2 5-2V4l-5 2zM9 4v14M15 6v14"/></svg><span>Peta</span></button>
+    <button id="b-hp" type="button" aria-label="HP" title="HP (Tab)" aria-expanded="false" aria-controls="hp"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2"/></svg><span>HP</span></button>
+    <button id="b-menu" type="button" aria-label="Menu" title="Menu (Esc)" aria-haspopup="dialog" aria-controls="jeda"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg><span>Menu</span></button>
   </div>
   <section id="hp" hidden aria-label="HP Asep">
     <header><b id="hp-jam"></b><i><b id="hp-baterai"></b></i></header>
@@ -88,11 +88,12 @@
   <pre id="debug" hidden></pre>
   <div id="stick" aria-hidden="true"><i></i></div>
   <div id="tombol">
-    <button id="b-klakson" type="button">Klakson</button>
-    <button id="b-turbo" type="button">Turbo</button>
-    <button id="b-rem" type="button">Rem</button>
-    <button id="b-lari" type="button">Lari</button>
-    <button id="b-lompat" type="button">Lompat</button>
+    <button id="b-klakson" type="button"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l6 5V5L8 10zM17 9c1.500 2 1.500 4 0 6M19.500 6.500c3 3.500 3 7.500 0 11"/></svg><span>Klakson</span></button>
+    <button id="b-turbo" type="button"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 9-12h-7z"/></svg><span>Turbo</span></button>
+    <button id="b-gas" type="button"><span>Gas</span></button>
+    <button id="b-rem" type="button"><span>Rem</span></button>
+    <button id="b-lari" type="button"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4.500a1 1 0 1 0 0 .1M6 12l3-3 4 1 2 3h4M12 10l-2 5 4 2v5M9 16l-4 4"/></svg><span>Lari</span></button>
+    <button id="b-lompat" type="button"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V6M6 12l6-6 6 6M5 21h14"/></svg><span>Lompat</span></button>
     <button id="b-pukul" type="button">Pukul</button>
     <button id="b-tendang" type="button">Tendang</button>
     <button id="b-tinju" type="button">Tinju</button>
@@ -101,8 +102,8 @@
     <button id="b-seruduk" type="button" hidden>Seruduk</button>
     <button id="b-tangkis" type="button">Tangkis</button>
     <button id="b-usil" type="button" hidden>Usil</button>
-    <button id="b-kendaraan" type="button">Naik</button>
-    <button id="b-aksi" type="button" hidden>Aksi</button>
+    <button id="b-kendaraan" type="button"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17a2.500 2.500 0 1 0 0 .1M19 17a2.500 2.500 0 1 0 0 .1M5 17l4-6h6l4 6M15 11l-1-4h-3M9 11h6"/></svg><span>Naik</span></button>
+    <button id="b-aksi" type="button" hidden><span>Aksi</span></button>
   </div>
   <section id="petabesar" hidden aria-label="Peta kota">
     <canvas id="petabesar-kanvas" aria-label="Geser, perbesar, dan ketuk untuk memasang tanda"></canvas>
@@ -127,7 +128,7 @@
   <div>
     <h2 id="jeda-judul">Jeda</h2>
     <button id="jeda-lanjut" type="button" class="utama">Lanjut main</button>
-    <button id="jeda-musik" type="button">Musik: nyala</button>
+    <button id="jeda-musik" type="button"><span>Musik: nyala</span></button>
     <button id="jeda-setelan" type="button">Setelan</button>
     <button id="jeda-home" type="button">Ke halaman depan</button>
     <p>Ceritamu disimpan. Pesanan atau ronde yang belum selesai harus diulang.</p>
@@ -191,16 +192,26 @@
   <button id="papan-home" type="button">Ke halaman depan</button>
 </section>
 <main id="judul" hidden>
-  <img src="/logo.svg" alt="Keliling Garut">
-  <nav>
-    <button id="j-lanjut" type="button" hidden>Lanjut keliling<small id="j-info"></small></button>
+  <header>
+    <img src="/logo.svg" alt="Keliling Garut">
+    <nav aria-label="Menu">
+      <button id="j-musik" type="button"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12M9 18a2.500 2.500 0 1 1-2.500-2.500H9M19 16a2.500 2.500 0 1 1-2.500-2.500H19"/></svg><span>Musik: nyala</span></button>
+      <button id="j-kuota" type="button"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H4zM9 20h6M12 16v4M8 12l3-3 2 2 3-3"/></svg><span>Grafis</span></button>
+      <button id="j-setelan" type="button"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M15 5v4M4 12h3M11 12h9M9 10v4M4 17h11M19 17h1M17 15v4"/></svg><span>Setelan</span></button>
+      <button id="j-kredit" type="button"><svg class="ik" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.300A4.200 4.200 0 0 1 12 7a4.200 4.200 0 0 1 8 2.300C20 15 12 20 12 20z"/></svg><span>Kredit</span></button>
+    </nav>
+  </header>
+  <section id="utama" aria-label="Cerita utama">
+    <small id="u-babak">Cerita utama</small>
+    <h1 id="u-judul">Pulang ke Garut</h1>
+    <p id="u-isi">Lima daerah, lima sahabat, satu buku yang harus penuh.</p>
+    <div id="u-maju" hidden><i><b></b></i><span id="j-info"></span></div>
+    <div id="u-tombol">
+      <button id="j-lanjut" type="button" hidden>Lanjut keliling</button>
+      <button id="j-baru" type="button">Mulai keliling</button>
+    </div>
     <p id="j-pulih" role="status" hidden></p>
-    <button id="j-baru" type="button">Mulai keliling<small>Lima daerah, lima sahabat, satu buku yang harus penuh</small></button>
-    <button id="j-musik" type="button">Musik: nyala</button>
-    <button id="j-kuota" type="button">Grafis</button>
-    <button id="j-setelan" type="button">Setelan</button>
-    <button id="j-kredit" type="button">Kredit</button>
-  </nav>
+  </section>
   <div id="mode">
     <h2>Main cepat</h2>
     <div>

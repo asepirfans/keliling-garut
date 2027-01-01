@@ -40,6 +40,7 @@ export class Hud {
   private readonly tags = new Map<string, HTMLElement>();
   private readonly v = new Vector3();
   private toastTimer = 0;
+  private misiKini = '';
   private subTimer = 0;
   private cardTimer = 0;
   private dialogDone: (() => void) | null = null;
@@ -58,7 +59,9 @@ export class Hud {
     link.target = '_blank';
     link.rel = 'noopener';
     link.textContent = map.attribution;
-    byId('credit').append(link, `. Terrain: ${meta.source}. Aset 3D: chalidade (github.com/chalidade/character-3d). Perabot: Mint (CC0).`);
+    const rinci = document.createElement('span'); rinci.textContent = `. Terrain: ${meta.source}. Aset 3D: chalidade (github.com/chalidade/character-3d). Perabot: Mint (CC0).`; const pendek = document.createElement('em'); pendek.textContent = ' · 3D: chalidade';
+    byId('credit').append(link, rinci, pendek);
+    byId('misi').addEventListener('click', () => this.lipat(byId('misi').classList.contains('ringkas') ? 9 : 0));
     this.city = this.draw();
   }
 
@@ -222,10 +225,15 @@ export class Hud {
       const main = id === this.aim, d = main && this.left !== null ? this.left : Math.hypot(m.x - player.x, m.z - player.z), text = `${m.label}  ${d > 1500 ? `${(d / 1000).toFixed(1).replace('.', ',')} km` : `${Math.round(d)} m`}`;
       if (el.textContent !== text) el.textContent = text;
       set(el, at.set(m.x, height(m.x, m.z) + 2.3, m.z));
+      if (this.touch && innerWidth > innerHeight) { // HP mendatar: jangan menimpa kolom kiri dan deret tombol atas
+        const x = ((this.v.x + 1) / 2) * innerWidth, y = ((1 - this.v.y) / 2) * innerHeight;
+        if (x < 260 && y < 206) { if (main) el.style.transform = `translate(${Math.max(x, 70).toFixed(0)}px, 232px) translate(-50%, -100%)`; else el.style.visibility = 'hidden'; }
+        else if (y < 74 || (y < 168 && x > innerWidth - 205)) el.style.transform = `translate(${Math.min(x, innerWidth - 205).toFixed(0)}px, ${Math.max(y, 92).toFixed(0)}px) translate(-50%, -100%)`;
+      }
       if (main) { // tujuan utama di luar layar: tempel di tepi dengan panah
         const x = ((this.v.x + 1) / 2) * innerWidth, behind = at.applyMatrix4(camera.matrixWorldInverse).z >= 0, right = behind ? at.x > 0 : x > innerWidth / 2, out = behind || x < 70 || x > innerWidth - 70;
         el.dataset.sisi = out ? (right ? 'kanan' : 'kiri') : '';
-        if (out) { el.style.visibility = 'visible'; el.style.transform = `translate(${right ? innerWidth - 12 : !this.touch ? 296 : innerWidth > innerHeight ? 136 : 12}px, ${innerHeight * (!this.touch ? 0.47 : innerWidth > innerHeight ? (right ? 0.36 : 0.47) : right ? 0.585 : 0.73)}px) translate(${right ? -100 : 0}%, -50%)`; }
+        if (out) { el.style.visibility = 'visible'; el.style.transform = `translate(${right ? innerWidth - 12 : !this.touch ? 296 : 12}px, ${innerHeight * (!this.touch ? 0.47 : innerWidth > innerHeight ? (right ? 0.4 : 0.66) : right ? 0.585 : 0.73)}px) translate(${right ? -100 : 0}%, -50%)`; }
       } else if (el.dataset.sisi) el.dataset.sisi = '';
     }
   }
@@ -266,7 +274,7 @@ export class Hud {
     if (el.textContent === text) return;
     el.textContent = text;
     el.hidden = !text;
-    byId('b-aksi').hidden = !text;
+    const b = byId('b-aksi'); b.hidden = !text; b.querySelector('span')!.textContent = text || 'Aksi'; b.classList.toggle('kembar', text === 'Turun');
   }
 
   /** Panel misi. `steps` = jumlah langkah (0 = tanpa titik kemajuan), `now` = langkah sekarang. */
@@ -274,10 +282,18 @@ export class Hud {
     const box = byId('misi-kuitansi'); box.hidden = !papers;
     if (papers) box.replaceChildren(...papers.have.map((q) => Object.assign(document.createElement('i'), { className: papers.lost ? 'hilang' : q ? 'ada' : '' })), Object.assign(document.createElement('span'), { textContent: papers.lost ? 'Kuitansi direbut!' : `Kuitansi Bapa ${papers.have.filter(Boolean).length}/5` }), ...(papers.left ? [Object.assign(document.createElement('b'), { textContent: `Disita ${papers.left}` })] : []));
     byId('misi').hidden = !title;
+    if (this.touch && `${title}|${detail}` !== this.misiKini) { this.misiKini = `${title}|${detail}`; this.lipat(6); }
     byId('misi-langkah').replaceChildren(...Array.from({ length: steps > 1 ? steps : 0 }, (_, i) => Object.assign(document.createElement('i'), { className: i < now ? 'beres' : i === now ? 'kini' : '' })));
     byId('misi-hadiah').textContent = reward;
     byId('misi-judul').textContent = title;
     byId('misi-isi').textContent = detail;
+  }
+
+  private lipatan = 0;
+  /** Di HP kartu misi menyusut jadi satu baris setelah terbaca; ketuk untuk membukanya lagi. */
+  private lipat(detik: number): void {
+    const el = byId('misi'); clearTimeout(this.lipatan); el.classList.toggle('ringkas', detik <= 0);
+    if (detik > 0) this.lipatan = window.setTimeout(() => el.classList.add('ringkas'), detik * 1000);
   }
 
   /** Hitung mundur besar di atas layar; null = sembunyikan. */
@@ -363,19 +379,6 @@ export class Hud {
     }));
     if (document.pointerLockElement) document.exitPointerLock();
     (box.firstElementChild as HTMLElement).focus({ preventScroll: true });
-  }
-
-  /** Dialog dengan kotak ketik bebas. */
-  ask(name: string, line: string, send: (text: string) => void, done: () => void): void {
-    this.dialogDone = null;
-    this.say(name, line, '', [{ text: 'Sampai di sini', run: done }]);
-    const form = document.createElement('form'), box = document.createElement('input'), go = document.createElement('button');
-    form.id = 'dialog-tanya'; box.maxLength = 160; box.placeholder = 'Ketik pertanyaanmu'; box.autocomplete = 'off'; go.textContent = 'Tanya';
-    form.append(box, go);
-    form.addEventListener('submit', (e) => { e.preventDefault(); const t = box.value.trim(); if (!t) return; this.dialogDone = null; send(t); });
-    byId('dialog-pilihan').prepend(form);
-    form.style.width = '100%';
-    box.focus({ preventScroll: true });
   }
 
   /** Pilih jawaban lewat angka. */

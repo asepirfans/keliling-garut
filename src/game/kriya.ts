@@ -111,31 +111,33 @@ export class Kriya {
     let next = 0;
     // Piringan putar untuk jari atau mouse; di papan ketik W, D, S, A berurutan.
     const pad = document.createElement('div'), knob = document.createElement('i'); pad.id = 'putar'; pad.append(knob);
-    let grab = -1, last = 0;
+    let grab = -1, last = 0, aktif = 0;
     const angle = (e: PointerEvent) => { const b = pad.getBoundingClientRect(); return Math.atan2(e.clientY - b.top - b.height / 2, e.clientX - b.left - b.width / 2); };
     pad.addEventListener('pointerdown', (e) => { pad.setPointerCapture(e.pointerId); grab = e.pointerId; last = angle(e); });
-    pad.addEventListener('pointermove', (e) => { if (e.pointerId !== grab) return; const a = angle(e), d = Math.atan2(Math.sin(a - last), Math.cos(a - last)); last = a; want += Math.min(Math.abs(d), 0.9) * (1 - ripe * 0.3); });
+    pad.addEventListener('pointermove', (e) => { if (e.pointerId !== grab) return; const a = angle(e), d = Math.atan2(Math.sin(a - last), Math.cos(a - last)); last = a; aktif = 0.5; want += Math.min(Math.abs(d), 0.9) * 0.6 * (1 - ripe * 0.2); });
     for (const t of ['pointerup', 'pointercancel'] as const) pad.addEventListener(t, () => { grab = -1; });
-    A.open('Ngaduk dodol', [
+    document.body.classList.add('ngaduk'); A.open('Ngaduk dodol', [
       { id: 'santan', label: 'Santan', key: 'Digit1', icon: 'santan', side: 'kiri' }, { id: 'gula', label: 'Gula aren', key: 'Digit2', icon: 'gula', side: 'kiri' }, { id: 'ketan', label: 'Tepung ketan', key: 'Digit3', icon: 'ketan', side: 'kiri' }, { id: 'cabai', label: 'Cabai rawit', key: 'Digit4', icon: 'cabai', side: 'kiri' },
       { id: 'api', label: 'Tambah kayu', key: 'KeyQ', icon: 'api', side: 'kanan' }, { id: 'air', label: 'Kecilkan api', key: 'KeyE', icon: 'air', side: 'kanan' },
       ...(['KeyW', 'KeyD', 'KeyS', 'KeyA'] as const).map((key, i) => ({ id: `putar${i}`, label: 'Putar', key, icon: 'atas' as const, side: 'kanan' as const, hide: true })),
     ], pad);
     const euis = (q: [string, string]) => { A.say(`Teh Euis: "${q[0]}" ${q[1]}`); note = 4; };
-    const finish = () => { over = true; this.move = null; A.close(); };
+    const finish = () => { over = true; document.body.classList.remove('ngaduk'); this.move = null; A.close(); };
     this.g.laku.run((function* (): Script {
       const k = me.g.laku;
       l.ripe(0); k.hands(l); k.shot([1.25, 0.75, 1.15], [0, 0.0, 0.5], 48); k.tap = () => undefined;
-      euis([me.d.input.touch ? 'Puterkeun piringanana, tong eureun!' : 'Pencét W, D, S, A muter, tong eureun!', me.d.input.touch ? 'Putar piringannya dengan jari, jangan berhenti!' : 'Tekan W, D, S, A berurutan memutar, atau putar piringannya!']);
+      euis([me.d.input.touch ? 'Tahan ramo dina piringanana, bari diputer leuwih gancang!' : 'Pencét W, D, S, A muter, tong eureun!', me.d.input.touch ? 'Tahan jarimu di piringan. Diputar lebih cepat matang!' : 'Tekan W, D, S, A berurutan memutar, atau putar piringannya!']);
       yield 1.8;
       euis(steps[0].ask);
       me.move = (dt) => {
         if (hud.talking || over) return;
         for (let i = 0; i < 4; i++) if (A.take(`putar${i}`)) { const d = (i - quarter + 4) % 4; if (quarter < 0 || d === 1 || d === 3) want += 1.57 * (1 - ripe * 0.25); quarter = i; }
+        // Cukup tahan jarinya di piringan: dayung tetap berputar. Diputar sungguhan, matangnya lebih cepat.
+        aktif -= dt; if (grab >= 0 || [0, 1, 2, 3].some((i) => A.held(`putar${i}`))) want = Math.max(want, 0.78);
         want = Math.min(want, 3.2);
-        const v = Math.min(want * 3.4, 6.5); want = Math.max(want - v * dt, 0); pace += (v - pace) * Math.min(dt * 3, 1); l.speed = v; knob.style.transform = `translate(${Math.sin(l.turn) * 48}px, ${-Math.cos(l.turn) * 48}px)`;
+        const v = Math.min(want * 3.4, 6.5); want = Math.max(want - v * dt, 0); pace += (v - pace) * Math.min(dt * 3, 1); l.speed = v; const arah = grab >= 0 && aktif > 0 ? last : l.turn - Math.PI / 2, jari = pad.clientWidth * 0.34; knob.style.transform = `translate(${Math.cos(arah) * jari}px, ${Math.sin(arah) * jari}px)`;
         if (A.take('api')) { fire = Math.min(fire + 0.13, 1); sound.sizzle(0.4); } if (A.take('air')) { fire = Math.max(fire - 0.15, 0); sound.sizzle(0.8); }
-        fire = Math.max(fire - dt * 0.026, 0); gust -= dt; note -= dt;
+        fire = Math.max(fire - dt * 0.02, 0); gust -= dt; note -= dt;
         if (gust < 0) { gust = 9 + Math.random() * 5; if (Math.random() < 0.6) { fire = Math.min(fire + 0.28, 1); euis(['Anginna gedé! Apina, A! APINA!', 'Anginnya kencang! Apinya, A! APINYA!']); sound.whoosh(); } }
         l.fire = fire;
         // Bahan
@@ -147,7 +149,7 @@ export class Kriya {
         A.only(due ? [q.id] : [], 'sorot');
         if (due) { wait += dt; if (wait > 5) { wait = 1; burn += 0.06; euis(q.ask); } else if (note < 0) euis(q.ask); }
         const good = pace > 1.5 && pace < 5.6;
-        if (!due) ripe = Math.min(ripe + (dt * (good ? 1 : 0.2) * (fire < 0.34 ? 0.35 : 1)) / 30, 1);
+        if (!due) ripe = Math.min(ripe + (dt * (good ? 0.85 + Math.min(Math.max(pace - 2.7, 0) / 2, 1) * 0.55 : 0.2) * (fire < 0.34 ? 0.35 : 1)) / 30, 1);
         const bad = (pace < 1.1 ? 0.06 : 0) + (fire > 0.78 ? (fire - 0.74) * 0.6 : 0);
         burn = Math.max(burn + (bad ? bad / ease : good ? -0.012 : 0) * dt, 0); if (bad) l.smoky = 0.6;
         if (note < 0 && !due) A.say(pace < 1.1 ? 'Jangan berhenti mengaduk, nanti gosong!' : fire > 0.78 ? 'Api kebesaran! Kecilkan.' : fire < 0.34 ? 'Api hampir padam. Tambah kayu.' : pace > 5.6 ? 'Kecepatan, dodolnya muncrat!' : ['Santannya mulai mendidih.', 'Gulanya larut, warnanya cokelat.', 'Makin kental, makin berat!'][Math.min(Math.floor(ripe * 3), 2)]);
@@ -160,7 +162,7 @@ export class Kriya {
       yield 1.1;
       yield* k.finish();
     })(), () => {
-      this.move = null; A.close();
+      this.move = null; A.close(); document.body.classList.remove('ngaduk');
       const stars = burn >= 1 ? 0 : burn < 0.28 && !wrong ? 3 : burn < 0.6 ? 2 : 1;
       hud.toast(['Dodolnya gosong total. Kucing pun menolak.', 'Jadi, tapi agak liat. Cocok buat ganjal pintu.', 'Dodolnya matang merata.', 'Sempurna, mengilap! Teh Euis sampai diam.'][stars], 5);
       if (stars) this.won(); else this.fail();
