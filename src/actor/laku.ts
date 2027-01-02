@@ -403,7 +403,7 @@ export class Ngaduk extends Laku {
     const m = new MeshStandardNodeMaterial({ roughness: 0.32 }), g = new CylinderGeometry(0.535, 0.4, 0.05, 28);
     this.dough = new Mesh(g, m); this.dough.receiveShadow = true;
     this.lump = new Mesh(new SphereGeometry(0.11, 14, 8).scale(1.7, 0.34, 1), m);
-    this.add('adonan', this.dough); this.add('gumpal', this.lump); this.add('dayung', susun('dayung')); this.add('uap', uap()); this.add('asap', uap('asap')); this.add('api', susun('api')); this.add('api2', susun('api'));
+    this.add('adonan', this.dough); this.add('gumpal', this.lump); this.add('dayung', susun('dayung')); this.add('uap', uap()); this.add('asap', uap('asap')); this.add('api', susun('apikayu')); this.add('api2', susun('apikayu'));
   }
   /** 0 = santan dan gula, 1 = dodol matang. */
   ripe(k: number): void { (this.dough.material as MeshStandardNodeMaterial).color.copy(this.tone.set(k < 0.5 ? 0xcfaa6c : 0x4c2a12).lerp(new Color(k < 0.5 ? 0x4c2a12 : 0x1e0d05), (k % 0.5) * 2)); this.heavy = k; }

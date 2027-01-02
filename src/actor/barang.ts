@@ -89,6 +89,8 @@ const PARTS = {
   kunci: () => [rod(0.008, -0.05, 0.11, STEEL), tint(new TorusGeometry(0.016, 0.006, 6, 12, 4.8).rotateX(Math.PI / 2).rotateY(0.6).translate(0, 0, 0.125), STEEL)],
   catur: () => Array.from({ length: 64 }, (_, i) => box(-0.14 + (i % 8) * 0.04, 0, -0.14 + Math.floor(i / 8) * 0.04, 0.04, 0.02, 0.04, (i + Math.floor(i / 8)) % 2 ? 0x5a3a20 : 0xe6cf9e)).concat(spread(18, (i, a, r) => lathe([[0.012, 0.01], [0.007, 0.022], [0.009, 0.045 + (i % 3) * 0.01], [0.001, 0.052 + (i % 3) * 0.01]], i % 2 ? 0x1d1a17 : 0xf4efe2, 8).translate(Math.round(Math.sin(a) * r * 3.4) * 0.04 + 0.02, 0, Math.round(Math.cos(a) * r * 3.4) * 0.04 + 0.02))),
   bola: () => [ball(0, 0, 0, 0.11, 0xf4f4f0), ...spread(11, (_, a, r) => ball(Math.sin(a) * r * 0.098, (r - 0.5) * 0.13, Math.cos(a) * r * 0.098, 0.028, 0x23262a, 0.9))],
+  /** Lidah api kayu bakar: jingga di luar, kuning di dalam, tingginya tidak rata. */
+  apikayu: () => Array.from({ length: 16 }, (_, i) => { const luar = i < 9, a = i * 2.4, r = luar ? 0.022 + ((i * 7) % 5) * 0.007 : 0.008 + (i % 3) * 0.008, t = (luar ? 0.05 : 0.034) + ((i * 5) % 4) * 0.009; return tint(new CylinderGeometry(0, luar ? 0.013 : 0.009, t, 6).rotateZ(Math.sin(i * 3.1) * 0.22).translate(Math.sin(a) * r * 1.3, t / 2, Math.cos(a) * r), luar ? (i % 2 ? 0xff6a14 : 0xf2480c) : 0xffc43a); }),
   api: () => Array.from({ length: 14 }, (_, i) => tint(new CylinderGeometry(0, 0.008, 0.03, 5).translate(Math.sin(i * 0.449) * 0.055, 0.013, Math.cos(i * 0.449) * 0.055), 0x4aa8ff)),
 } satisfies Record<string, () => G[]>;
 export type Barang = keyof typeof PARTS;
