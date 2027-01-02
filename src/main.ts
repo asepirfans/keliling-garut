@@ -529,13 +529,13 @@ async function start(): Promise<void> {
     look.mood(atmosphere.mood);
     look.drive(dt, title.shown || player.cine ? null : v);
     spion.update(renderer, scene, camera, title.shown || player.cine ? null : v ?? player.passenger);
-    if (!title.shown) guide.update(p, player.cine || player.passenger ? null : game.arah, player.cine ? null : game.goal(), (x, z) => solids.floor(x, z), game.tuntun);
+    if (!title.shown) guide.update(p, player.cine || player.passenger ? null : game.arah, player.cine || hud.talking ? null : game.goal(), (x, z) => solids.floor(x, z), game.tuntun);
     game.sinema.render(dt, title.shown);
     look.render();
     if (title.shown) { tick++; return; }
     bigmap.draw();
     hud.project(camera, p, height, dt);
-    if (tick % 6 === 0) { document.body.classList.toggle('kemudi', !!v); input.kemudi(!!v); document.body.classList.toggle('melaju', !!v && Math.abs(v.speed) > 3); document.body.classList.toggle('aksi-sibuk', game.aksi.busy); { const t = v ? 'Turun' : 'Naik', b = byId('b-kendaraan').querySelector('span')!; if (b.textContent !== t) b.textContent = t; } byId('b-kamera').hidden = !v && !player.passenger; byId('b-payung').hidden = !!v || (atmosphere.rain < 0.05 && !player.umbrella); }
+    if (tick % 6 === 0) { document.body.classList.toggle('numpang', !!player.passenger); document.body.classList.toggle('kemudi', !!v); input.kemudi(!!v); document.body.classList.toggle('melaju', !!v && Math.abs(v.speed) > 3); document.body.classList.toggle('aksi-sibuk', game.aksi.busy); { const t = v ? 'Turun' : 'Naik', b = byId('b-kendaraan').querySelector('span')!; if (b.textContent !== t) b.textContent = t; } byId('b-kamera').hidden = !v && !player.passenger; byId('b-payung').hidden = !!v || (atmosphere.rain < 0.05 && !player.umbrella); }
     if (tick % 6 === 0) { document.body.classList.toggle('dialog', hud.talking); document.body.classList.toggle('sibuk', game.laku.on); document.body.classList.toggle('pesanan', !!game.ojol.offer); document.body.classList.toggle('dekat', !v && fight.within(p)); }
     if (tick++ % 6 === 0) hud.update(p, player.camYaw, v ? v.yaw : actor.yaw, save, atmosphere.hour, v ? v.speed : null, atmosphere.rain);
   };

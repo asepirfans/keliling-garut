@@ -84,11 +84,20 @@ export class Sinema {
     const other = me ? this.cast.filter((q) => q !== a).sort((p, q) => p.root.position.distanceToSquared(a.root.position) - q.root.position.distanceToSquared(a.root.position))[0] : player.actor;
     const face = other && other.root.position.distanceTo(a.root.position) < 4 ? Math.atan2(other.root.position.x - S.x, other.root.position.z - S.z) : a.yaw, want = 2.7, others = this.cast.filter((q) => q !== a);
     this.side = -this.side; let best = -1;
+    // Yang duduk di delman difoto dari luar delmannya, bukan dari sela tiang atapnya; kendaraan lain diperlakukan seperti tembok.
+    const mobil = this.d.traffic.drivers.map((q) => q.v).filter((v) => Math.hypot(v.x - S.x, v.z - S.z) < 7);
+    const potong = (v: (typeof mobil)[number]): [number, number] | null => {
+      const s = Math.sin(v.yaw), c = Math.cos(v.yaw), ox = S.x - v.x, oz = S.z - v.z, o = [ox * c - oz * s, ox * s + oz * c], d = [D.x * c - D.z * s, D.x * s + D.z * c]; let m = -1e9, k = 1e9;
+      for (const i of [0, 1]) { const h = v.spec.half[i * 2] + 0.15; if (Math.abs(d[i]) < 1e-4) { if (Math.abs(o[i]) > h) return null; continue; } const p = (-h - o[i]) / d[i], q = (h - o[i]) / d[i]; m = Math.max(m, Math.min(p, q)); k = Math.min(k, Math.max(p, q)); }
+      return k > Math.max(m, 0) ? [m, k] : null;
+    };
     for (const k of ANGLES) for (const s of [this.side, -this.side]) {
       const w = face + k * s; D.set(Math.sin(w), 0.02, Math.cos(w)).normalize();
-      let f = Math.min(player.rig.free(S, D, want + 0.15, player.mover), want + 0.15) - 0.15;
+      const lubang = mobil.map(potong).filter((q) => q !== null), keluar = Math.max(0, ...lubang.filter(([m]) => m < 0).map(([, q]) => q + 0.55)), jauh = Math.max(want, keluar);
+      let f = Math.min(player.rig.free(S, D, jauh + 0.15, player.mover), jauh + 0.15) - 0.15;
+      for (const [m] of lubang) if (m > 0) f = Math.min(f, Math.max(m - 0.2, 0.4));
       for (const q of others) { q.bones.Head.getWorldPosition(P); const u = (P.x - S.x) * D.x + (P.z - S.z) * D.z, off = Math.abs((P.x - S.x) * D.z - (P.z - S.z) * D.x); if (u > 0.25 && u < f + 0.3 && off < 0.42 * Math.min(1, (f - u + 0.5) / 1.6) + 0.1) f = Math.min(f, Math.max(u - 0.4, 0.4)); }
-      const score = f / want - k * 0.12 - (s === this.side ? 0 : 0.04); if (score > best) { best = score; this.angle = face + k * s; this.far = Math.max(f, 0.75); }
+      const score = f / jauh - k * 0.12 - (s === this.side ? 0 : 0.04) - keluar * 0.12 - (f < keluar ? 0.6 : 0); if (score > best) { best = score; this.angle = face + k * s; this.far = Math.max(f, 0.75); }
     }
     this.t = 0; this.spot.copy(S);
   }

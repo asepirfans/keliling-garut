@@ -46,7 +46,7 @@ export const COURSES: Course[] = [
 const NAMES = ['Rian Knalpot', 'Teh Mela', 'Ucok Ceper', 'Dadan Ninin', 'Aa Bubut', 'Neng Gaspol', 'Boim Tilu Tak', 'Cepi Karbu'], FACES = ['rizki', 'wulan', 'jek', 'dadang', 'ojol', 'neng', 'pns', 'jajang'], TINT = [0xe0a21e, 0x2f8f3e, 0x7a2fb5, 0xd9d6cf, 0xd2502a, 0x1f7f9c];
 const CP = 70;
 
-interface Race { c: Course; track: Track; foes: Racer[]; at: number; cp: number; clock: number; count: number; place: number; end: number; out: number; done: Racer[] }
+interface Race { c: Course; track: Track; foes: Racer[]; at: number; cp: number; clock: number; count: number; place: number; end: number; out: number; jepit?: number; done: Racer[] }
 type Extra = { solids: Solids; scene: Scene; sees: (a: { x: number; y: number; z: number }, b: { x: number; y: number; z: number }) => boolean; height: (x: number, z: number) => number };
 
 /** Sisi aksi: turbo dan combo saat mengebut, balapan, patroli yang mengejar, dan copet yang kabur. */
@@ -129,7 +129,7 @@ export class Aksi {
     this.locked = this.shown || (!!this.race && this.race.count > 0);
     if (inside) { if (v) v.turbo = 0; this.hide(dt, false); this.board(dt, null); return; }
     this.gaspol(dt, on, input);
-    if (!hud.talking && !player.cine) { this.patrol(dt); this.lap(dt); this.chase(dt); this.play2(dt); this.events(dt, on); }
+    if (!hud.talking && !player.cine) { this.patrol(dt); this.lap(dt); this.chase(dt); this.play2(dt); this.bebaskan(dt); this.events(dt, on); }
     this.gone();
     this.board(dt, on);
   }
@@ -293,7 +293,11 @@ export class Aksi {
     if (id === 'balap') { this.begin(course); return; }
     if (id === 'domba') { this.ram(lv); return; }
     this.mount();
-    const v = player.vehicle!, t = trackOf(this.d.graph, through(this.d.graph, COURSES[0].stops)), a = t.pts[4], b = t.pts[8];
+    const v = player.vehicle!, t = trackOf(this.d.graph, through(this.d.graph, COURSES[0].stops)).pts;
+    // Mulai di awal ruas yang lurus: yang langsung tancap gas tidak menabrak gerobak di tikungan.
+    const arah = (i: number, j: number) => Math.atan2(t[j].x - t[i].x, t[j].z - t[i].z), lurus = (i: number) => [20, 35, 50, 65].every((k) => Math.abs(Math.atan2(Math.sin(arah(i, i + k) - arah(i, i + 4)), Math.cos(arah(i, i + k) - arah(i, i + 4)))) < 0.05);
+    let mulai = 4; while (mulai < t.length - 80 && !lurus(mulai)) mulai++; if (mulai >= t.length - 80) mulai = 4;
+    const a = t[mulai], b = t[mulai + 4];
     v.place(a.x, a.z, Math.atan2(b.x - a.x, b.z - a.z)); player.position.set(v.x, v.y, v.z); player.camYaw = v.yaw;
     const m = MODES.find((q) => q.id === id)!;
     const goal = TINGKAT[id][lv]; if (id === 'copet') this.g.tebas.refill();
@@ -321,6 +325,21 @@ export class Aksi {
     if (!this.lent) { this.lent = v; fleet.push(v); this.e.solids.movers.add(v.box); }
     v.place(player.position.x, player.position.z, 0); player.enter(v);
     return true;
+  }
+  private jepit = 0;
+  /** Main cepat: motor yang terjepit gerobak atau mobil parkir dikembalikan ke jalan terdekat yang kosong. */
+  private bebaskan(dt: number): void {
+    const { player, graph, traffic } = this.d, v = player.vehicle;
+    this.jepit = this.arcade && !this.race && !this.shown && v?.kind === 'motor' && v.throttle > 0.3 && Math.abs(v.speed) < 1.2 ? this.jepit + dt : 0;
+    if (!v || this.jepit < 2.5) return;
+    this.jepit = 0; let best = Infinity, x = 0, z = 0, yaw = 0;
+    for (const i of graph.within(v.x, v.z, 90)) for (const e of graph.nodes[i].edges) {
+      if (e.road.foot || e.road.width < 5) continue;
+      const a = graph.nodes[i], b = graph.nodes[e.to], dx = (b.x - a.x) / e.length, dz = (b.z - a.z) / e.length; if (dx * Math.sin(v.yaw) + dz * Math.cos(v.yaw) < -0.2) continue;
+      for (let t = 0; t <= e.length; t += 3) { const px = a.x + dx * t, pz = a.z + dz * t, d = Math.hypot(px - v.x, pz - v.z); if (d < best && d > 3 && !traffic.drivers.some((o) => Math.hypot(o.v.x - px, o.v.z - pz) < o.v.spec.half[2] + 2.6)) { best = d; x = px; z = pz; yaw = Math.atan2(dx, dz); } }
+    }
+    if (best > 60) return;
+    v.place(x, z, yaw); player.position.set(v.x, v.y, v.z); player.camYaw = v.yaw; this.pop('Balik ke jalan');
   }
   private play2(dt: number): void {
     const a = this.arcade; if (!a || this.shown || a.id === 'balap' || a.id === 'domba') return;
@@ -388,7 +407,7 @@ export class Aksi {
   }
   private lap(dt: number): void {
     const r = this.race; if (!r) return;
-    const { player, sound, hud } = this.d, p = player.position, wet = env.wet.value, v = player.vehicle;
+    const { player, sound, hud, traffic } = this.d, p = player.position, wet = env.wet.value, v = player.vehicle;
     if (r.count > -1) {
       const was = Math.ceil(r.count); r.count -= dt; const now = Math.ceil(r.count);
       if (now !== was && now >= 0 && now < 4) { this.pop(now ? String(now) : 'GASPOL!', 'besar'); sound.beep(now === 0); }
@@ -407,6 +426,15 @@ export class Aksi {
       if (r.cp >= r.track.pts.length - 4) { this.finish(r.done.length + 1); return; }
       r.cp = Math.min(r.cp + CP, r.track.pts.length - 3); if (r.track.pts.length - 3 - r.cp < 24) r.cp = r.track.pts.length - 3;
       this.turbo = Math.min(this.turbo + 0.08, 1); sound.click(); this.aim();
+    }
+    // Terjepit motor parkir atau gerobak: setelah 2,5 detik gasnya tidak menghasilkan apa-apa, kembalikan ke lintasan.
+    r.jepit = v && v.throttle > 0.3 && Math.abs(v.speed) < 1.2 ? (r.jepit ?? 0) + dt : 0;
+    if (v && r.jepit > 2.5) {
+      // Titik lintasan terdekat yang benar-benar kosong, supaya tidak ditaruh lagi di belakang mobil yang sama.
+      const P = r.track.pts, kosong = (q: { x: number; z: number }) => !traffic.drivers.some((o) => Math.hypot(o.v.x - q.x, o.v.z - q.z) < o.v.spec.half[2] + 2.6) && !r.foes.some((o) => Math.hypot(o.v.x - q.x, o.v.z - q.z) < 2.5);
+      let i = r.at; while (i < Math.min(r.at + 24, r.cp) && !kosong(P[i])) i++;
+      const a = P[i], b = P[Math.min(i + 3, P.length - 1)]; r.jepit = 0;
+      v.place(a.x, a.z, Math.atan2(b.x - a.x, b.z - a.z)); player.position.set(v.x, v.y, v.z); player.camYaw = v.yaw; this.pop('Balik ke lintasan');
     }
     r.place = 1 + r.done.length + r.foes.filter((f) => !r.done.includes(f) && f.at > r.at).length;
     r.out = !v || v.kind !== 'motor' || Math.hypot(r.track.pts[r.at].x - p.x, r.track.pts[r.at].z - p.z) > 60 ? r.out + dt : 0;

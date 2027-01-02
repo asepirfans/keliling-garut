@@ -23,6 +23,7 @@ export class Hud {
   readonly debug = byId('debug');
   readonly labels = byId('labels');
   readonly markers = new Map<string, Marker>();
+  private readonly lomba = byId('lomba');
   /** Saat balapan atau mode seru hanya penanda ini yang tampil; null = semua. */
   only: RegExp | null = null;
   route: { x: number; z: number }[] = [];
@@ -231,7 +232,7 @@ export class Hud {
       if (main) { // tujuan utama di luar layar: tempel di tepi dengan panah
         const x = ((this.v.x + 1) / 2) * innerWidth, behind = at.applyMatrix4(camera.matrixWorldInverse).z >= 0, right = behind ? at.x > 0 : x > innerWidth / 2, out = behind || x < 70 || x > innerWidth - 70;
         el.dataset.sisi = out ? (right ? 'kanan' : 'kiri') : '';
-        if (out) { el.style.visibility = 'visible'; el.style.transform = `translate(${right ? innerWidth - 12 : !this.touch ? 296 : 12}px, ${innerHeight * (!this.touch ? 0.47 : innerWidth > innerHeight ? (right ? 0.4 : 0.66) : right ? 0.585 : 0.73)}px) translate(${right ? -100 : 0}%, -50%)`; }
+        if (out) { el.style.visibility = 'visible'; el.style.transform = `translate(${right ? innerWidth - (this.touch && !this.lomba.hidden ? 142 : 12) : !this.touch ? 296 : 12}px, ${innerHeight * (!this.touch ? 0.47 : innerWidth > innerHeight ? (right ? 0.4 : 0.66) : right ? 0.585 : 0.73)}px) translate(${right ? -100 : 0}%, -50%)`; }
       } else if (el.dataset.sisi) el.dataset.sisi = '';
     }
   }

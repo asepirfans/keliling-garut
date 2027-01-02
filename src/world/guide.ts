@@ -18,6 +18,7 @@ export class Guide {
   private readonly info: BufferAttribute;
   private readonly m = new Matrix4();
   private key = '';
+  private readonly sinar = uniform(1);
 
   constructor(scene: Scene) {
     const g = new BufferGeometry(), index: number[] = [];
@@ -45,7 +46,7 @@ export class Guide {
     this.signs.frustumCulled = false; this.signs.renderOrder = 3;
     const ray = new MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: DoubleSide, blending: AdditiveBlending });
     ray.colorNode = this.hue;
-    ray.opacityNode = float(1).sub(uv().y).pow(1.8).mul(0.42);
+    ray.opacityNode = float(1).sub(uv().y).pow(1.8).mul(0.42).mul(this.sinar);
     ray.fog = false;
     this.beam = new Mesh(new CylinderGeometry(1.1, 1.1, 26, 20, 1, true).translate(0, 13, 0), ray);
     this.band.visible = this.signs.visible = this.beam.visible = false;
@@ -55,7 +56,9 @@ export class Guide {
   /** `show` 0-1: seberapa tampak pita dan panahnya; tiang cahaya di tujuan selalu ada. */
   update(p: Vector3, nav: Navigator | null, goal: { x: number; z: number; color: string } | null, height: (x: number, z: number) => number, show = 1): void {
     this.fade.value = show;
-    this.beam.visible = !!goal && Math.hypot(goal.x - p.x, goal.z - p.z) > 2.5;
+    // Dari dekat tiangnya menyilaukan dan menutupi orangnya: memudar mulai 16 m.
+    const jarak = goal ? Math.hypot(goal.x - p.x, goal.z - p.z) : 0; this.sinar.value = Math.min(Math.max((jarak - 2.5) / 13.5, 0), 1);
+    this.beam.visible = !!goal && jarak > 2.5;
     if (goal) { (this.hue.value as Color).set(goal.color); this.beam.position.set(goal.x, height(goal.x, goal.z), goal.z); }
     const trip = show > 0.01 ? nav?.trip : null;
     this.band.visible = !!trip;

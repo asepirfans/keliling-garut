@@ -439,3 +439,8 @@ html.bingkai, html.bingkai body { margin: 0; height: 100%; background: #0b1210; 
 #setelan fieldset button { min-height: 44px; padding: 8px 14px; border: 0; border-radius: 8px; background: rgb(255 255 255 / .13); color: inherit; font: 600 16px/1.25 Isi, sans-serif; cursor: pointer; } #setelan fieldset button:disabled { opacity: .55; cursor: default; } #setelan fieldset button:focus-visible { outline: 3px solid #ffd24a; }
 
 #petabesar-sumber { color: inherit; font-size: 12px; opacity: .8; pointer-events: auto; white-space: nowrap; }
+
+/* Menumpang delman atau angkot: tidak ada yang bisa dikerjakan badannya selain melihat-lihat. */
+body.numpang #tombol :is(#b-lari, #b-lompat, #b-kendaraan, #b-pukul, #b-usil) { display: none !important; }
+/* Selagi balapan atau dikejar, pojok kanan atas milik kotak skor. */
+body.aksi-sibuk #lagu { display: none; }
